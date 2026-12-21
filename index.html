@@ -119,18 +119,18 @@ function ensureImg(n){if(IMG[n])return IMG[n];if(n in IMG)return"";IMG[n]="";
 let G=null,budIn=250,names=["Player 1","Player 2"],pics=[null,null],lastKey="";
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
-const baseOf=k=>Math.max(1,Math.round((3+(hash(POOL[k].n)%8)*3)*BUDGET/250)),sur=n=>n.split(" ").pop().toUpperCase();
+const baseOf=k=>{const r=POOL[k].r||70;return Math.max(1,Math.round(Math.max(1,(r-65)*(r-65)/25)*BUDGET/250))},sur=n=>n.split(" ").pop().toUpperCase();
 const empty=i=>SLOTS-G.sq[i].length,maxBid=i=>G.bud[i]-Math.max(0,empty(i)-1),need=(i,l)=>CAP[l]-G.sq[i].filter(k=>POOL[k].l===l).length;
 const can=(i,n)=>{const c=POOL[G.q[G.i]];return G.ph==="bid"&&G.solo<0&&G.lead!==i&&need(i,c.l)>0&&(G.lead===null?G.price+n-1:G.price+n)<=maxBid(i)};
-const validC=(i,v)=>G&&G.ph==="bid"&&G.solo<0&&G.lead!==i&&need(i,POOL[G.q[G.i]].l)>0&&Number.isInteger(v)&&v>=(G.lead===null?G.price:G.price+1)&&v<=maxBid(i);
+const TURN=15000,validC=(i,v)=>G&&G.ph==="bid"&&G.solo<0&&G.turn===i&&G.lead!==i&&need(i,POOL[G.q[G.i]].l)>0&&Number.isInteger(v)&&v>=(G.lead===null?G.price:G.price+1)&&v<=maxBid(i);
 const SIL='<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#7a5a14" opacity=".45"/><path d="M12 100q4-34 38-34t38 34z" fill="#7a5a14" opacity=".45"/></svg>';
 function lobby(){$("lobby").innerHTML=`<h1>Champions Auction</h1><div class="lr">${[0,1].map(i=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i])}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div><div class="bl"><label for="bud">Budget per player ($M)</label><input class="ni" id="bud" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div><p class="note">Tap a square to add your own photo (optional).</p><button class="mainb big" id="go">Play on this phone</button>${onlineBlock()}`}
-function readPic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);{const u=c.toDataURL("image/jpeg",.8);if(i===2)myPic=u;else pics[i]=u}lobby()};im.src=r.result};r.readAsDataURL(f)}
+function readPic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);{const u=c.toDataURL("image/jpeg",.8);if(i===2)myPic=u;else pics[i]=u}if(mode!=="online")lobby()};im.src=r.result};r.readAsDataURL(f)}
 const now=()=>Date.now()+(window.OFF||0);
 let QUIET=false,mode=null,mySeat=-1,room=null,unsub=null,roomMeta=null,ready=false,myName="Player",myPic=null;
 const CID=(()=>{try{let c=localStorage.getItem("cid");if(!c){c="u"+Math.random().toString(36).slice(2,10);localStorage.setItem("cid",c)}return c}catch(e){return"u"+Math.random().toString(36).slice(2,10)}})();
 const mine=i=>mode!=="online"||i===mySeat,sig=()=>G.i+"|"+G.ph+"|"+G.rv+"|"+G.nb;
-function canMain(){if(mode!=="online")return true;if(G.ph==="intro")return mySeat===0;if(G.ph==="bid"){if(G.solo>=0)return mySeat===G.solo;return G.lead===null?mySeat===0:mySeat===G.lead}return true}
+function canMain(){if(mode!=="online")return true;if(G.ph==="intro")return mySeat===0;if(G.ph==="bid"){if(G.solo>=0)return mySeat===G.solo;return mySeat===G.turn}return true}
 const setStat=m=>{const e=$("stat");if(e)e.textContent=m||""};
 function act(fn,sg){
  if(mode!=="online"){if(sg!==undefined&&sg!==sig())return;return fn()}
@@ -138,8 +138,9 @@ function act(fn,sg){
   if(!cur||!cur.j)return cur;let s;try{s=JSON.parse(cur.j)}catch(e){return}
   const kG=G,kB=BUDGET;G=s;BUDGET=s.B;QUIET=true;let ok;try{ok=(sg===undefined||sg===sig())?fn():false}finally{QUIET=false}
   const out=ok===false?undefined:{j:JSON.stringify(G)};G=kG;BUDGET=kB;return out}).catch(()=>setStat("Connection problem. Check your internet."))}
-function expire(){const sg=sig();act(()=>{if(G.ph!=="bid"||G.lead===null)return false;if(!(G.dl-now()<=0||!can(1-G.lead,1)))return false;sell();G.ph="sold";draw()},sg)}
-function newGame(){return{ph:"intro",q:shuffle(POOL.map((_,k)=>k)),i:-1,bud:[BUDGET,BUDGET],spent:[0,0],sq:[[],[]],hid:[],gap:3+(Math.random()*3|0),price:0,dl:0,forced:false,solo:-1,lead:null,nb:false,rv:false,mys:false,B:BUDGET,pn:POOL.length}}
+function passTurn(){if(G.pp){G.nb=true;G.ph="sold"}else{G.pp=true;G.turn=1-G.turn;G.dl=now()+TURN}}
+function expire(){const sg=sig();act(()=>{if(G.ph!=="bid"||G.solo>=0)return false;if(!(G.dl-now()<=0||!can(G.turn,1)))return false;if(G.lead===null)passTurn();else{sell();G.ph="sold"}draw()},sg)}
+function newGame(){return{ph:"intro",q:shuffle(POOL.map((_,k)=>k)),i:-1,bud:[BUDGET,BUDGET],spent:[0,0],sq:[[],[]],hid:[],gap:3+(Math.random()*3|0),price:0,dl:0,forced:false,solo:-1,lead:null,turn:0,st:0,pp:false,nb:false,rv:false,mys:false,B:BUDGET,pn:POOL.length}}
 function begin(){mode="local";mySeat=-1;BUDGET=Math.min(2000,Math.max(30,budIn||250));G=newGame();lastKey="";
  $("lobby").classList.add("hide");$("end").classList.add("hide");$("game").classList.remove("hide");draw()}
 const genCode=()=>Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
@@ -160,20 +161,23 @@ function onRoom(snap){const v=snap.val();if(!v){setStat("Room closed");return le
  if(v.state&&v.state.j){try{G=JSON.parse(v.state.j)}catch(e){return}BUDGET=G.B;
   if(G.pn!==POOL.length)setStat("The player lists on the two phones differ. Reload both phones.");
   $("lobby").classList.add("hide");if(G.ph==="end")endView();else{$("end").classList.add("hide");$("game").classList.remove("hide");draw()}}
- else{G=null;lastKey="";$("game").classList.add("hide");$("end").classList.add("hide");$("lobby").classList.remove("hide");roomView()}}
+ else{G=null;lastKey="";$("game").classList.add("hide");$("end").classList.add("hide");$("lobby").classList.remove("hide");const ae=document.activeElement;if(!(ae&&ae.dataset&&ae.dataset.rn!==undefined))roomView()}}
+function roomLink(){return location.origin+location.pathname+"?room="+room}
 function roomView(){const m=roomMeta||{},st=m.seats||["",""],both=st[0]&&st[1];
- $("lobby").innerHTML=`<h1>Room <span class="code">${esc(room)}</span></h1><p class="note">Send this code to your friend. They tap Join and type it in.</p><div class="lr">${[0,1].map(i=>`<div class="lp s${i}"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(st[i]?names[i][0]:"?")}</div><div class="nm">${st[i]?esc(names[i])+(i===mySeat?" (you)":""):"Waiting…"}</div></div>`).join("")}</div>${mySeat===0?`<div class="bl"><label for="rb">Budget per player ($M)</label><input class="ni" id="rb" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div><button class="mainb big" id="start" ${both?"":"disabled"}>Start auction</button>`:`<p class="note">${both?"Waiting for the host to start…":""}</p>`}<button class="mainb big skip" id="leave">Leave room</button>`}
+ $("lobby").innerHTML=`<h1>Room <span class="code">${esc(room)}</span></h1><p class="note">Send this code or link to your friend.</p><button class="mainb big" id="share">Share invite link</button><p class="note" id="shn">${esc(roomLink())}</p><div class="lr">${[0,1].map(i=>`<div class="lp s${i}"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(st[i]?names[i][0]:"?")}</div>${i===mySeat?`<input class="ni" data-rn maxlength="12" value="${esc(names[i])}" aria-label="Your name">`:`<div class="nm">${st[i]?esc(names[i]):"Waiting…"}</div>`}</div>`).join("")}</div>${mySeat===0?`<div class="bl"><label for="rb">Budget per player ($M)</label><input class="ni" id="rb" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div><button class="mainb big" id="start" ${both?"":"disabled"}>Start auction</button>`:`<p class="note">${both?"Waiting for the host to start…":""}</p>`}<button class="mainb big skip" id="leave">Leave room</button>`}
+async function shareLink(){const u=roomLink();try{if(navigator.share){await navigator.share({title:"Champions Auction",text:"Join my auction room "+room,url:u});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(u);setStat("Link copied");}catch(e){setStat("Copy the link shown below")}}
 function startOnline(){if(!ready)return setStat("Loading players. Try again in a moment.");const f=window.FB;BUDGET=Math.min(2000,Math.max(30,budIn||250));f.set(f.ref(f.db,"rooms/"+room+"/state"),{j:JSON.stringify(newGame())}).catch(()=>setStat("Could not start. Check your connection."))}
 function onlineBlock(){if(!window.FB)return"";return`<div class="online"><h2>Play online</h2><div class="lp s0"><label class="cam">${myPic?`<img src="${myPic}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="2"></label><input class="ni" data-my value="${esc(myName)}" maxlength="12" aria-label="Your name" placeholder="Your name"></div><button class="mainb big" id="create">Create room</button><div class="jr"><input class="ni" id="jc" data-jc maxlength="4" placeholder="Room code" aria-label="Room code" style="text-transform:uppercase"><button class="mainb" id="join">Join</button></div></div>`}
 async function rejoin(){try{const c=localStorage.getItem("room");if(!c||!window.FB)return;const f=window.FB,sn=await f.get(f.ref(f.db,"rooms/"+c));if(sn.exists()&&((sn.val().meta||{}).seats||[]).indexOf(CID)>=0)enter(c);else localStorage.removeItem("room")}catch(e){}}
 function next(){let j=G.i+1;const el=j=>[0,1].filter(i=>need(i,POOL[G.q[j]].l)>0);while(j<G.q.length&&!el(j).length)j++;
  if(j>=G.q.length)return finish();
  const b=el(j),k=G.q[j],solo=b.length===1?b[0]:-1;let mys=solo>=0;if(!mys){if(G.gap<=0){mys=true;G.gap=3+(Math.random()*3|0)}else G.gap--}
- Object.assign(G,{i:j,ph:"bid",price:Math.min(baseOf(k),solo>=0?maxBid(solo):Math.max(...b.map(maxBid))),lead:null,nb:false,rv:false,mys,solo,forced:false,dl:0});
+ Object.assign(G,{i:j,ph:"bid",price:Math.min(baseOf(k),solo>=0?maxBid(solo):Math.max(...b.map(maxBid))),lead:null,nb:false,rv:false,mys,solo,forced:false,pp:false,turn:G.st,dl:solo>=0?0:now()+TURN});if(solo<0)G.st=1-G.st;
  draw()}
 function sell(){const k=G.q[G.i],l=G.lead;G.bud[l]-=G.price;G.spent[l]+=G.price;G.sq[l].push(k);if(G.mys)G.hid.push(k)}
 function main(){if(G.ph==="intro")return next();
- if(G.ph==="bid"){if(G.solo>=0){G.lead=G.solo;sell();G.ph="sold";return draw()}if(G.lead===null)G.nb=true;else sell();G.ph="sold";return draw()}
+ if(G.ph==="bid"){if(G.solo>=0){G.lead=G.solo;sell();G.ph="sold";return draw()}if(G.lead===null)passTurn();else{sell();G.ph="sold"}return draw()}
  if(G.ph==="sold"){if(G.mys&&!G.rv&&!G.nb){G.rv=true;G.hid=G.hid.filter(k=>k!==G.q[G.i]);return draw()}next()}}
 function slotHTML(i){const out=[];for(let l=0;l<4;l++){const ks=G.sq[i].filter(k=>POOL[k].l===l);for(let t=0;t<CAP[l];t++){const k=ks[t];
  out.push(k===undefined?`<span class="slot">${LN[l]}</span>`:G.hid.includes(k)?'<span class="slot m">?</span>':`<span class="slot f" title="${esc(POOL[k].n)}">${(u=>u?`<img src="${esc(u)}" alt="">`:esc(POOL[k].n[0]))(ensureImg(POOL[k].n))}</span>`)}
@@ -182,19 +186,20 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const key=G.i+G.ph+G.rv+G.nb,anim=key!==lastKey?" anim":"";lastKey=key;
  [0,1].forEach(i=>{$("p"+i).className="side s"+i+(G.lead===i&&G.ph==="bid"?" lead":"");
   $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(names[i][0]||"?")}</div><div><div class="nm">${esc(names[i])}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div><div class="sg">${slotHTML(i)}</div>`;
-  $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
+  $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)&&G.turn===i?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)&&G.turn===i?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
  const card=hid?`<div class="shield mys${anim}"><div class="o"></div><div class="i"></div><div class="q">?</div><div class="mt">MYSTERY<br>${MYS[c.l]}</div></div>`
- :`<div class="shield${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div><div class="pos">${c.p}</div><div class="ph">${(u=>u?`<img src="${esc(u)}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(c.c)}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
+ :`<div class="shield${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div><div class="pos">${c.p}</div><div class="pos" style="top:38px;border:0;font-size:26px">${c.r||""}</div><div class="ph">${(u=>u?`<img src="${esc(u)}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(c.c)}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
  let pill,mb;
- if(!sold){pill=G.solo>=0?`<div class="pill p${G.solo}">${esc(names[G.solo].toUpperCase())}: TAKE IT?<small>or skip it</small></div>`:L===null?'<div class="pill n">NO BIDS YET</div>':L===0?`<div class="pill p0">◀◀ ${esc(names[0].toUpperCase())}</div>`:`<div class="pill p1">${esc(names[1].toUpperCase())} ▶▶</div>`;mb=G.solo>=0?"TAKE":L===null?"NO BIDS":"SOLD"}
+ if(!sold){pill=G.solo>=0?`<div class="pill p${G.solo}">${esc(names[G.solo].toUpperCase())}: TAKE IT?<small>or skip it</small></div>`:L===null?'<div class="pill n">NO BIDS YET</div>':L===0?`<div class="pill p0">◀◀ ${esc(names[0].toUpperCase())}</div>`:`<div class="pill p1">${esc(names[1].toUpperCase())} ▶▶</div>`;mb=G.solo>=0?"TAKE":L===null?"PASS":"SOLD"}
  else if(G.nb){pill=`<div class="pill g">${G.solo>=0?"SKIPPED":"NOBODY BID"}</div>`;mb="NEXT PLAYER"}
  else if(hid){pill=`<div class="pill p${L}">${esc(names[L].toUpperCase())} BOUGHT IT!<small>Who is it?</small></div>`;mb="REVEAL"}
  else{pill=`<div class="pill p${L}">${esc(names[L].toUpperCase())} GOT ${esc(sur(c.n))}!</div>`;mb="NEXT PLAYER"}
  const fn=G.solo>=0&&!sold?`<div class="fnote">Only ${esc(names[G.solo])} still needs a ${LN[c.l]}. Take it or skip it.</div>`:"",left=Math.max(0,G.dl-now()),
- tm=sold?"":`<div class="tmr" style="${L===null?"visibility:hidden":""}"><i id="tbar" style="width:${left/100}%"></i></div><div class="tnum" id="tnum">${L===null?"&nbsp;":Math.ceil(left/1000)}</div>`;
- $("ctr").innerHTML=card+`<div class="price">${G.nb&&sold?"":"$"+G.price+"M"}</div>${pill}${fn}${tm}<button class="mainb" id="mainb" ${canMain()?"":"disabled"}>${mb}</button>${G.solo>=0&&!sold?'<button class="mainb skip" id="skipb" '+(canMain()?"":"disabled")+'>SKIP</button>':""}`}
+ tn=G.solo<0&&!sold?`<div class="fnote"><b>${mode==="online"?(mySeat===G.turn?"YOUR TURN":esc(names[G.turn])+"'S TURN"):esc(names[G.turn])+"'S TURN"}</b><br>${L===null?"Bid or PASS":"Raise or SOLD (lets "+esc(names[L])+" keep the player)"}</div>`:"",
+ tm=sold||G.solo>=0?"":`<div class="tmr"><i id="tbar" style="width:${left/150}%"></i></div><div class="tnum" id="tnum">${Math.ceil(left/1000)}</div>`;
+ $("ctr").innerHTML=card+`<div class="price">${G.nb&&sold?"":"$"+G.price+"M"}</div>${pill}${fn}${tn}${tm}<button class="mainb" id="mainb" ${canMain()?"":"disabled"}>${mb}</button>${G.solo>=0&&!sold?'<button class="mainb skip" id="skipb" '+(canMain()?"":"disabled")+'>SKIP</button>':""}`}
 function pitch(i){const f=FORMS[G.f[i]],own=G.sq[i].map(k=>POOL[k]),ys=[352,262,162,64];
  let o='<svg class="pitch" viewBox="0 0 300 400"><rect width="300" height="400" fill="#1e7a46"/><g stroke="#ffffff66" fill="none" stroke-width="2"><rect x="8" y="8" width="284" height="384"/><path d="M8 200h284"/><circle cx="150" cy="200" r="36"/><rect x="85" y="8" width="130" height="50"/><rect x="85" y="342" width="130" height="50"/></g>';
  for(let l=0;l<4;l++){const here=own.filter(p=>p.l===l);for(let k=0;k<f[l];k++){const x=(k+1)/(f[l]+1)*300,p=here[k],y=ys[l]-6;
@@ -209,11 +214,12 @@ function finish(){const g=[0,0],ev=[],tot=G.spent[0]+G.spent[1]+40,sh=[(G.spent[
 function endView(){if(QUIET)return;const r=G.res;$("game").classList.add("hide");$("end").classList.remove("hide");
  $("end").innerHTML=`<div class="res"><div class="score">${r.g[0]} : ${r.g[1]}</div><h1>${esc(names[r.win])} wins${r.pen?" on penalties":""}</h1><ul class="ev">${r.ev.map(e=>`<li><b>${e.m}\u2032</b><span style="color:${e.t?"#8dbcff":"#f08bff"}">${esc(e.n)} (${esc(names[e.t])})</span></li>`).join("")||"<li>No goals in 120 minutes</li>"}</ul><div class="two">${[0,1].map(i=>`<div class="tm s${i}"><div class="nm">${esc(names[i])} · ${G.f[i]}</div>${pitch(i)}<ul class="ev">${G.sq[i].map(k=>{const p=POOL[k];return`<li>${flag(p.k)} <span>${esc(p.n)} · ${esc(p.c)}</span><b style="margin-left:auto">${p.p}</b></li>`}).join("")}</ul></div>`).join("")}</div>${mode!=="online"||mySeat===0?'<button class="mainb big" id="again">Play again</button>':'<p class="note">Waiting for the host…</p>'}</div>`}
 document.addEventListener("click",e=>{const T=e.target,b=T.closest("[data-b]");
- if(b&&G&&G.ph==="bid"){const[i,n]=b.dataset.b.split(",").map(Number);act(()=>{if(!can(i,n)||!mine(i))return false;G.price+=G.lead===null?n-1:n;G.lead=i;G.dl=now()+10000;draw()},sig());return}
+ if(b&&G&&G.ph==="bid"){const[i,n]=b.dataset.b.split(",").map(Number);act(()=>{if(!can(i,n)||!mine(i)||G.turn!==i)return false;G.price+=G.lead===null?n-1:n;G.lead=i;G.turn=1-i;G.dl=now()+TURN;draw()},sig());return}
  if(T.closest("#skipb")&&G){act(()=>{if(G.ph!=="bid"||G.solo<0||!canMain())return false;G.nb=true;G.ph="sold";draw()},sig());return}
  if(T.closest("#mainb")&&G){act(()=>{if(!canMain())return false;main()},sig());return}
- const cb=T.closest("[data-c]");if(cb&&G&&G.ph==="bid"){const i=+cb.dataset.c,v=parseInt(document.querySelector('.cb[data-i="'+i+'"]').value);act(()=>{if(!validC(i,v)||!mine(i))return false;G.price=v;G.lead=i;G.dl=now()+10000;draw()},sig());return}
+ const cb=T.closest("[data-c]");if(cb&&G&&G.ph==="bid"){const i=+cb.dataset.c,v=parseInt(document.querySelector('.cb[data-i="'+i+'"]').value);act(()=>{if(!validC(i,v)||!mine(i))return false;G.price=v;G.lead=i;G.turn=1-i;G.dl=now()+TURN;draw()},sig());return}
  if(T.closest("#go"))return begin();
+ if(T.closest("#share"))return shareLink();
  if(T.closest("#create"))return createRoom();
  if(T.closest("#join"))return joinRoom(($("jc")||{}).value);
  if(T.closest("#start"))return startOnline();
@@ -224,13 +230,14 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset&&t.dataset.bud!==undefined)budIn=parseInt(t.value)||250;
  if(t.dataset&&t.dataset.my!==undefined)myName=t.value.trim()||"Player";
  if(t.classList&&t.classList.contains("cb")&&G){const i=+t.dataset.i,b=document.querySelector('[data-c="'+i+'"]');if(b)b.disabled=!validC(i,parseInt(t.value))}if(t.dataset&&t.dataset.n!==undefined)names[+t.dataset.n]=t.value.trim()||"Player "+(+t.dataset.n+1)});
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.f!==undefined&&t.files[0])readPic(t.files[0],+t.dataset.f)});
-fetch("players.json").then(r=>r.json()).then(a=>{if(Array.isArray(a)&&a.length>=50&&!G){POOL=a.filter(p=>p.n&&p.p in LINE).map(p=>({n:p.n,p:p.p,c:p.c||"",k:p.k||"",nat:p.nat||"",l:LINE[p.p]}));a.forEach(p=>{if(p.i)IMG[p.n]=p.i})}}).catch(()=>{}).finally(()=>{ready=true});
-function tick(){if(!G||G.ph!=="bid"||G.lead===null)return;const left=G.dl-now();
- if(left<=0||!can(1-G.lead,1)){return expire()}
- const b=$("tbar"),n=$("tnum");if(b)b.style.width=left/100+"%";if(n)n.textContent=Math.ceil(left/1000)}
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset&&t.dataset.rn!==undefined&&mode==="online"&&mySeat>=0){const f=window.FB,v=t.value.trim().slice(0,12)||"Player "+(mySeat+1);f.update(f.ref(f.db,"rooms/"+room+"/meta"),{["names/"+mySeat]:v}).catch(()=>setStat("Could not save name"));return}if(t.dataset&&t.dataset.f!==undefined&&t.files[0])readPic(t.files[0],+t.dataset.f)});
+fetch("players.json").then(r=>r.json()).then(a=>{if(Array.isArray(a)&&a.length>=50&&!G){POOL=a.filter(p=>p.n&&p.p in LINE).map(p=>({n:p.n,p:p.p,r:p.r||70,c:p.c||"",k:p.k||"",nat:p.nat||"",l:LINE[p.p]}));a.forEach(p=>{if(p.i)IMG[p.n]=p.i})}}).catch(()=>{}).finally(()=>{ready=true});
+function tick(){if(!G||G.ph!=="bid"||G.solo>=0)return;const left=G.dl-now();
+ if(left<=0||!can(G.turn,1)){return expire()}
+ const b=$("tbar"),n=$("tnum");if(b)b.style.width=left/150+"%";if(n)n.textContent=Math.ceil(left/1000)}
 setInterval(tick,200);
-addEventListener("fbready",()=>{if(!mode){lobby();rejoin()}});
+addEventListener("fbready",()=>{if(!mode){lobby();let q="";try{q=(new URLSearchParams(location.search).get("room")||"").toUpperCase()}catch(e){}if(q.length===4){try{history.replaceState(null,"",location.pathname)}catch(e){}joinRoom(q)}else rejoin()}});
 lobby();
 </script>
 <script src="firebase-config.js"></script>
