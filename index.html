@@ -41,12 +41,14 @@ button:disabled{opacity:.3;cursor:not-allowed}
 .stage{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px}
 .tm{width:100%;height:8px;border-radius:9px;background:#ffffff18;overflow:hidden;margin-bottom:12px}
 .tm i{display:block;height:100%;width:100%;background:var(--gold);transition:width .25s linear}
-.card{width:210px;height:280px;border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#2a1d00;position:relative;background:repeating-linear-gradient(115deg,#ffe48d 0 14px,#f5cf63 14px 28px);border:3px solid #b98a1d}
+.card{width:210px;height:310px;border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#2a1d00;position:relative;background:repeating-linear-gradient(115deg,#ffe48d 0 14px,#f5cf63 14px 28px);border:3px solid #b98a1d}
 .card.mys{background:linear-gradient(160deg,#4a1fa8,#1f0f60);color:var(--gold);border-color:var(--gold)}
 .card .tp{align-self:flex-start;text-align:left;font:800 44px/0.9 "Barlow Condensed",sans-serif}
 .card .tp small{display:block;font-size:18px;border-bottom:2px solid currentColor;padding-bottom:2px;width:max-content}
 .card .cn{font:800 30px "Barlow Condensed",sans-serif;line-height:1}
 .q{font:800 110px/1 "Barlow Condensed",sans-serif}
+.ph{display:none;width:90px;height:90px;border-radius:50%;object-fit:cover;object-position:top;margin:0 auto 4px;border:2px solid #2a1d00;background:#0002}
+.ci{font-weight:600;font-size:15px;line-height:1.3}
 .stamp{position:absolute;left:0;right:0;top:44%;margin:auto;width:max-content;max-width:94%;background:var(--b);color:#fff;padding:2px 14px;border-radius:8px;font:800 26px "Barlow Condensed",sans-serif;border:2px solid #fff;transform:rotate(-8deg)}
 .price{font:800 60px/1 "Barlow Condensed",sans-serif;margin-top:10px}
 .who{margin-top:4px;padding:5px 18px;border-radius:99px;font-weight:600;background:var(--line)}
@@ -86,24 +88,26 @@ button:disabled{opacity:.3;cursor:not-allowed}
   <p class="note" id="msg"></p>
 </section>
 <section id="end" class="hide"></section>
+<p class="note">Player data and images: TheSportsDB</p>
 </main>
 <script>
 const BUDGET=200,FORMS={"4-3-3":[1,4,3,3],"3-4-3":[1,3,4,3],"4-4-2":[1,4,4,2]},LINE={GK:0,CB:1,LB:1,RB:1,CM:2,CDM:2,CAM:2,ST:3,LW:3,RW:3},LN=["GK","DEF","MID","ATT"];
-const POOL="Courtois|GK|89,Alisson|GK|89,Neuer|GK|84,Ter Stegen|GK|85,Donnarumma|GK|88,Van Dijk|CB|87,Saliba|CB|86,Rüdiger|CB|84,Upamecano|CB|83,Hakimi|RB|85,Alexander-Arnold|RB|85,Theo Hernández|LB|84,Dias|CB|87,Militão|CB|84,Davies|LB|83,Gvardiol|CB|85,Koundé|RB|84,Rodri|CDM|91,De Bruyne|CM|88,Pedri|CM|87,Bellingham|CAM|90,Wirtz|CAM|87,Musiala|CAM|87,Valverde|CM|87,Kimmich|CM|86,Modrić|CM|85,Barella|CM|86,Rice|CDM|87,Messi|CAM|89,Ødegaard|CAM|87,Vitinha|CM|86,Mbappé|ST|91,Haaland|ST|91,Kane|ST|90,Vinícius Jr|LW|90,Yamal|RW|89,Raphinha|RW|89,Salah|RW|87,Saka|RW|86,Lautaro|ST|88,Ronaldo|ST|84,Foden|LW|86,Osimhen|ST|87,Rashford|LW|82,Lewandowski|ST|86".split(",").map(s=>{const[n,p,r]=s.split("|");return{n,p,r:+r,l:LINE[p]}});
+let POOL="Courtois|GK|89|Real Madrid|BE|Belgium,Alisson|GK|89|Liverpool|BR|Brazil,Neuer|GK|84|Bayern Munich|DE|Germany,Ter Stegen|GK|85|Barcelona|DE|Germany,Donnarumma|GK|88|Manchester City|IT|Italy,Van Dijk|CB|87|Liverpool|NL|Netherlands,Saliba|CB|86|Arsenal|FR|France,Rüdiger|CB|84|Real Madrid|DE|Germany,Upamecano|CB|83|Bayern Munich|FR|France,Hakimi|RB|85|PSG|MA|Morocco,Alexander-Arnold|RB|85|Real Madrid|GB|England,Theo Hernández|LB|84|Al-Hilal|FR|France,Dias|CB|87|Manchester City|PT|Portugal,Militão|CB|84|Real Madrid|BR|Brazil,Davies|LB|83|Bayern Munich|CA|Canada,Gvardiol|CB|85|Manchester City|HR|Croatia,Koundé|RB|84|Barcelona|FR|France,Rodri|CDM|91|Manchester City|ES|Spain,De Bruyne|CM|88|Napoli|BE|Belgium,Pedri|CM|87|Barcelona|ES|Spain,Bellingham|CAM|90|Real Madrid|GB|England,Wirtz|CAM|87|Liverpool|DE|Germany,Musiala|CAM|87|Bayern Munich|DE|Germany,Valverde|CM|87|Real Madrid|UY|Uruguay,Kimmich|CM|86|Bayern Munich|DE|Germany,Modrić|CM|85|AC Milan|HR|Croatia,Barella|CM|86|Inter|IT|Italy,Rice|CDM|87|Arsenal|GB|England,Messi|CAM|89|Inter Miami|AR|Argentina,Ødegaard|CAM|87|Arsenal|NO|Norway,Vitinha|CM|86|PSG|PT|Portugal,Mbappé|ST|91|Real Madrid|FR|France,Haaland|ST|91|Manchester City|NO|Norway,Kane|ST|90|Bayern Munich|GB|England,Vinícius Jr|LW|90|Real Madrid|BR|Brazil,Yamal|RW|89|Barcelona|ES|Spain,Raphinha|RW|89|Barcelona|BR|Brazil,Salah|RW|87|Liverpool|EG|Egypt,Saka|RW|86|Arsenal|GB|England,Lautaro|ST|88|Inter|AR|Argentina,Ronaldo|ST|84|Al-Nassr|PT|Portugal,Foden|LW|86|Manchester City|GB|England,Osimhen|ST|87|Galatasaray|NG|Nigeria,Rashford|LW|82|Barcelona|GB|England,Lewandowski|ST|86|Barcelona|PL|Poland".split(",").map(x=>{const[n,p,r,c,k,nat]=x.split("|");return{n,p,r:+r,c,k,nat,l:LINE[p]}});
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let st=null,mode=null,db=null,doc=null,myId="t"+Math.random().toString(36).slice(2,9),lastKey="",lastPrice=null;
 const nameIn={n:"Player",f:"4-3-3"};
-/* avatars: cartoon portraits drawn from a name seed */
-function inner(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;
- const sk=["#f1c9a5","#e0ac82","#c68642","#8d5524","#5c3a21"][h%5],hc=["#1c1410","#3b2415","#6b4a2b","#c9a15a","#2a2a2a"][(h>>3)%5],hs=(h>>6)%4,kit=["#d22","#27c","#fff","#1a8","#e80","#a3a"][(h>>9)%6];
- let hair=hs==0?`<path d="M20 28q0-14 12-14t12 14q-12-8-24 0z" fill="${hc}"/>`:hs==1?[22,28,34,40,46].map((x,i)=>`<circle cx="${x-2}" cy="${i%2?19:22}" r="7" fill="${hc}"/>`).join(""):hs==2?"":`<path d="M18 30q0-18 14-18t14 18v14h-5V28q-9-6-18 0v16h-5z" fill="${hc}"/>`;
- return `<circle cx="32" cy="32" r="32" fill="#3b4aa8"/><path d="M6 64q2-18 26-18t26 18z" fill="${kit}"/><rect x="27" y="38" width="10" height="10" fill="${sk}"/><ellipse cx="32" cy="29" rx="12" ry="14" fill="${sk}"/>${hair}<circle cx="27" cy="30" r="1.7" fill="#222"/><circle cx="37" cy="30" r="1.7" fill="#222"/><path d="M28 37q4 3 8 0" stroke="#7a3b2a" stroke-width="1.4" fill="none"/>`}
-const face=(n,s,ring)=>`<svg class="av" viewBox="0 0 64 64" width="${s}" height="${s}" style="${ring?"border:2px solid var(--gold);":""}border-radius:50%;background:#0003">${inner(n)}</svg>`;
+const flag=k=>[...k].map(ch=>String.fromCodePoint(127397+ch.charCodeAt(0))).join("");
+const KEY="123",ALT={"Rice":"Declan Rice","Kane":"Harry Kane","Davies":"Alphonso Davies","Rodri":"Rodri Hernandez","Dias":"Ruben Dias","Messi":"Lionel Messi","Ronaldo":"Cristiano Ronaldo","Lautaro":"Lautaro Martinez","Vinícius Jr":"Vinicius Junior","Mbappé":"Kylian Mbappe","Rüdiger":"Antonio Rudiger","Theo Hernández":"Theo Hernandez","Modrić":"Luka Modric","Ødegaard":"Martin Odegaard","Militão":"Eder Militao","Koundé":"Jules Kounde","Alisson":"Alisson Becker","Salah":"Mohamed Salah","Saka":"Bukayo Saka","Foden":"Phil Foden","Wirtz":"Florian Wirtz","Yamal":"Lamine Yamal","Haaland":"Erling Haaland","Van Dijk":"Virgil van Dijk","Gvardiol":"Josko Gvardiol","Ter Stegen":"Marc-Andre ter Stegen"};
+const IMG=(()=>{try{return JSON.parse(localStorage.getItem("tsdb")||"{}")}catch(e){return{}}})();
+function ensureImg(n){if(n in IMG)return IMG[n];IMG[n]="";
+ fetch(`https://www.thesportsdb.com/api/v1/json/${KEY}/searchplayers.php?p=${encodeURIComponent(ALT[n]||n)}`).then(r=>r.json()).then(d=>{const a=((d&&d.player)||[]).filter(x=>x.strSport==="Soccer"),q=a[0],u=q&&(q.strCutout||q.strThumb||q.strRender)||"";if(!u)return;IMG[n]=u;
+  try{localStorage.setItem("tsdb",JSON.stringify(Object.fromEntries(Object.entries(IMG).filter(e=>e[1]))))}catch(e){}
+  const e=$("cimg");if(e&&e.dataset.n===n)e.src=u;if(st&&(st.ph==="bid"||st.ph==="sold"))render()}).catch(()=>{});return""}
 /* pitch with formation */
 function pitch(i,big){const f=FORMS[st.f[i]],own=st.sq[i].map(k=>POOL[k]),ys=[352,262,162,64];
  let o=`<svg class="pitch" viewBox="0 0 300 400"><rect width="300" height="400" fill="#1e7a46"/>${[0,1,2,3,4].map(k=>`<rect y="${k*80}" width="300" height="40" fill="#ffffff0d"/>`).join("")}<g stroke="#ffffff66" fill="none" stroke-width="2"><rect x="8" y="8" width="284" height="384"/><path d="M8 200h284"/><circle cx="150" cy="200" r="36"/><rect x="85" y="8" width="130" height="50"/><rect x="85" y="342" width="130" height="50"/></g>`;
- for(let l=0;l<4;l++){const here=own.filter(p=>p.l===l);for(let k=0;k<f[l];k++){const x=(k+1)/(f[l]+1)*300,p=here[k],s=big?54:46;
-  o+=p?`<svg x="${x-s/2}" y="${ys[l]-s/2-6}" width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="none" stroke="#f6c64a" stroke-width="3"/>${inner(p.n)}</svg><text x="${x}" y="${ys[l]+s/2+6}" font-size="${big?16:15}" font-weight="800" fill="#fff" text-anchor="middle" font-family="Barlow Condensed,sans-serif" stroke="#0007" stroke-width="3" paint-order="stroke">${esc(p.n.split(" ").pop())} ${p.r}</text>`
+ for(let l=0;l<4;l++){const here=own.filter(p=>p.l===l);for(let k=0;k<f[l];k++){const x=(k+1)/(f[l]+1)*300,p=here[k],s=big?54:46,u=p?ensureImg(p.n):"";
+  o+=p?`<circle cx="${x}" cy="${ys[l]-6}" r="${s/2-3}" fill="#2a1d00"/>${u?`<defs><clipPath id="c${i}${l}${k}"><circle cx="${x}" cy="${ys[l]-6}" r="${s/2-3}"/></clipPath></defs><image href="${esc(u)}" x="${x-s/2}" y="${ys[l]-6-s/2}" width="${s}" height="${s}" preserveAspectRatio="xMidYMin slice" clip-path="url(#c${i}${l}${k})"/>`:`<text x="${x}" y="${ys[l]+1}" font-size="15" font-weight="800" fill="#f6c64a" text-anchor="middle" font-family="Barlow Condensed,sans-serif">${p.p}</text>`}<circle cx="${x}" cy="${ys[l]-6}" r="${s/2-3}" fill="none" stroke="#f6c64a" stroke-width="3"/><text x="${x}" y="${ys[l]+s/2+6}" font-size="${big?16:15}" font-weight="800" fill="#fff" text-anchor="middle" font-family="Barlow Condensed,sans-serif" stroke="#0007" stroke-width="3" paint-order="stroke">${esc(p.n.split(" ").pop())}</text>`
   :`<circle cx="${x}" cy="${ys[l]-6}" r="18" fill="#0003" stroke="#ffffff88" stroke-dasharray="4 4" stroke-width="2"/><text x="${x}" y="${ys[l]-1}" font-size="13" font-weight="800" fill="#ffffffaa" text-anchor="middle" font-family="Barlow Condensed,sans-serif">${LN[l]}</text>`}}
  return o+"</svg>"}
 const cnt=(i,l)=>st.sq[i].filter(k=>POOL[k].l===l).length,need=(i,l)=>FORMS[st.f[i]][l]-cnt(i,l),empty=i=>11-st.sq[i].length;
@@ -111,17 +115,16 @@ const maxBid=i=>st.bud[i]-Math.max(0,empty(i)-1);
 const me=()=>mode==="local"?-2:st.seats.indexOf(myId),host=()=>mode==="local"||me()===0;
 const card=()=>POOL[st.q[st.i]],isMys=i=>i%6===5;
 function commit(s){st=s;render();if(mode==="online"&&doc)doc.set(JSON.parse(JSON.stringify(s))).catch(()=>$("stat").textContent="Could not sync. Check your connection.")}
-function fresh(){return{ph:"lobby",seats:[null,null],names:["Player 1","Player 2"],f:["4-3-3","4-3-3"],i:0,q:[],bud:[BUDGET,BUDGET],sq:[[],[]],price:1,lead:null,dl:0,adv:0,last:"",res:null}}
-function begin(){const s=st,q=POOL.map((_,k)=>k).sort(()=>Math.random()-.5);lastKey="";Object.assign(s,{q,i:-1,bud:[BUDGET,BUDGET],sq:[[],[]],res:null});next(s,true)}
+function fresh(){return{ph:"lobby",seats:[null,null],names:["Player 1","Player 2"],f:["4-3-3","4-3-3"],i:0,q:[],bud:[BUDGET,BUDGET],spent:[0,0],sq:[[],[]],price:1,lead:null,dl:0,adv:0,last:"",res:null}}
+function begin(){const s=st,q=POOL.map((_,k)=>k).sort(()=>Math.random()-.5);lastKey="";Object.assign(s,{q,i:-1,spent:[0,0],bud:[BUDGET,BUDGET],sq:[[],[]],res:null});next(s,true)}
 function next(s,first){let j=s.i+1;while(j<s.q.length&&!(need(0,POOL[s.q[j]].l,s)>0||need(1,POOL[s.q[j]].l,s)>0))j++;
  if(j>=s.q.length||(empty(0)<1&&empty(1)<1)){return finish(s)}
  Object.assign(s,{ph:"bid",i:j,price:1,lead:null,dl:Date.now()+(first?16000:12000),last:s.last});commit(s)}
-function sell(){const s=st,c=card();if(s.lead!==null){s.bud[s.lead]-=s.price;s.sq[s.lead].push(s.q[s.i]);s.last=`${c.n} (${c.r}) joined ${s.names[s.lead]} for $${s.price}M`;s.adv=Date.now()+2600}else{s.last=`${c.n} got no bids`;s.adv=Date.now()+1300}s.ph="sold";commit(s)}
-function team(s,i){const p=s.sq[i].map(k=>POOL[k]),av=l=>{const a=p.filter(x=>x.l===l);return a.length?a.reduce((t,x)=>t+x.r,0)/a.length:50};return{ovr:Math.round(p.reduce((t,x)=>t+x.r,0)/11||0),atk:(av(3)+av(2))/2,def:(av(1)+av(0))/2,p}}
-function finish(s){const T=[team(s,0),team(s,1)],g=[0,0],ev=[];
- for(let i=0;i<2;i++){const lam=Math.min(4.5,Math.max(.4,1.6*Math.exp((T[i].atk-T[1-i].def)/12)));for(let k=0;k<9;k++)if(Math.random()<lam/9){const w=T[i].p.filter(x=>x.l>=2);const sc=w.length?w[Math.random()*w.length|0]:null;g[i]++;ev.push({m:5+(Math.random()*115|0),t:i,n:sc?sc.n:"Own goal"})}}
- ev.sort((a,b)=>a.m-b.m);let pen=false,win=g[0]>g[1]?0:g[1]>g[0]?1:-1;if(win<0){pen=true;win=Math.random()<(.5+(T[0].ovr-T[1].ovr)/40)?0:1}
- Object.assign(s,{ph:"end",res:{g,ev,win,pen,ovr:[T[0].ovr,T[1].ovr]}});commit(s)}
+function sell(){const s=st,c=card();if(s.lead!==null){s.bud[s.lead]-=s.price;s.spent[s.lead]+=s.price;s.sq[s.lead].push(s.q[s.i]);s.last=`${c.n} joined ${s.names[s.lead]} for $${s.price}M`;s.adv=Date.now()+2600}else{s.last=`${c.n} got no bids`;s.adv=Date.now()+1300}s.ph="sold";commit(s)}
+function finish(s){const g=[0,0],ev=[],tot=s.spent[0]+s.spent[1]+40,sh=[(s.spent[0]+20)/tot,(s.spent[1]+20)/tot];
+ for(let i=0;i<2;i++){const lam=0.7+2.0*sh[i];for(let k=0;k<9;k++)if(Math.random()<lam/9){const w=s.sq[i].map(k=>POOL[k]).filter(x=>x.l>=2);g[i]++;ev.push({m:5+(Math.random()*115|0),t:i,n:w.length?w[Math.random()*w.length|0].n:"Own goal"})}}
+ ev.sort((a,b)=>a.m-b.m);let pen=false,win=g[0]>g[1]?0:g[1]>g[0]?1:-1;if(win<0){pen=true;win=Math.random()<sh[0]?0:1}
+ Object.assign(s,{ph:"end",res:{g,ev,win,pen,ovr:[0,0]}});commit(s)}
 /* rendering */
 function render(){
  $("lobby").classList.toggle("hide",st.ph!=="lobby");$("game").classList.toggle("hide",!(st.ph==="bid"||st.ph==="sold"));$("end").classList.toggle("hide",st.ph!=="end");
@@ -130,7 +133,7 @@ function render(){
  [0,1].forEach(i=>{$("pl"+i).className="pl p"+i+(st.lead===i&&!sold?" lead":"");$("pl"+i).innerHTML=`<div class="nm">${esc(st.names[i])}${me()===i?" (you)":""}</div><div class="bud">$${st.bud[i]}M</div><div class="meter"><i style="width:${st.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${st.sq[i].length}</b>/11 · ${st.f[i]}</div>${pitch(i)}`;
   const nxt=st.price+(st.lead===null?-1:0);
   $("c"+i).innerHTML=[1,5,10].map(n=>`<button data-p="${i}" data-n="${n}" ${(sold||need(i,c.l)<1||nxt+n>maxBid(i)||(mode==="online"&&me()!==i))?"disabled":""}>+${n}</button>`).join("")});
- if(key!==lastKey){lastKey=key;const m=isMys(st.i)&&!sold,el=$("card");el.innerHTML=m?`<div class="card mys in"><div class="tp"><small>${LN[c.l]}</small></div><div class="q">?</div><div class="cn">Mystery ${LN[c.l].toLowerCase()}</div></div>`:`<div class="card ${isMys(st.i)?"flip":(sold?"":"in")}"><div class="tp">${c.r}<small>${c.p}</small></div>${face(c.n,96)}<div class="cn">${esc(c.n)}</div>${sold?`<div class="stamp">${st.lead!==null?"SOLD to "+esc(st.names[st.lead]):"NO BIDS"}</div>`:""}</div>`}
+ if(key!==lastKey){lastKey=key;const m=isMys(st.i)&&!sold,el=$("card");el.innerHTML=m?`<div class="card mys in"><div class="tp"><small>${LN[c.l]}</small></div><div class="q">?</div><div class="cn">Mystery ${LN[c.l].toLowerCase()}</div></div>`:`<div class="card ${isMys(st.i)?"flip":(sold?"":"in")}"><div class="tp"><small>${c.p}</small></div><div><img id="cimg" class="ph" data-n="${esc(c.n)}" alt="" ${ensureImg(c.n)?`src="${esc(IMG[c.n])}"`:""} onload="this.style.display='block'" onerror="this.remove()"><div class="cn">${esc(c.n)}</div><div class="ci">${esc(c.c)}</div><div class="ci">${flag(c.k)} ${esc(c.nat)}</div></div><div></div>${sold?`<div class="stamp">${st.lead!==null?"SOLD to "+esc(st.names[st.lead]):"NO BIDS"}</div>`:""}</div>`}
  const pr=$("price");pr.textContent="$"+st.price+"M";if(lastPrice!==st.price){pr.classList.remove("pop");void pr.offsetWidth;pr.classList.add("pop");lastPrice=st.price}
  $("who").className="who"+(st.lead===null?"":" w"+st.lead);$("who").textContent=st.lead===null?"No bids yet":"Winning: "+st.names[st.lead];
  $("msg").textContent=st.last||"Bid before the timer runs out. Keep $1M for each empty slot."}
@@ -146,12 +149,13 @@ function lobby(){const L=$("lobby"),on=mode==="online",taken=i=>st.seats[i]&&st.
  if($("go"))$("go").onclick=begin}
 async function claim(i){try{const s=await doc.get();let d=s.exists?s.data():null;if(!d||d.ph!=="lobby")d=fresh();if(d.seats[i]&&d.seats[i]!==myId)return;d.seats[i]=myId;d.names[i]=nameIn.n||"Player "+(i+1);d.f[i]=nameIn.f;mode="online";st=d;await doc.set(JSON.parse(JSON.stringify(d)));render()}catch(e){$("stat").textContent="Could not join. You may need edit access."}}
 function endView(){const r=st.res,E=$("end"),w=r.win;
- E.innerHTML=`<div class="res"><div class="score">${r.g[0]} : ${r.g[1]}</div><h2 style="text-align:center;font-size:34px">${esc(st.names[w])} wins${r.pen?" on penalties":""}</h2><ul class="ev">${r.ev.map(e=>`<li><b>${e.m}'</b><span style="color:${e.t?"#8dbcff":"#f08bff"}">${esc(e.n)}</span></li>`).join("")||"<li>No goals in 120 minutes</li>"}</ul><div class="row">${[0,1].map(i=>`<div class="pl p${i}"><div class="nm">${esc(st.names[i])} · ${r.ovr[i]}</div>${pitch(i,true)}</div>`).join("")}</div>${host()?'<button class="big gold" id="again">Play again</button>':""}</div>`;
+ E.innerHTML=`<div class="res"><div class="score">${r.g[0]} : ${r.g[1]}</div><h2 style="text-align:center;font-size:34px">${esc(st.names[w])} wins${r.pen?" on penalties":""}</h2><ul class="ev">${r.ev.map(e=>`<li><b>${e.m}'</b><span style="color:${e.t?"#8dbcff":"#f08bff"}">${esc(e.n)}</span></li>`).join("")||"<li>No goals in 120 minutes</li>"}</ul><div class="row">${[0,1].map(i=>`<div class="pl p${i}"><div class="nm">${esc(st.names[i])}</div>${pitch(i,true)}<ul class="ev">${st.sq[i].map(k=>{const q=POOL[k];return`<li>${flag(q.k)} <span>${esc(q.n)} · ${esc(q.c)}</span><b style="margin-left:auto">${q.p}</b></li>`}).join("")}</ul></div>`).join("")}</div>${host()?'<button class="big gold" id="again">Play again</button>':""}</div>`;
  if($("again"))$("again").onclick=()=>{const n=st.names.slice(),f=st.f.slice(),s=fresh();if(mode==="local"){st=s;st.names=n;st.f=f;begin()}else{s.ph="lobby";commit(s);location.reload()}};
  if(!E.dataset.c||E.dataset.c!==String(st.q.length+r.g)){E.dataset.c=String(st.q.length+r.g);confetti()}}
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let k=0;k<40;k++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${["#f6c64a","#d23df0","#3d8bff","#fff"][k%4]};animation-delay:${Math.random()*.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||!st||st.ph!=="bid")return;const i=+b.dataset.p,n=+b.dataset.n;st.price+=st.lead===null?n-1:n;st.lead=i;st.dl=Math.max(st.dl,Date.now()+6000);commit(st)});
 setInterval(()=>{if(!st||!mode)return;const now=Date.now();if(st.ph==="bid"){const left=st.dl-now;$("bar").style.width=Math.max(0,Math.min(100,left/120))+"%";if(left<=0&&host())sell()}else if(st.ph==="sold"&&host()&&now>st.adv)next(st)},250);
+fetch("players.json").then(r=>r.json()).then(a=>{if(Array.isArray(a)&&a.length>=50&&mode===null){POOL=a.filter(p=>p.n&&p.p in LINE).map(p=>({n:p.n,p:p.p,c:p.c||"",k:p.k||"",nat:p.nat||"",i:p.i||"",r:0,l:LINE[p.p]}));POOL.forEach(p=>{if(p.i)IMG[p.n]=p.i});$("stat").textContent=POOL.length+" players loaded"}}).catch(()=>{});
 st=fresh();render();
 (async()=>{try{const u=await claude.use("user");if(u&&u.id)myId=await u.id()}catch(e){}
  try{db=await Promise.race([claude.use("db"),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){db=null}
