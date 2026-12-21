@@ -1,0 +1,4 @@
+{
+  "buildCommand": "python3 fetch_players.py",
+  "outputDirectory": "."
+}
