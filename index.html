@@ -93,7 +93,7 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .ni{width:100%;min-height:44px;border-radius:10px;border:2px solid #2b3188;background:#10175f;color:#fff;font:800 22px "Barlow Condensed";text-align:center}
 
 /* 2-second Shortcut Toast */
-#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#0e1238f2;border:2px solid var(--gold);color:#fff;padding:6px 16px;border-radius:99px;font:800 22px/1.1 "Barlow Condensed";letter-spacing:.03em;box-shadow:0 8px 24px #000b;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#0e1238f2;border:2px solid var(--gold);color:#fff;padding:6px 16px;border-radius:99px;font:800 22px/1.1 "Barlow Condensed";letter-spacing:.03em;box-shadow:0 8px 24px #000b;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
 #toast.show{opacity:1}
 
 /* FotMob-style Lineup Builder */
@@ -109,6 +109,12 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .fm-ovr{background:#232323;border:1px solid #3a3a3a;border-radius:10px;padding:4px 10px;text-align:center}
 .fm-ovr b{font:800 22px/1 "Barlow Condensed";color:#4ade80;display:block}
 .fm-ovr span{font:600 10px/1 Barlow,sans-serif;color:#9ca3af;letter-spacing:.05em}
+.fm-rstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 12px;background:#151515;border-bottom:1px solid var(--fm-line)}
+.fm-rcell{background:#212121;border:1px solid #303030;border-radius:8px;padding:5px 4px;text-align:center}
+.fm-rcell b{font:800 20px/1 "Barlow Condensed";color:#fff;display:block}
+.fm-rcell span{font:700 10px/1.2 Barlow,sans-serif;color:#9ca3af;letter-spacing:.06em}
+.fm-rcell.ovr{background:#122b1e;border-color:#22c55e66}
+.fm-rcell.ovr b{color:#4ade80}
 
 .fm-pitch{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1/1.08;background:linear-gradient(180deg,#0f824a 0%,#0b6b3d 100%);overflow:hidden;border-bottom:1px solid #095230}
 .fm-pitch svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -192,7 +198,13 @@ const FORM_DEFS={
   "3-5-2":{lines:[1,3,5,2],pos:[[50,89],[26,72],[50,74],[74,72],[13,44],[32,48],[50,52],[68,48],[87,44],[36,18],[64,18]]},
   "3-4-3":{lines:[1,3,4,3],pos:[[50,89],[26,72],[50,74],[74,72],[16,46],[39,48],[61,48],[84,46],[20,19],[50,15],[80,19]]},
   "5-3-2":{lines:[1,5,3,2],pos:[[50,89],[12,66],[31,73],[50,75],[69,73],[88,66],[24,44],[50,46],[76,44],[36,18],[64,18]]},
-  "4-1-4-1":{lines:[1,4,5,1],pos:[[50,89],[16,71],[38,73],[62,73],[84,71],[50,55],[16,35],[38,37],[62,37],[84,35],[50,15]]}
+  "4-1-4-1":{lines:[1,4,5,1],pos:[[50,89],[16,71],[38,73],[62,73],[84,71],[50,55],[16,35],[38,37],[62,37],[84,35],[50,15]]},
+  "4-3-1-2":{lines:[1,4,4,2],pos:[[50,89],[16,71],[38,73],[62,73],[84,71],[24,49],[50,55],[76,49],[50,33],[36,16],[64,16]]},
+  "4-3-2-1":{lines:[1,4,5,1],pos:[[50,89],[16,71],[38,73],[62,73],[84,71],[24,50],[50,54],[76,50],[34,31],[66,31],[50,14]]},
+  "4-2-2-2":{lines:[1,4,4,2],pos:[[50,89],[16,71],[38,73],[62,73],[84,71],[36,53],[64,53],[22,33],[78,33],[36,15],[64,15]]},
+  "4-5-1":{lines:[1,4,5,1],pos:[[50,89],[16,71],[38,73],[62,73],[84,71],[14,41],[32,46],[50,50],[68,46],[86,41],[50,15]]},
+  "3-4-2-1":{lines:[1,3,4,3],pos:[[50,89],[26,72],[50,74],[74,72],[16,49],[39,51],[61,51],[84,49],[33,28],[67,28],[50,14]]},
+  "5-4-1":{lines:[1,5,4,1],pos:[[50,89],[12,67],[31,73],[50,75],[69,73],[88,67],[18,43],[39,46],[61,46],[82,43],[50,15]]}
 };
 const FORM_NAMES=Object.keys(FORM_DEFS);
 
@@ -233,7 +245,7 @@ const sur=n=>n.split(" ").pop().toUpperCase();
 const empty=i=>SLOTS-G.sq[i].length;
 const maxBid=i=>G.bud[i]-Math.max(0,empty(i)-1);
 const need=(i,l)=>CAP[l]-G.sq[i].filter(k=>POOL[k].l===l).length;
-const can=(i,n)=>{const c=POOL[G.q[G.i]];return G.ph==="bid"&&G.solo<0&&G.lead!==i&&need(i,c.l)>0&&(G.lead===null?G.price+n-1:G.price+n)<=maxBid(i)};
+const can=(i,n)=>{const c=POOL[G.q[G.i]];return G.ph==="bid"&&G.solo<0&&G.lead!==i&&need(i,c.l)>0&&(G.price+n)<=maxBid(i)};
 const validC=(i,v)=>G&&G.ph==="bid"&&G.solo<0&&G.lead!==i&&need(i,POOL[G.q[G.i]].l)>0&&Number.isInteger(v)&&v>=(G.lead===null?G.price:G.price+1)&&v<=maxBid(i);
 const SIL='<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#7a5a14" opacity=".45"/><path d="M12 100q4-34 38-34t38 34z" fill="#7a5a14" opacity=".45"/></svg>';
 
@@ -297,7 +309,8 @@ async function rejoin(){try{const c=localStorage.getItem("room");if(!c||!window.
 function next(){let j=G.i+1;const el=j=>[0,1].filter(i=>need(i,POOL[G.q[j]].l)>0);while(j<G.q.length&&!el(j).length)j++;
  if(j>=G.q.length)return finish();
  const b=el(j),k=G.q[j],solo=b.length===1?b[0]:-1;let mys=solo>=0;if(!mys){if(G.gap<=0){mys=true;G.gap=3+(Math.random()*3|0)}else G.gap--}
- Object.assign(G,{i:j,ph:"bid",price:Math.min(baseOf(k),solo>=0?maxBid(solo):Math.max(...b.map(maxBid))),lead:null,nb:false,rv:false,mys,solo,forced:false,dl:0});
+ const startP=mys?Math.max(1,Math.round(BUDGET*0.04)):baseOf(k);
+ Object.assign(G,{i:j,ph:"bid",price:Math.min(startP,solo>=0?maxBid(solo):Math.max(...b.map(maxBid))),lead:null,nb:false,rv:false,mys,solo,forced:false,dl:0});
  draw()}
 function sell(){const k=G.q[G.i],l=G.lead;G.bud[l]-=G.price;G.spent[l]+=G.price;G.sq[l].push(k);if(!G.paid)G.paid={};G.paid[k]=G.price;if(G.mys)G.hid.push(k)}
 function main(){if(G.ph==="intro")return next();
@@ -325,16 +338,10 @@ function slotHTML(i){
 
 function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const key=G.i+G.ph+G.rv+G.nb,anim=key!==lastKey?" anim":"";lastKey=key;
- const curHid=G.ph==="sold"&&G.mys&&!G.rv&&!G.nb;
  [0,1].forEach(i=>{
-  // During mystery sold (before reveal), hide spent amount from display so price can't be guessed!
-  const dispBud=curHid&&G.lead===i?(G.bud[i]+G.price):G.bud[i];
   $("p"+i).className="side s"+i+(G.lead===i&&G.ph==="bid"?" lead":"");
-  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(names[i][0]||"?")}</div><div><div class="nm">${esc(names[i])}</div><div class="bud">$${dispBud}M</div></div></div><div class="bar"><i style="width:${dispBud/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
-  const bidLabels=G.mys&&!G.rv
-    ? [[G.lead===null?"BID":"+1",1],["+5",5],["+10",10]]
-    : [[G.lead===null?"BID":"+1",1],["+5",5],["+10",10]];
-  $("b"+i).innerHTML=bidLabels.map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="${G.mys&&!G.rv?"Blind bid $M":"Custom bid $M"}" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
+  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(names[i][0]||"?")}</div><div><div class="nm">${esc(names[i])}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
+  $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",G.lead===null?0:1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
  const card=hid?`<div class="shield mys${anim}"><div class="o"></div><div class="i"></div><div class="q">?</div><div class="mt">MYSTERY<br>${MYS[c.l]}</div></div>`
@@ -346,8 +353,7 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  else{pill=`<div class="pill p${L}">${esc(names[L].toUpperCase())} GOT ${esc(sur(c.n))}!</div>`;mb="NEXT PLAYER"}
  const fn=G.solo>=0&&!sold?`<div class="fnote">Only ${esc(names[G.solo])} still needs a ${LN[c.l]}. Take it or skip it.</div>`:"",left=Math.max(0,G.dl-now()),
  tm=sold?"":`<div class="tmr" style="${L===null?"visibility:hidden":""}"><i id="tbar" style="width:${left/100}%"></i></div><div class="tnum" id="tnum">${L===null?"&nbsp;":Math.ceil(left/1000)}</div>`;
- // Hide price completely during Mystery player auction until revealed!
- const priceHTML=(G.nb&&sold)?"":hid?`<div class="price mysp">PRICE HIDDEN</div>`:`<div class="price">$${G.price}M</div>`;
+ const priceHTML=(G.nb&&sold)?"":`<div class="price">$${G.price}M</div>`;
  $("ctr").innerHTML=card+priceHTML+pill+fn+tm+`<button class="mainb" id="mainb" ${canMain()?"":"disabled"}>${mb}</button>${G.solo>=0&&!sold?'<button class="mainb skip" id="skipb" '+(canMain()?"":"disabled")+'>SKIP</button>':""}`}
 
 // Build best default 16-player ordering for a given formation (first 11 starters, last 5 bench)
@@ -384,6 +390,16 @@ function teamOVR(i){
   const ord=getOrder(i).slice(0,11);
   if(!ord.length)return 0;
   return Math.round(ord.reduce((s,k)=>s+(POOL[k].r||75),0)/ord.length);
+}
+function squadRatings(i){
+  const all=G.sq[i].map(k=>POOL[k]);
+  const avg=arr=>arr.length?Math.round(arr.reduce((s,p)=>s+(p.r||75),0)/arr.length):0;
+  const gk=avg(all.filter(p=>p.l===0));
+  const def=avg(all.filter(p=>p.l===1));
+  const mid=avg(all.filter(p=>p.l===2));
+  const att=avg(all.filter(p=>p.l===3));
+  const ovr=avg(all);
+  return{gk,def,mid,att,ovr};
 }
 
 // Advanced Realistic Match Simulation
@@ -518,8 +534,15 @@ function lineupHTML(i){
           <div class="fm-tsub">Tap two players to swap · ${fName}</div>
         </div>
       </div>
-      <div class="fm-ovr"><b>${ovr}</b><span>OVR</span></div>
+      <div class="fm-ovr"><b>${ovr}</b><span>XI OVR</span></div>
     </div>
+    ${(()=>{const sr=squadRatings(i);return `<div class="fm-rstrip">
+      <div class="fm-rcell"><b>${sr.gk}</b><span>GK</span></div>
+      <div class="fm-rcell"><b>${sr.def}</b><span>DEF</span></div>
+      <div class="fm-rcell"><b>${sr.mid}</b><span>MID</span></div>
+      <div class="fm-rcell"><b>${sr.att}</b><span>ATT</span></div>
+      <div class="fm-rcell ovr"><b>${sr.ovr}</b><span>SQUAD</span></div>
+    </div>`})()}
     <div class="fm-pitch">
       ${pitchSVG()}
       ${nodes}
@@ -555,6 +578,13 @@ function simHTML(){
     </div>
     <h1 style="margin:6px 0 0;font-size:30px">${esc(names[r.win])} wins${r.pen?` on penalties (${r.ps[0]}-${r.ps[1]})`:""}!</h1>
     <div class="sim-motm">⭐ MOTM: <b>${esc(r.motm)}</b></div>
+    ${(()=>{const s0=squadRatings(0),s1=squadRatings(1);return `<div class="stats-grid" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2b3188">
+      ${bar("FULL SQUAD OVR",s0.ovr,s1.ovr)}
+      ${bar("GK RATING",s0.gk,s1.gk)}
+      ${bar("DEFENCE RATING",s0.def,s1.def)}
+      ${bar("MIDFIELD RATING",s0.mid,s1.mid)}
+      ${bar("ATTACK RATING",s0.att,s1.att)}
+    </div>`})()}
     <div class="stats-grid">
       ${bar("POSSESSION",r.poss[0],r.poss[1],v=>v+"%")}
       ${bar("EXPECTED GOALS (xG)",r.xg[0],r.xg[1],v=>v.toFixed(2))}
@@ -606,7 +636,7 @@ async function downloadLineupPNG(i){
   ctx.textAlign="left";ctx.font="800 38px Barlow Condensed, sans-serif";
   ctx.fillText(`${names[i]} XI`,104,44);
   ctx.fillStyle="#9ca3af";ctx.font="600 20px Barlow, sans-serif";
-  ctx.fillText(`${fName} · Champions Auction · $${G.spent[i]}M Spent`,104,76);
+  const _sr=squadRatings(i);ctx.fillText(`${fName} · GK ${_sr.gk} · DEF ${_sr.def} · MID ${_sr.mid} · ATT ${_sr.att} · SQ ${_sr.ovr}`,104,76);
   // OVR Badge
   ctx.fillStyle="#222";ctx.strokeStyle="#4ade80";ctx.lineWidth=3;
   ctx.beginPath();ctx.roundRect(W-130,22,96,66,14);ctx.fill();ctx.stroke();
@@ -706,13 +736,13 @@ document.addEventListener("click",e=>{
     const k=+pkEl.dataset.pk,p=POOL[k];
     if(p&&!G.hid.includes(k)){
       const paid=(G.paid&&G.paid[k])||0;
-      showToast(`${p.r||75} • $${paid}M`);
+      showToast(`${p.n} • ${p.r||75} • $${paid}M`);
     }
     return;
   }
 
   const b=T.closest("[data-b]");
-  if(b&&G&&G.ph==="bid"){const[i,n]=b.dataset.b.split(",").map(Number);act(()=>{if(!can(i,n)||!mine(i))return false;G.price+=G.lead===null?n-1:n;G.lead=i;G.dl=now()+10000;draw()},sig());return}
+  if(b&&G&&G.ph==="bid"){const[i,n]=b.dataset.b.split(",").map(Number);act(()=>{if(!can(i,n)||!mine(i))return false;G.price+=n;G.lead=i;G.dl=now()+10000;draw()},sig());return}
   if(T.closest("#skipb")&&G){act(()=>{if(G.ph!=="bid"||G.solo<0||!canMain())return false;G.nb=true;G.ph="sold";draw()},sig());return}
   if(T.closest("#mainb")&&G){act(()=>{if(!canMain())return false;main()},sig());return}
   const cb=T.closest("[data-c]");if(cb&&G&&G.ph==="bid"){const i=+cb.dataset.c,v=parseInt(document.querySelector('.cb[data-i="'+i+'"]').value);act(()=>{if(!validC(i,v)||!mine(i))return false;G.price=v;G.lead=i;G.dl=now()+10000;draw()},sig());return}
