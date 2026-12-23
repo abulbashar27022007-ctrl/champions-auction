@@ -268,6 +268,223 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .hub-join .note{margin:0 0 6px;font-size:12px}
 .hub-back{align-self:flex-start;margin:0 0 4px}
 
+
+/* === Modern Broadcast Polish & Smooth 60fps Animations === */
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 15% -5%, #2b3fa855 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 10%, #e040fb26 0%, transparent 58%),
+    radial-gradient(ellipse 65% 50% at 50% 105%, #00c8ff22 0%, transparent 62%),
+    linear-gradient(175deg,#070b24 0%,#0b1038 45%,#05071b 100%) !important;
+  background-attachment:fixed;
+}
+
+/* Frosted glass depth on key cards */
+.hcard,.hl-card,.dr-opt,.hl-score,.dr-head,.hub-join,.hl-winbox,.fm-rstrip,.dr-mc{
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px #00000055,inset 0 1px 0 #ffffff1a;
+}
+
+/* Crisp spring toast */
+#toast{
+  transform:translateX(-50%) translateY(-10px) scale(.94);
+  transition:opacity .22s cubic-bezier(.22,1,.36,1),transform .26s cubic-bezier(.22,1,.36,1);
+}
+#toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0) scale(1);
+}
+
+/* Tactile button press physics */
+button,.hcard,.dr-opt,.dr-chip,.backb,.gtab,.hl-btn,.mainb{
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease,filter .2s ease,opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
+  transform:scale(.965) !important;
+}
+
+/* Primary CTA subtle shine sweep */
+.mainb.big{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 6px 20px #0006,inset 0 1px 0 #ffffff40;
+}
+.mainb.big:not(:disabled)::after{
+  content:"";
+  position:absolute;
+  top:0;left:-120%;
+  width:60%;height:100%;
+  background:linear-gradient(105deg,transparent 20%,#ffffff40 50%,transparent 80%);
+  transform:skewX(-18deg);
+  pointer-events:none;
+}
+
+/* Smooth gradient accent on main titles */
+#lobby h1{
+  letter-spacing:.03em;
+  text-shadow:0 4px 18px #3b5bff55;
+}
+
+/* Active slot & card highlights */
+.dr-need.act0{box-shadow:0 0 14px #e040fb44;border-color:var(--m)}
+.dr-need.act1{box-shadow:0 0 14px #38bdf844;border-color:var(--c)}
+.hcard::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 12% 20%,#ffffff12 0%,transparent 50%);
+  pointer-events:none;
+}
+.hcard-ico{
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.hcard:hover .hcard-ico{
+  transform:scale(1.08) rotate(-3deg);
+}
+
+/* Motion keyframes (respects reduced-motion) */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(18px) scale(.97)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  @keyframes popReveal{
+    0%{opacity:.2;transform:scale(.7) rotateY(40deg)}
+    60%{opacity:1;transform:scale(1.09) rotateY(-4deg)}
+    100%{opacity:1;transform:scale(1) rotateY(0)}
+  }
+  @keyframes cardWinPulse{
+    0%{box-shadow:0 0 0 0 #22c55e88}
+    70%{box-shadow:0 0 0 14px #22c55e00}
+    100%{box-shadow:0 0 18px #22c55e44}
+  }
+  @keyframes cardShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-6px)}
+    45%{transform:translateX(5px)}
+    70%{transform:translateX(-3px)}
+    88%{transform:translateX(2px)}
+  }
+  @keyframes shineSweep{
+    0%{left:-120%}
+    32%,100%{left:150%}
+  }
+  @keyframes floatBadge{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-3px)}
+  }
+  @keyframes softGlow{
+    0%,100%{opacity:.92}
+    50%{opacity:1;filter:brightness(1.12)}
+  }
+
+  /* Screen entrance */
+  #lobby:not(.hide),#hl:not(.hide),#draft:not(.hide),#end:not(.hide){
+    animation:fadeUp .32s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  /* Staggered Game Hub Cards */
+  .hcard{animation:fadeUp .38s cubic-bezier(.22,1,.36,1) both}
+  .hcard:nth-child(1){animation-delay:0ms}
+  .hcard:nth-child(2){animation-delay:75ms}
+  .hcard:nth-child(3){animation-delay:150ms}
+  .hcard-ico{animation:floatBadge 3.6s ease-in-out infinite}
+  .hcard:nth-child(2) .hcard-ico{animation-delay:.6s}
+  .hcard:nth-child(3) .hcard-ico{animation-delay:1.2s}
+
+  /* Staggered Snake Draft Cards */
+  .dr-opt{animation:fadeUp .3s cubic-bezier(.22,1,.36,1) both}
+  .dr-opt:nth-child(1){animation-delay:0ms}
+  .dr-opt:nth-child(2){animation-delay:42ms}
+  .dr-opt:nth-child(3){animation-delay:84ms}
+  .dr-opt:nth-child(4){animation-delay:126ms}
+  .dr-opt:nth-child(5){animation-delay:168ms}
+
+  /* Higher or Lower Cards & Reveal */
+  .hl-card{animation:fadeUp .34s cubic-bezier(.22,1,.36,1) both}
+  .hl-card:nth-child(2){animation-delay:65ms}
+  .hl-card.win{animation:cardWinPulse .65s ease-out both}
+  .hl-card.lose{animation:cardShake .42s ease-in-out both}
+  .hl-card.win .hl-rat,.hl-card.lose .hl-rat{animation:popReveal .42s cubic-bezier(.22,1,.36,1) both}
+
+  /* CTA shine */
+  .mainb.big:not(:disabled)::after{animation:shineSweep 4.8s ease-in-out infinite}
+
+  /* Live turn badge glow */
+  .dr-turn,.hl-rnd{animation:softGlow 2.4s ease-in-out infinite}
+}
+
+
+/* === Iconic Legendary / Icon Card Design === */
+.icon-badge{
+  display:inline-flex;align-items:center;gap:3px;
+  background:linear-gradient(180deg,#5f4311,#2c1e06);
+  color:#fde68a;border:1px solid #f5d061;
+  border-radius:99px;padding:1px 7px;
+  font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;line-height:1.25;
+  box-shadow:0 2px 6px #0006;
+}
+
+/* Auction Shield - Luxury Champagne Ivory & Gold Icon Card */
+.shield.icon .o{
+  background:linear-gradient(160deg,#fef3c7 0%,#d4af37 32%,#fef9e7 55%,#a67c00 100%) !important;
+  filter:drop-shadow(0 0 18px #f5d06188) drop-shadow(0 12px 24px #000a);
+}
+.shield.icon .i{
+  background:
+    repeating-linear-gradient(-45deg,#ffffff28 0 10px,transparent 10px 22px),
+    linear-gradient(175deg,#fffdf5 0%,#f5e6c4 45%,#dec081 78%,#c99a3a 100%) !important;
+  color:#2b1d07 !important;
+}
+.shield.icon .pos,.shield.icon .rat{color:#3b2606 !important;text-shadow:0 1px 0 #ffffff99}
+.shield.icon .cn{color:#1f1404 !important;text-shadow:0 1px 0 #fff9}
+.shield.icon .ci{color:#4a320b !important}
+.shield.icon .icon-badge{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;
+  font-size:10px;padding:2px 9px;
+}
+
+/* Higher or Lower - Icon Card */
+.hl-card.icon{
+  background:
+    repeating-linear-gradient(-45deg,#ffffff1c 0 8px,transparent 8px 18px),
+    linear-gradient(165deg,#fffbef 0%,#f3e1b7 48%,#cfa756 100%) !important;
+  border:2.5px solid #f5d061 !important;
+  box-shadow:0 0 22px #facc1555,0 10px 24px #0007,inset 0 1px 0 #fff !important;
+  color:#2b1d07 !important;
+}
+.hl-card.icon .hl-img{border-color:#b8860b !important;box-shadow:0 0 12px #f5d06188;background:#fff8e1}
+.hl-card.icon .hl-name{color:#1f1404 !important}
+.hl-card.icon .hl-meta{color:#4a330e !important}
+.hl-card.icon .hl-rat{color:#784f07 !important;text-shadow:0 1px 0 #ffffffaa}
+.hl-card.icon .hl-rat.hid{color:#8a6d3b !important}
+.hl-card.icon .icon-badge{position:absolute;top:6px;right:6px;font-size:9px;padding:1px 6px}
+
+/* Snake Draft - Icon Row Card */
+.dr-opt.icon{
+  background:
+    repeating-linear-gradient(-45deg,#ffffff22 0 10px,transparent 10px 22px),
+    linear-gradient(95deg,#fffbef 0%,#f2dfb0 52%,#d2a84f 100%) !important;
+  border:2px solid #f5d061 !important;
+  box-shadow:0 0 16px #facc1544,0 6px 16px #0006,inset 0 1px 0 #fff !important;
+  color:#241806 !important;
+}
+.dr-opt.icon .dr-av{border-color:#b8860b !important;background:#fff8e1;box-shadow:0 0 10px #f5d06188}
+.dr-opt.icon .dr-info .dn{color:#1f1404 !important;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dr-opt.icon .dr-info .dm{color:#4d340d !important}
+.dr-opt.icon .dr-rat{color:#6f4605 !important;text-shadow:0 1px 0 #ffffffaa}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes iconAura{
+    0%,100%{filter:drop-shadow(0 0 14px #f5d06166) drop-shadow(0 12px 24px #000a)}
+    50%{filter:drop-shadow(0 0 26px #fde047aa) drop-shadow(0 12px 26px #000a)}
+  }
+  .shield.icon .o{animation:iconAura 2.8s ease-in-out infinite}
+}
+
 </style>
 </head>
 <body>
@@ -327,18 +544,23 @@ function baseOf(k){
   const p=POOL[k],r=p.r||75,h=hash(p.n+"_"+p.c);
   const scale=BUDGET/250;
   let base;
-  if(r>=90) base=24+(h%11);        // $24M - $34M
-  else if(r>=87) base=17+(h%10);   // $17M - $26M
-  else if(r>=84) base=11+(h%9);    // $11M - $19M
-  else if(r>=80) base=6+(h%8);     // $6M  - $13M
+  if(r>=94) base=38+(h%9);         // $38M - $46M (GOAT Icons: Pelé, Maradona, R9, Zidane)
+  else if(r>=92) base=31+(h%9);    // $31M - $39M (Elite Icons: Cruyff, Maldini, Ronaldinho...)
+  else if(r>=90) base=24+(h%9);    // $24M - $32M
+  else if(r>=87) base=17+(h%9);    // $17M - $25M
+  else if(r>=84) base=11+(h%8);    // $11M - $18M
+  else if(r>=80) base=6+(h%7);     // $6M  - $12M
   else if(r>=75) base=3+(h%6);     // $3M  - $8M
   else base=1+(h%4);               // $1M  - $4M
-  // Slight position premium (attackers slightly more varied/higher)
+  // Slight Icon prestige & attacker premium
+  if((p.c||"").includes("(Icon)")) base+=2;
   if(p.l===3&&r>=82) base+=1+(h%3);
   if(p.l===0&&r<80) base=Math.max(1,base-1);
   return Math.max(1,Math.round(base*scale));
 }
 const sur=n=>n.split(" ").pop().toUpperCase();
+const isIcon=p=>!!(p&&p.c&&p.c.includes("(Icon)"));
+const cleanClub=c=>(c||"").replace(/\s*\(Icon\)\s*/i,"").trim();
 const empty=i=>SLOTS-G.sq[i].length;
 const maxBid=i=>G.bud[i]-Math.max(0,empty(i)-1);
 const need=(i,l)=>CAP[l]-G.sq[i].filter(k=>POOL[k].l===l).length;
@@ -428,7 +650,7 @@ function onRoom(snap){const v=snap.val();if(!v){setStat("Room closed");return le
  const m=v.meta||{};roomMeta=m;mySeat=(m.seats||[]).indexOf(CID);
  names=[(m.names&&m.names[0])||"Player 1",(m.names&&m.names[1])||"Player 2"];pics=[(m.pics&&m.pics[0])||null,(m.pics&&m.pics[1])||null];
  if(m.gtype&&GTYPE_LABEL[m.gtype])gameType=m.gtype;
- if(v.state&&v.state.j){try{G=JSON.parse(v.state.j)}catch(e){return}BUDGET=G.B||BUDGET;if(!G.paid)G.paid={};if(!G.form)G.form=["4-3-3","4-3-3"];if(!G.order)G.order=[[],[]];
+ if(v.state&&v.state.j){try{G=JSON.parse(v.state.j)}catch(e){return}BUDGET=G.B||BUDGET;if(!G.paid)G.paid={};if(!G.spent)G.spent=[0,0];if(!G.bud)G.bud=[0,0];if(!G.form)G.form=["4-3-3","4-3-3"];if(!G.order)G.order=[[],[]];
   if(G.pn!==POOL.length)setStat("The player lists on the two phones differ. Reload both phones.");
   hideAll();
   if(G.gtype==="hl"){$("hl").classList.remove("hide");renderHL()}
@@ -514,7 +736,7 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
  const card=hid?`<div class="shield mys${anim}"><div class="o"></div><div class="i"></div><div class="q">?</div><div class="mt">MYSTERY<br>${MYS[c.l]}</div></div>`
- :`<div class="shield${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div><div class="pos">${c.p}</div><div class="rat">${c.r||""}</div><div class="ph">${(u=>u?`<img src="${esc(u)}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(c.c)}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
+ :`<div class="shield${isIcon(c)?" icon":""}${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div>${isIcon(c)?`<span class="icon-badge">★ ICON</span>`:""}<div class="pos">${c.p}</div><div class="rat">${c.r||""}</div><div class="ph">${(u=>u?`<img src="${esc(u)}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(cleanClub(c.c))}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
  let pill,mb;
  if(!sold){pill=G.solo>=0?`<div class="pill p${G.solo}">${esc(names[G.solo].toUpperCase())}: TAKE IT?<small>or skip it</small></div>`:L===null?'<div class="pill n">NO BIDS YET</div>':L===0?`<div class="pill p0">◀◀ ${esc(names[0].toUpperCase())}</div>`:`<div class="pill p1">${esc(names[1].toUpperCase())} ▶▶</div>`;mb=G.solo>=0?"TAKE":L===null?"NO BIDS":"SOLD"}
  else if(G.nb){pill=`<div class="pill g">${G.solo>=0?"SKIPPED":"NOBODY BID"}</div>`;mb="NEXT PLAYER"}
@@ -723,7 +945,7 @@ function lineupHTML(i){
       <div class="fm-hint">${selSlot&&selSlot.i===i?"Tap target to swap":"Tap player to swap"}</div>
     </div>
     <div class="fm-bench">
-      <div class="fm-bench-h"><span>BENCH (${bench.length})</span><span>$${G.spent[i]}M SPENT</span></div>
+      <div class="fm-bench-h"><span>BENCH (${bench.length})</span><span>${G.gtype==="draft"?"SNAKE DRAFT":`$${(G.spent&&G.spent[i])||0}M SPENT`}</span></div>
       <div class="fm-bench-grid">${benchHTML}</div>
     </div>
     <div class="fm-actions">
@@ -796,10 +1018,12 @@ function newHLGame(){
 }
 function hlCardHTML(k,hideRat,cls){
   const p=POOL[k],u=ensureImg(p.n);
-  return `<div class="hl-card ${cls||""}">
+  const ic=isIcon(p);
+  return `<div class="hl-card${ic?" icon":""} ${cls||""}">
+    ${ic?`<span class="icon-badge">★ ICON</span>`:""}
     <div class="hl-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
     <div class="hl-name">${esc(p.n)}</div>
-    <div class="hl-meta">${esc(p.p)} · ${esc(p.c||"")}<br>${flag(p.k)} ${esc(p.nat||"")}</div>
+    <div class="hl-meta">${esc(p.p)} · ${esc(cleanClub(p.c))}<br>${flag(p.k)} ${esc(p.nat||"")}</div>
     <div class="hl-rat${hideRat?" hid":""}">${hideRat?"?":(p.r||75)}</div>
   </div>`;
 }
@@ -884,16 +1108,59 @@ function renderHL(){
 // GAME 3: DRAFT BATTLE (SNAKE DRAFT → LINEUP & MATCH SIM)
 // =========================================================
 const draftTurnOf=pick=>(Math.floor(pick/2)%2===0)?(pick%2):(1-(pick%2));
-function draftOptions(turn,sq){
+// Serial 1-4-3-3 Starting XI (rounds 1-11), then 5 random Bench rounds (rounds 12-16)
+const DRAFT_STAGES=[
+  {label:"GK",pos:["GK"],line:0},
+  {label:"LB",pos:["LB"],line:1},
+  {label:"CB",pos:["CB"],line:1},
+  {label:"CB",pos:["CB"],line:1},
+  {label:"RB",pos:["RB"],line:1},
+  {label:"MID",pos:["CM","CDM","CAM"],line:2},
+  {label:"MID",pos:["CM","CDM","CAM"],line:2},
+  {label:"MID",pos:["CM","CDM","CAM"],line:2},
+  {label:"LW",pos:["LW"],line:3},
+  {label:"ST",pos:["ST"],line:3},
+  {label:"RW",pos:["RW"],line:3}
+];
+function draftStageLabel(pick){
+  const round=Math.floor(pick/2);
+  return round<DRAFT_STAGES.length?DRAFT_STAGES[round].label:"BENCH (RANDOM)";
+}
+function draftOptions(turn,sq,pick){
   const used=new Set([...sq[0],...sq[1]]);
+  const round=Math.floor(pick/2);
   const needCount=(i,l)=>CAP[l]-sq[i].filter(k=>POOL[k].l===l).length;
-  const avail=POOL.map((_,k)=>k).filter(k=>!used.has(k)&&needCount(turn,POOL[k].l)>0);
-  return shuffle(avail).slice(0,5);
+  // Rounds 1-11: exact same position for all 5 options (1-4-3-3 serial)
+  if(round<DRAFT_STAGES.length){
+    const st=DRAFT_STAGES[round];
+    let avail=POOL.map((_,k)=>k).filter(k=>!used.has(k)&&st.pos.includes(POOL[k].p));
+    if(avail.length<5){
+      const extra=POOL.map((_,k)=>k).filter(k=>!used.has(k)&&POOL[k].l===st.line&&!avail.includes(k));
+      avail=avail.concat(extra);
+    }
+    return shuffle(avail).slice(0,5);
+  }
+  // Rounds 12-16: random positions from remaining needed slots, always keeping GK options while GK is still needed
+  const gkNeed=needCount(turn,0);
+  const availAll=POOL.map((_,k)=>k).filter(k=>!used.has(k)&&needCount(turn,POOL[k].l)>0);
+  if(gkNeed>0){
+    const gks=shuffle(availAll.filter(k=>POOL[k].l===0));
+    const others=shuffle(availAll.filter(k=>POOL[k].l!==0));
+    // Guarantee up to 2 GKs when other positions are still needed (or all GKs if only GK left)
+    const gkCount=others.length===0?5:Math.min(2,gks.length);
+    const chosen=gks.slice(0,gkCount).concat(others.slice(0,5-gkCount));
+    if(chosen.length<5){
+      const fill=gks.slice(gkCount).concat(others.slice(5-gkCount));
+      return shuffle(chosen.concat(fill.slice(0,5-chosen.length)));
+    }
+    return shuffle(chosen);
+  }
+  return shuffle(availAll).slice(0,5);
 }
 function newDraftGame(){
   const sq=[[],[]];
-  const opts=draftOptions(0,sq);
-  return{gtype:"draft",ph:"dr_pick",pick:0,total:SLOTS*2,sq,opts,paid:{},hid:[],B:BUDGET,pn:POOL.length,form:["4-3-3","4-3-3"],order:[[],[]],res:null};
+  const opts=draftOptions(0,sq,0);
+  return{gtype:"draft",ph:"dr_pick",pick:0,total:SLOTS*2,sq,opts,paid:{},spent:[0,0],bud:[0,0],hid:[],B:BUDGET,pn:POOL.length,form:["4-3-3","4-3-3"],order:[[],[]],res:null};
 }
 function draftPick(k){
   if(!G||G.gtype!=="draft"||G.ph!=="dr_pick")return false;
@@ -907,7 +1174,7 @@ function draftPick(k){
     finish();
     return true;
   }
-  G.opts=draftOptions(draftTurnOf(G.pick),G.sq);
+  G.opts=draftOptions(draftTurnOf(G.pick),G.sq,G.pick);
   renderDraft();
   return true;
 }
@@ -916,12 +1183,15 @@ function renderDraft(){
   const el=$("draft");
   const turn=draftTurnOf(G.pick);
   const myTurn=mode!=="online"||mySeat===turn;
+  const roundNum=Math.floor(G.pick/2)+1;
+  const stLbl=draftStageLabel(G.pick);
   const needStr=i=>LN.map((lbl,l)=>`${lbl}:${need(i,l)}`).join(" · ");
   const optsHTML=G.opts.map(k=>{
     const p=POOL[k],u=ensureImg(p.n);
-    return `<button class="dr-opt" data-dr="${k}" ${myTurn?"":"disabled"}>
+    const ic=isIcon(p);
+    return `<button class="dr-opt${ic?" icon":""}" data-dr="${k}" ${myTurn?"":"disabled"}>
       <div class="dr-av">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
-      <div class="dr-info"><div class="dn">${esc(p.n)}</div><div class="dm">${esc(p.p)} · ${esc(p.c||"")} · ${flag(p.k)} ${esc(p.nat||"")}</div></div>
+      <div class="dr-info"><div class="dn">${esc(p.n)}${ic?` <span class="icon-badge">★ ICON</span>`:""}</div><div class="dm">${esc(p.p)} · ${esc(cleanClub(p.c))} · ${flag(p.k)} ${esc(p.nat||"")}</div></div>
       <div class="dr-rat">${p.r||75}</div>
     </button>`;
   }).join("");
@@ -930,10 +1200,10 @@ function renderDraft(){
     return `<div class="dr-mc s${i}"><h4>${esc(names[i])} (${G.sq[i].length}/16)</h4><div class="dr-chips">${chips||'<span style="font-size:10px;color:#64748b">No picks yet</span>'}</div></div>`;
   };
   el.innerHTML=`<div class="dr-wrap">
-    <div class="top-nav"><button class="backb" id="drBack">← Menu</button><span class="dr-pick">PICK ${G.pick+1} / ${G.total}</span></div>
+    <div class="top-nav"><button class="backb" id="drBack">← Menu</button><span class="dr-pick">R${roundNum}/16 · ${stLbl}</span></div>
     <div class="dr-head">
       <div class="dr-turn s${turn}">${esc(names[turn])}'s PICK${myTurn?"":" (waiting…)"}</div>
-      <span style="font-size:11px;color:#9bb0e8">Snake Draft</span>
+      <span style="font-size:11px;color:#9bb0e8">${roundNum<=11?"1-4-3-3 XI":"Bench Pick"} · ${G.pick+1}/${G.total}</span>
     </div>
     <div class="dr-needs">
       <div class="dr-need${turn===0?" act0":""}"><b>${esc(names[0])}</b><br>${needStr(0)}</div>
