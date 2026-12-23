@@ -266,6 +266,31 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .hcard.hc-mv{background:linear-gradient(135deg,#0d3646 0%,#0f163f 68%,#132a46 100%);border-color:#22d3ee66;box-shadow:0 8px 22px #0006,inset 0 1px 0 #22d3ee22}
 .hc-mv .hcard-ico{background:linear-gradient(145deg,#0e4f5c,#09242e);border:1.5px solid #22d3ee77}
 .hc-mv .hcard-meta{color:#67e8f9}
+.hcard.hc-stad{background:linear-gradient(135deg,#1d3d2f 0%,#0f163f 68%,#163226 100%);border-color:#34d39966;box-shadow:0 8px 22px #0006,inset 0 1px 0 #34d39922}
+.hc-stad .hcard-ico{background:linear-gradient(145deg,#11543d,#0a261c);border:1.5px solid #34d39977}
+.hc-stad .hcard-meta{color:#6ee7b7}
+.hcard.hc-cap{background:linear-gradient(135deg,#422014 0%,#0f163f 68%,#3b1f14 100%);border-color:#fb923c66;box-shadow:0 8px 22px #0006,inset 0 1px 0 #fb923c22}
+.hc-cap .hcard-ico{background:linear-gradient(145deg,#6b3114,#2c1409);border:1.5px solid #fb923c77}
+.hc-cap .hcard-meta{color:#fdba74}
+/* Stadium Guess & Capacity Guess games */
+.st-card{width:100%;max-width:360px;background:linear-gradient(160deg,#15235c 0%,#0b1133 72%,#0d2a24 100%);border:2px solid #34d39966;border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 12px 30px #0008,inset 0 1px 0 #6ee7b722;animation:cardIn .32s cubic-bezier(.22,1,.36,1) both}
+.st-card.cap{background:linear-gradient(160deg,#1b2054 0%,#0b1133 72%,#2e1b12 100%);border-color:#fb923c66}
+.st-card.rev{border-color:var(--gold);box-shadow:0 14px 36px #facc1533,0 0 0 1px #facc1544 inset}
+.st-photo{width:100%;height:172px;background:radial-gradient(ellipse at 50% 25%,#2d4ea8 0%,#0d1740 60%,#070b22 100%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.st-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:cardIn .35s ease both}
+.st-photo .st-ph{display:flex;flex-direction:column;align-items:center;gap:4px;color:#9bb0e8;font-size:12px;font-weight:700}
+.st-photo .st-ph span{font-size:44px;filter:drop-shadow(0 6px 14px #0008)}
+.st-body{padding:12px 14px 14px}
+.st-name{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;font-size:26px;line-height:1.08;color:#fff;letter-spacing:.02em}
+.st-meta{font-size:12.5px;color:#b8c7ee;margin-top:4px;line-height:1.35}
+.st-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:360px}
+.st-opt{padding:12px 8px;border-radius:14px;border:2px solid #2e4296;background:linear-gradient(180deg,#18245e,#0f1640);color:#fff;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;font-size:18px;letter-spacing:.02em;cursor:pointer;transition:transform .12s,border-color .15s,background .15s;line-height:1.15}
+.st-opt:hover:not(:disabled){border-color:#6ee7b7;transform:translateY(-1px)}
+.st-opt:active:not(:disabled){transform:scale(.96)}
+.st-opt:disabled{opacity:.7;cursor:default}
+.st-opt.ok{border-color:#22c55e!important;background:linear-gradient(180deg,#14532d,#0b2f1b)!important;color:#bbf7d0!important;opacity:1!important}
+.st-opt.bad{border-color:#ef4444!important;background:linear-gradient(180deg,#4c1520,#260b12)!important;color:#fecaca!important;opacity:1!important}
+.st-note{font-size:11px;color:#fbbf24;margin-top:4px;font-weight:700}
 /* Market Value Guess game */
 .mv-wrap{width:100%;max-width:410px;margin:0 auto;display:flex;flex-direction:column;gap:10px;align-items:center}
 .mv-card{width:100%;max-width:310px;background:linear-gradient(160deg,#15235c 0%,#0b1133 72%,#0d2638 100%);border:2px solid #22d3ee66;border-radius:20px;padding:14px 14px 12px;text-align:center;box-shadow:0 12px 30px #0008,inset 0 1px 0 #67e8f922;position:relative;overflow:hidden;animation:cardIn .32s cubic-bezier(.22,1,.36,1) both}
@@ -527,6 +552,8 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 <section id="hl" class="hide"></section>
 <section id="draft" class="hide"></section>
 <section id="mv" class="hide"></section>
+<section id="stad" class="hide"></section>
+<section id="cap" class="hide"></section>
 <section id="end" class="hide"></section>
 <p class="cr">Player data and images: TheSportsDB</p>
 </main>
@@ -610,19 +637,21 @@ function showToast(text){
   toastTimer=setTimeout(()=>t.classList.remove("show"),2000);
 }
 
-const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value"};
+const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value",stad:"Stadium Guess",cap:"Capacity Guess"};
 function gameHubHTML(enabled){
-  const opts=[["auction","Auction"],["hl","Higher / Lower"],["draft","Snake Draft"],["mv","Market Value"]];
+  const opts=[["auction","Auction"],["hl","Higher / Lower"],["draft","Snake Draft"],["mv","Market Value"],["stad","Stadium Guess"],["cap","Capacity Guess"]];
   return `<div class="ghub">${opts.map(([k,lbl])=>`<button class="gtab${gameType===k?" on":""}" data-gtype="${k}" ${enabled?"":"disabled"}>${lbl}</button>`).join("")}</div>`;
 }
-function hideAll(){["lobby","game","hl","draft","mv","end"].forEach(id=>{const e=$(id);if(e)e.classList.add("hide")})}
+function hideAll(){["lobby","game","hl","draft","mv","stad","cap","end"].forEach(id=>{const e=$(id);if(e)e.classList.add("hide")})}
 function lobby(){
   if(hubView){
     const cards=[
       {k:"auction",cls:"hc-auction",ico:"⚽",t:"Champions Auction",d:"Bid against your friend with a live budget to build a 16-player dream squad.",m:"16 Players · Lineup & Sim",r:"Play →"},
       {k:"hl",cls:"hc-hl",ico:"↕️",t:"Higher or Lower",d:"Compare two football stars and guess if the next player's rating is higher or lower.",m:"10 Rounds · Rating Battle",r:"Play →"},
       {k:"draft",cls:"hc-draft",ico:"📋",t:"Snake Draft",d:"Take turns picking from 5 random players to assemble your 16-man squad.",m:"32 Picks · Lineup & Sim",r:"Play →"},
-      {k:"mv",cls:"hc-mv",ico:"💰",t:"Market Value Guess",d:"Guess the player's latest Transfermarkt value in €M — closest guess wins!",m:"10 Rounds · Current Stars Only",r:"Play →"}
+      {k:"mv",cls:"hc-mv",ico:"💰",t:"Market Value Guess",d:"Guess the player's latest Transfermarkt value in €M — closest guess wins!",m:"10 Rounds · Current Stars Only",r:"Play →"},
+      {k:"stad",cls:"hc-stad",ico:"🏟️",t:"Stadium Guess",d:"See an iconic football stadium and guess which club calls it home.",m:"10 Rounds · 4 Club Options",r:"Play →"},
+      {k:"cap",cls:"hc-cap",ico:"🎟️",t:"Capacity Guess",d:"Both players guess the stadium's seating capacity — closest guess wins!",m:"10 Rounds · Closest Wins",r:"Play →"}
     ];
     $("lobby").innerHTML=`<h1>Champions Hub</h1><p class="hub-sub">Choose a game to play local or online</p>
       <div class="hub-cards">${cards.map(c=>`<button class="hcard ${c.cls}" data-pickgame="${c.k}">
@@ -636,8 +665,8 @@ function lobby(){
       ${window.FB?`<div class="hub-join"><p class="note">Have a friend's room code?</p><div class="jr"><input class="ni" id="jc" data-jc maxlength="4" placeholder="Room code" aria-label="Room code" style="text-transform:uppercase"><button class="mainb" id="join">Join</button></div></div>`:""}`;
     return;
   }
-  const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":"Snake Draft";
-  const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":"32 picks · 5 options per turn → Lineup & Match Sim";
+  const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":gameType==="stad"?"Stadium Guess":gameType==="cap"?"Capacity Guess":"Snake Draft";
+  const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":gameType==="stad"?"10 rounds · Guess which club owns the stadium!":gameType==="cap"?"10 rounds · Guess stadium capacity — closest wins!":"32 picks · 5 options per turn → Lineup & Match Sim";
   const budRow=gameType==="auction"?`<div class="bl"><label for="bud">Budget per player ($M)</label><input class="ni" id="bud" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:"";
   $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1><div class="lr">${[0,1].map(i=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i])}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}<p class="note">${sub}</p><button class="mainb big" id="go">Play on this phone</button>${onlineBlock()}`;
 }
@@ -666,6 +695,8 @@ function begin(){
   if(gameType==="hl"){G=newHLGame();hideAll();$("hl").classList.remove("hide");renderHL();return}
   if(gameType==="draft"){G=newDraftGame();hideAll();$("draft").classList.remove("hide");renderDraft();return}
   if(gameType==="mv"){G=newMVGame();if(!G)return;hideAll();$("mv").classList.remove("hide");renderMV();return}
+  if(gameType==="stad"){G=newStadGame();if(!G)return;hideAll();$("stad").classList.remove("hide");renderStad();return}
+  if(gameType==="cap"){G=newCapGame();if(!G)return;hideAll();$("cap").classList.remove("hide");renderCap();return}
   G=newGame();hideAll();$("game").classList.remove("hide");draw();
 }
 const genCode=()=>Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
@@ -689,6 +720,8 @@ function onRoom(snap){const v=snap.val();if(!v){setStat("Room closed");return le
   hideAll();
   if(G.gtype==="hl"){$("hl").classList.remove("hide");renderHL()}
   else if(G.gtype==="mv"){$("mv").classList.remove("hide");renderMV()}
+  else if(G.gtype==="stad"){$("stad").classList.remove("hide");renderStad()}
+  else if(G.gtype==="cap"){$("cap").classList.remove("hide");renderCap()}
   else if(G.gtype==="draft"&&G.ph!=="end"){$("draft").classList.remove("hide");renderDraft()}
   else if(G.ph==="end")endView();
   else{$("game").classList.remove("hide");draw()}}
@@ -714,7 +747,7 @@ function roomView(){const m=roomMeta||{},st=m.seats||["",""],both=st[0]&&st[1];
 function startOnline(){
   if(!ready)return setStat("Loading players. Try again in a moment.");
   const f=window.FB;BUDGET=Math.min(2000,Math.max(30,budIn||250));
-  const st=gameType==="hl"?newHLGame():gameType==="draft"?newDraftGame():gameType==="mv"?newMVGame():newGame();
+  const st=gameType==="hl"?newHLGame():gameType==="draft"?newDraftGame():gameType==="mv"?newMVGame():gameType==="stad"?newStadGame():gameType==="cap"?newCapGame():newGame();
   if(!st)return;
   f.set(f.ref(f.db,"rooms/"+room+"/state"),{j:JSON.stringify(st)}).catch(()=>setStat("Could not start. Check your connection."));
 }
@@ -1206,6 +1239,212 @@ function renderMV(){
   el.innerHTML=`<div class="mv-wrap">${top}${sc}${card}${bottom}</div>`;
 }
 
+
+/* === Stadiums Dataset (40 Iconic World Football Stadiums, 2026 Verified) === */
+let STADIUMS=[],stadReady=false;
+fetch("stadiums.json").then(r=>r.json()).then(a=>{
+  if(Array.isArray(a)&&a.length>=4)STADIUMS=a;
+}).catch(()=>{}).finally(()=>{stadReady=true});
+const STAD_IMG={},STAD_TRY={};
+function ensureStadImg(w){
+  if(!w)return "";
+  if(STAD_IMG[w])return STAD_IMG[w];
+  if(STAD_TRY[w])return "";
+  STAD_TRY[w]=1;
+  fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(w))
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{
+      const u=d&&(d.originalimage&&d.originalimage.source||d.thumbnail&&d.thumbnail.source);
+      if(u){
+        STAD_IMG[w]=u;
+        document.querySelectorAll('[data-simg="'+w+'"]').forEach(el=>{el.innerHTML='<img src="'+u+'" alt="">'});
+      }
+    }).catch(()=>{});
+  return "";
+}
+const fmtCap=n=>Number(n||0).toLocaleString("en-US");
+
+/* === Game 5: Stadium Guess (10 Rounds, 4 Club Options) === */
+function buildStadRounds(n){
+  const idxs=shuffle(STADIUMS.map((_,k)=>k)).slice(0,n);
+  return idxs.map(si=>{
+    const st=STADIUMS[si];
+    const sameCo=STADIUMS.filter((x,k)=>k!==si&&x.co===st.co&&x.c!==st.c).map(x=>x.c);
+    const otherCo=STADIUMS.filter((x,k)=>k!==si&&x.co!==st.co&&x.c!==st.c).map(x=>x.c);
+    const distractors=[];
+    shuffle(sameCo).forEach(c=>{if(distractors.length<2&&!distractors.includes(c))distractors.push(c)});
+    shuffle(otherCo).forEach(c=>{if(distractors.length<3&&!distractors.includes(c))distractors.push(c)});
+    return{si,opts:shuffle([st.c,...distractors])};
+  });
+}
+function newStadGame(){
+  if(STADIUMS.length<4){setStat(stadReady?"stadiums.json not found. Upload stadiums.json next to index.html.":"Loading stadiums. Try again in a moment.");return null}
+  return{gtype:"stad",ph:"st_play",rnd:0,total:10,rounds:buildStadRounds(10),score:[0,0],picks:[null,null],lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function stadPick(i,club){
+  if(!G||G.gtype!=="stad"||G.ph!=="st_play")return false;
+  if(G.picks[i]!==null)return false;
+  G.picks[i]=club;
+  if(mode==="local"&&G.picks[0]!==null&&G.picks[1]===null){G.lturn=1}
+  if(G.picks[0]!==null&&G.picks[1]!==null){
+    const ans=STADIUMS[G.rounds[G.rnd].si].c;
+    if(G.picks[0]===ans)G.score[0]++;
+    if(G.picks[1]===ans)G.score[1]++;
+    G.ph="st_rev";
+  }
+  renderStad();
+  return true;
+}
+function stadNext(){
+  if(!G||G.gtype!=="stad"||G.ph!=="st_rev")return false;
+  if(G.rnd+1>=G.total){G.ph="st_end";renderStad();return true}
+  G.rnd++;G.picks=[null,null];G.lturn=0;G.ph="st_play";
+  renderStad();
+  return true;
+}
+function renderStad(){
+  if(QUIET||!G||G.gtype!=="stad")return;
+  const el=$("stad");
+  const top=`<div class="top-nav"><button class="backb" id="stBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const sc=`<div class="hl-score">
+    <div class="hl-sc s0"><span class="nm">${esc(names[0])}</span><span class="pts">${G.score[0]}</span></div>
+    <span style="font-family:'Barlow Condensed';font-weight:900;font-size:20px;color:#6b82d6">VS</span>
+    <div class="hl-sc s1"><span class="nm">${esc(names[1])}</span><span class="pts">${G.score[1]}</span></div>
+  </div>`;
+  if(G.ph==="st_end"){
+    const w=G.score[0]>G.score[1]?names[0]+" WINS!":G.score[1]>G.score[0]?names[1]+" WINS!":"IT'S A DRAW!";
+    const canAgain=mode!=="online"||mySeat===0;
+    el.innerHTML=`<div class="mv-wrap">${top}${sc}
+      <div class="hl-winbox">
+        <h2>🏆 ${esc(w)}</h2>
+        <p class="note" style="margin:4px 0 12px">Final Stadium Guess Score: <b>${G.score[0]} - ${G.score[1]}</b></p>
+        ${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host to start again…</p>`}
+      </div>
+    </div>`;
+    return;
+  }
+  const rd=G.rounds[G.rnd],st=STADIUMS[rd.si],u=ensureStadImg(st.w);
+  const rev=G.ph==="st_rev";
+  const actor=mode==="online"?mySeat:G.lturn;
+  const canPick=!rev&&actor>=0&&G.picks[actor]===null;
+  const rNote=rev?`${esc(st.n)} is the home of ${esc(st.c)} (${esc(st.city)})`:(mode==="online"?(canPick?`Which club plays at ${esc(st.n)}?`:`Locked in! Waiting for ${esc(names[1-mySeat])}…`):`${esc(names[actor])}'s turn: Which club plays here?`);
+  const card=`<div class="st-card${rev?" rev":""}">
+    <div class="st-photo" data-simg="${esc(st.w)}">${u?`<img src="${esc(u)}" alt="">`:`<div class="st-ph"><span>🏟️</span>Loading photo…</div>`}</div>
+    <div class="st-body">
+      <div class="st-name">${esc(st.n)}</div>
+      <div class="st-meta">${flag(st.k)} ${rev?esc(st.city)+", ":""}${esc(st.co)} · Built ${st.yr}${rev?`<br>👥 ${fmtCap(st.cap)} seats`:""}</div>
+      ${rev&&st.note?`<div class="st-note">${esc(st.note)}</div>`:""}
+    </div>
+  </div>`;
+  const optsHTML=`<div class="st-opts">${rd.opts.map(c=>{
+    let cls="st-opt";
+    if(rev){
+      if(c===st.c)cls+=" ok";
+      else if(G.picks[0]===c||G.picks[1]===c)cls+=" bad";
+    }
+    return `<button class="${cls}" data-stad="${esc(c)}" ${canPick?"":"disabled"}>${esc(c)}</button>`;
+  }).join("")}</div>`;
+  const pbar=`<div class="hl-pbar">
+    <div class="${rev?(G.picks[0]===st.c?"hl-pill ok":"hl-pill bad"):(G.picks[0]!==null?"hl-pill ok":"hl-pill")}">${esc(names[0])}: ${rev?(G.picks[0]===st.c?"Correct ✓":"Wrong ✗"):(G.picks[0]!==null?"Locked ✓":"Picking…")}</div>
+    <div class="${rev?(G.picks[1]===st.c?"hl-pill ok":"hl-pill bad"):(G.picks[1]!==null?"hl-pill ok":"hl-pill")}">${esc(names[1])}: ${rev?(G.picks[1]===st.c?"Correct ✓":"Wrong ✗"):(G.picks[1]!==null?"Locked ✓":"Picking…")}</div>
+  </div>`;
+  el.innerHTML=`<div class="mv-wrap">${top}${sc}${card}${pbar}<div class="hl-status">${rNote}</div>${optsHTML}${rev?`<button class="mainb big" id="stNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Stadium →"}</button>`:""}</div>`;
+}
+
+/* === Game 6: Stadium Capacity Guess (10 Rounds, Closest Wins) === */
+let capDraftVal=55000;
+function newCapGame(){
+  if(STADIUMS.length<4){setStat(stadReady?"stadiums.json not found. Upload stadiums.json next to index.html.":"Loading stadiums. Try again in a moment.");return null}
+  capDraftVal=55000;
+  return{gtype:"cap",ph:"cp_play",rnd:0,total:10,list:shuffle(STADIUMS.map((_,k)=>k)).slice(0,10),score:[0,0],guesses:[null,null],lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function capLock(i,val){
+  if(!G||G.gtype!=="cap"||G.ph!=="cp_play")return false;
+  if(G.guesses[i]!==null)return false;
+  const g=Math.max(5000,Math.min(150000,Math.round(+val||0)));
+  if(!g)return false;
+  G.guesses[i]=g;
+  if(mode==="local"&&G.guesses[0]!==null&&G.guesses[1]===null){G.lturn=1;capDraftVal=55000}
+  if(G.guesses[0]!==null&&G.guesses[1]!==null){
+    const real=STADIUMS[G.list[G.rnd]].cap;
+    const d0=Math.abs(G.guesses[0]-real),d1=Math.abs(G.guesses[1]-real);
+    if(d0<d1)G.score[0]++;
+    else if(d1<d0)G.score[1]++;
+    else{G.score[0]++;G.score[1]++}
+    G.ph="cp_rev";
+  }
+  renderCap();
+  return true;
+}
+function capNext(){
+  if(!G||G.gtype!=="cap"||G.ph!=="cp_rev")return false;
+  if(G.rnd+1>=G.total){G.ph="cp_end";renderCap();return true}
+  G.rnd++;G.guesses=[null,null];G.lturn=0;G.ph="cp_play";capDraftVal=55000;
+  renderCap();
+  return true;
+}
+function renderCap(){
+  if(QUIET||!G||G.gtype!=="cap")return;
+  const el=$("cap");
+  const top=`<div class="top-nav"><button class="backb" id="cpBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const sc=`<div class="hl-score">
+    <div class="hl-sc s0"><span class="nm">${esc(names[0])}</span><span class="pts">${G.score[0]}</span></div>
+    <span style="font-family:'Barlow Condensed';font-weight:900;font-size:20px;color:#6b82d6">VS</span>
+    <div class="hl-sc s1"><span class="nm">${esc(names[1])}</span><span class="pts">${G.score[1]}</span></div>
+  </div>`;
+  if(G.ph==="cp_end"){
+    const w=G.score[0]>G.score[1]?names[0]+" WINS!":G.score[1]>G.score[0]?names[1]+" WINS!":"IT'S A DRAW!";
+    const canAgain=mode!=="online"||mySeat===0;
+    el.innerHTML=`<div class="mv-wrap">${top}${sc}
+      <div class="hl-winbox">
+        <h2>🏆 ${esc(w)}</h2>
+        <p class="note" style="margin:4px 0 12px">Final Capacity Guess Score: <b>${G.score[0]} - ${G.score[1]}</b></p>
+        ${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host to start again…</p>`}
+      </div>
+    </div>`;
+    return;
+  }
+  const st=STADIUMS[G.list[G.rnd]],u=ensureStadImg(st.w),real=st.cap;
+  const rev=G.ph==="cp_rev";
+  const actor=mode==="online"?mySeat:G.lturn;
+  const canGuess=!rev&&actor>=0&&G.guesses[actor]===null;
+  const d0=rev?Math.abs(G.guesses[0]-real):0,d1=rev?Math.abs(G.guesses[1]-real):0;
+  const w0=rev&&d0<=d1,w1=rev&&d1<=d0;
+  const rNote=rev?(d0===d1?`Exact tie! Both off by ${fmtCap(d0)} (+1 each)`:`${esc(names[d0<d1?0:1])} was closer and wins +1!`):(mode==="online"?(canGuess?`Guess ${esc(st.n)}'s seating capacity`:`Locked in! Waiting for ${esc(names[1-mySeat])}…`):`${esc(names[actor])}'s turn: Guess the seating capacity`);
+  const card=`<div class="st-card cap${rev?" rev":""}">
+    <div class="st-photo" data-simg="${esc(st.w)}">${u?`<img src="${esc(u)}" alt="">`:`<div class="st-ph"><span>🎟️</span>Loading photo…</div>`}</div>
+    <div class="st-body">
+      <div class="st-name">${esc(st.n)}</div>
+      <div class="st-meta">${esc(st.c)} · ${flag(st.k)} ${esc(st.city)}, ${esc(st.co)}</div>
+      <div class="mv-val${rev?" show":""}">${rev?fmtCap(real):"??,???"}<div class="mv-val-sub">${rev?"Official Capacity (2026)":"Seating Capacity Hidden"}</div></div>
+      ${rev&&st.note?`<div class="st-note">${esc(st.note)}</div>`:""}
+    </div>
+  </div>`;
+  const bottom=rev
+    ?`<div class="mv-rev-grid">
+        <div class="mv-rev-card ${w0?"win":"lose"}"><div class="mv-rev-nm">${esc(names[0])}</div><div class="mv-rev-g">${fmtCap(G.guesses[0])}</div><div class="mv-rev-d">${d0===0?"EXACT! 🎯":`Off by ${fmtCap(d0)}`}${w0?" · +1":""}</div></div>
+        <div class="mv-rev-card ${w1?"win":"lose"}"><div class="mv-rev-nm">${esc(names[1])}</div><div class="mv-rev-g">${fmtCap(G.guesses[1])}</div><div class="mv-rev-d">${d1===0?"EXACT! 🎯":`Off by ${fmtCap(d1)}`}${w1?" · +1":""}</div></div>
+      </div>
+      <div class="hl-status">${rNote}</div>
+      <button class="mainb big" id="cpNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Stadium →"}</button>`
+    :`<div class="hl-pbar">
+        <div class="${G.guesses[0]!==null?"hl-pill ok":"hl-pill"}">${esc(names[0])}: ${G.guesses[0]!==null?"Locked ✓":"Guessing…"}</div>
+        <div class="${G.guesses[1]!==null?"hl-pill ok":"hl-pill"}">${esc(names[1])}: ${G.guesses[1]!==null?"Locked ✓":"Guessing…"}</div>
+      </div>
+      <div class="hl-status">${rNote}</div>
+      ${canGuess?`<div class="mv-form">
+        <div class="mv-inp-row"><span>👥</span><input class="mv-inp" id="cpInp" type="number" inputmode="numeric" min="5000" max="150000" step="500" value="${capDraftVal}" aria-label="Stadium capacity guess"></div>
+        <div class="mv-nudges">
+          <button class="mv-nudge" data-cp-nudge="-10000">-10k</button>
+          <button class="mv-nudge" data-cp-nudge="-2000">-2k</button>
+          <button class="mv-nudge" data-cp-nudge="2000">+2k</button>
+          <button class="mv-nudge" data-cp-nudge="10000">+10k</button>
+        </div>
+        <button class="mainb big" id="cpLock">Lock Guess</button>
+      </div>`:""}`;
+  el.innerHTML=`<div class="mv-wrap">${top}${sc}${card}${bottom}</div>`;
+}
+
 function renderHL(){
   if(QUIET||!G||G.gtype!=="hl")return;
   const el=$("hl");
@@ -1555,7 +1794,14 @@ document.addEventListener("click",e=>{
   if(mvn&&G&&G.gtype==="mv"){const inp=$("mvInp");if(inp){const nv=Math.max(1,Math.min(500,(+inp.value||50)+(+mvn.dataset.mvNudge)));inp.value=nv;mvDraftVal=nv}return}
   if(T.closest("#mvLock")&&G&&G.gtype==="mv"){const inp=$("mvInp");const val=inp?+inp.value:mvDraftVal;const actor=mode==="online"?mySeat:G.lturn;act(()=>mvLock(actor,val));return}
   if(T.closest("#mvNext")&&G&&G.gtype==="mv"){if(mode==="online"&&mySeat!==0)return;act(()=>mvNext());return}
-  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")){
+  const stb=T.closest("[data-stad]");
+  if(stb&&G&&G.gtype==="stad"){const actor=mode==="online"?mySeat:G.lturn;act(()=>stadPick(actor,stb.dataset.stad));return}
+  if(T.closest("#stNext")&&G&&G.gtype==="stad"){if(mode==="online"&&mySeat!==0)return;act(()=>stadNext());return}
+  const cpn=T.closest("[data-cp-nudge]");
+  if(cpn&&G&&G.gtype==="cap"){const inp=$("cpInp");if(inp){const nv=Math.max(5000,Math.min(150000,(+inp.value||55000)+(+cpn.dataset.cpNudge)));inp.value=nv;capDraftVal=nv}return}
+  if(T.closest("#cpLock")&&G&&G.gtype==="cap"){const inp=$("cpInp");const val=inp?+inp.value:capDraftVal;const actor=mode==="online"?mySeat:G.lturn;act(()=>capLock(actor,val));return}
+  if(T.closest("#cpNext")&&G&&G.gtype==="cap"){if(mode==="online"&&mySeat!==0)return;act(()=>capNext());return}
+  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")){
     if(mode==="online")return leaveRoom();
     G=null;mode=null;hubView=true;hideAll();$("lobby").classList.remove("hide");lobby();return;
   }
@@ -1572,6 +1818,7 @@ document.addEventListener("click",e=>{
 
 document.addEventListener("input",e=>{const t=e.target;
  if(t.id==="mvInp"){mvDraftVal=Math.max(1,Math.min(500,parseInt(t.value)||1))}
+ if(t.id==="cpInp"){capDraftVal=Math.max(5000,Math.min(150000,parseInt(t.value)||5000))}
  if(t.dataset&&t.dataset.bud!==undefined)budIn=parseInt(t.value)||250;
  if(t.dataset&&t.dataset.my!==undefined){myName=t.value.trim()||"Player";names[0]=myName;try{localStorage.setItem("myName",myName)}catch(e){}}
  if(t.dataset&&t.dataset.rname!==undefined){
@@ -1585,7 +1832,7 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.classList&&t.classList.contains("cb")&&G){const i=+t.dataset.i,b=document.querySelector('[data-c="'+i+'"]');if(b)b.disabled=!validC(i,parseInt(t.value))}
  if(t.dataset&&t.dataset.n!==undefined){const idx=+t.dataset.n,val=t.value.trim()||"Player "+(idx+1);names[idx]=val;if(idx===0){myName=val;try{localStorage.setItem("myName",val)}catch(e){}}else{oppName=val;try{localStorage.setItem("oppName",val)}catch(e){}}}});
 
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="mvInp"&&G&&G.gtype==="mv"){e.preventDefault();const actor=mode==="online"?mySeat:G.lturn;act(()=>mvLock(actor,+e.target.value))}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="mvInp"&&G&&G.gtype==="mv"){e.preventDefault();const actor=mode==="online"?mySeat:G.lturn;act(()=>mvLock(actor,+e.target.value))}if(e.key==="Enter"&&e.target&&e.target.id==="cpInp"&&G&&G.gtype==="cap"){e.preventDefault();const actor=mode==="online"?mySeat:G.lturn;act(()=>capLock(actor,+e.target.value))}});
 document.addEventListener("change",e=>{const t=e.target;
  if(t.dataset&&t.dataset.f!==undefined&&t.files[0])readPic(t.files[0],+t.dataset.f);
  if(t.dataset&&t.dataset.rname!==undefined){
