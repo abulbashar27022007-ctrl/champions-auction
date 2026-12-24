@@ -870,7 +870,7 @@ function getRoundCfg(){
 }
 function rndLbl(){
   if(!G)return"";
-  return G.unlim?`${G.rnd+1} / ∞`:`${rndLbl()}`;
+  return G.unlim?`${G.rnd+1} / ∞`:`${Math.min(G.rnd+1,G.total)} / ${G.total}`;
 }
 function soloFinishBtn(){
   return (G&&G.unlim)?`<button class="solo-end-btn" id="soloFinish">Finish</button>`:"";
@@ -1041,7 +1041,7 @@ function roomView(){const m=roomMeta||{},rawSt=m.seats||["","",""],st=[rawSt[0]|
  const canStart=ready2&&!blocked3;
  const showBud=mySeat===0&&gameType==="auction";
  const warn3=blocked3?`<p class="note" style="color:#fde047;margin:6px 0">⚠️ ${GTYPE_LABEL[gameType]} is 2-player only. Pick Auction or any of the 12 quiz/guess games to play with 3 players!</p>`:"";
- $("lobby").innerHTML=`<h1>Room <span class="code">${esc(room)}</span></h1>${gameHubHTML(mySeat===0)}<p class="note">Share this link or code with up to 2 friends (2–3 players).</p><div style="display:flex;gap:8px;width:100%;max-width:340px;margin:-2px 0 8px"><button class="mainb" id="sharelink" style="flex:1;padding:10px 8px;font-size:17px">Share Link</button><button class="mainb skip" id="copylink" style="flex:1;padding:10px 8px;font-size:17px;margin-top:0">Copy Link</button></div><div class="lr p3">${[0,1,2].map(i=>`<div class="lp s${i}"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(st[i]?(names[i]||"P")[0]:"?")}</div>${(st[i]&&(i===mySeat||mySeat===0))?`<input class="ni" data-rname="${i}" value="${esc(names[i])}" maxlength="12" aria-label="Player ${i+1} name" placeholder="${i===mySeat?"Your name":"Player "+(i+1)}">`:`<div class="nm">${st[i]?esc(names[i]):"Open"}</div>`}</div>`).join("")}</div>${warn3}${mySeat===0?`${showBud?`<div class="bl"><label for="rb">Budget per player ($M)</label><input class="ni" id="rb" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:""}<button class="mainb big" id="start" ${canStart?"":"disabled"}>Start ${GTYPE_LABEL[gameType]} (${joined}P)</button>`:`<p class="note">${ready2?"Waiting for host to start "+GTYPE_LABEL[gameType]+" ("+joined+"P)…":"Game: "+GTYPE_LABEL[gameType]}</p>`}<button class="mainb big skip" id="leave">Leave room</button>`}
+ $("lobby").innerHTML=`<h1>Room <span class="code">${esc(room)}</span></h1>${gameHubHTML(mySeat===0)}<p class="note">Share this link or code with up to 2 friends (2–3 players).</p><div style="display:flex;gap:8px;width:100%;max-width:340px;margin:-2px 0 8px"><button class="mainb" id="sharelink" style="flex:1;padding:10px 8px;font-size:17px">Share Link</button><button class="mainb skip" id="copylink" style="flex:1;padding:10px 8px;font-size:17px;margin-top:0">Copy Link</button></div><div class="lr p3">${[0,1,2].map(i=>`<div class="lp s${i}"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(st[i]?(names[i]||"P")[0]:"?")}</div>${(st[i]&&(i===mySeat||mySeat===0))?`<input class="ni" data-rname="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name" placeholder="${i===mySeat?"Your name":"Player "+(i+1)}">`:`<div class="nm">${st[i]?esc(names[i]||("Player "+(i+1))):"Open"}</div>`}</div>`).join("")}</div>${warn3}${mySeat===0?`${showBud?`<div class="bl"><label for="rb">Budget per player ($M)</label><input class="ni" id="rb" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:""}<button class="mainb big" id="start" ${canStart?"":"disabled"}>Start ${GTYPE_LABEL[gameType]} (${joined}P)</button>`:`<p class="note">${ready2?"Waiting for host to start "+GTYPE_LABEL[gameType]+" ("+joined+"P)…":"Game: "+GTYPE_LABEL[gameType]}</p>`}<button class="mainb big skip" id="leave">Leave room</button>`}
 function startOnline(){
   if(!ready)return setStat("Loading players. Try again in a moment.");
   const f=window.FB;BUDGET=Math.min(2000,Math.max(30,budIn||250));
@@ -1101,7 +1101,7 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const p2e=$("p2"),b2e=$("b2");if(p2e)p2e.classList.toggle("hide",np<3);if(b2e)b2e.classList.toggle("hide",np<3);
  Array.from({length:np},(_,i)=>i).forEach(i=>{
   $("p"+i).className="side s"+i+(G.lead===i&&G.ph==="bid"?" lead":"");
-  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(names[i][0]||"?")}</div><div><div class="nm">${esc(names[i])}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
+  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc((names[i]||("P"+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
   $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",G.lead===null?0:1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
@@ -1293,7 +1293,7 @@ function lineupHTML(i){
       <div class="fm-title-box">
         <div class="fm-badge">${esc((names[i]||"T")[0].toUpperCase())}</div>
         <div>
-          <div class="fm-tname">${esc(names[i])} XI</div>
+          <div class="fm-tname">${esc(names[i]||("Player "+(i+1)))} XI</div>
           <div class="fm-tsub">Tap two players to swap · ${fName}</div>
         </div>
       </div>
@@ -2062,7 +2062,7 @@ function renderIcon5(){
       const p=POOL[k];
       return `<div class="i5-slot filled"><span class="i5-pos">${esc(p.p)}</span><span class="i5-nm">${esc(p.n)}</span><span class="i5-rt">${p.r}</span></div>`;
     }).join("");
-    return `<div class="i5-team"><div class="i5-th"><span>${esc(names[i])}</span><span style="color:var(--gold)">${avg||"-"}</span></div>${slots}</div>`;
+    return `<div class="i5-team"><div class="i5-th"><span>${esc(names[i]||("Player "+(i+1)))}</span><span style="color:var(--gold)">${avg||"-"}</span></div>${slots}</div>`;
   }).join("")}</div>`;
   if(G.ph==="i5_end"){
     const r=G.res||{g:[0,0],o:[0,0],sc:[[],[]],pen:null};
@@ -2374,10 +2374,10 @@ function renderHL(){
     return hlEval(ra,rb,G.picks[i])?"hl-pill ok":"hl-pill bad";
   };
   const pTxt=(i)=>{
-    if(!rev)return G.picks[i]!==null?`${esc(names[i])}: Locked ✓`:`${esc(names[i])}: Picking…`;
+    if(!rev)return G.picks[i]!==null?`${esc(names[i]||("Player "+(i+1)))}: Locked ✓`:`${esc(names[i]||("Player "+(i+1)))}: Picking…`;
     const ok=hlEval(ra,rb,G.picks[i]);
     const pickLbl=G.picks[i]==="hi"?"HIGHER ▲":"LOWER ▼";
-    return `${esc(names[i])}: ${pickLbl} ${ok?"✓":"✗"}`;
+    return `${esc(names[i]||("Player "+(i+1)))}: ${pickLbl} ${ok?"✓":"✗"}`;
   };
   const cardBCls=rev?(actor>=0&&hlEval(ra,rb,G.picks[actor])?"win":"lose"):"";
   const turnNote=rev?(rb===ra?`Same rating (${rb})! Both get +1`:`${POOL[b].n} is ${rb>ra?"HIGHER ▲":"LOWER ▼"} (${rb})`):(mode==="online"?(canPick?`Is ${POOL[b].n} Higher or Lower than ${ra}?`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor])}'s turn: Higher or Lower than ${ra}?`);
@@ -2489,7 +2489,7 @@ function renderDraft(){
   }).join("");
   const mini=i=>{
     const chips=G.sq[i].map(k=>`<span class="dr-chip" data-pk="${k}">${esc(POOL[k].n)}</span>`).join("");
-    return `<div class="dr-mc s${i}"><h4>${esc(names[i])} (${G.sq[i].length}/16)</h4><div class="dr-chips">${chips||'<span style="font-size:10px;color:#64748b">No picks yet</span>'}</div></div>`;
+    return `<div class="dr-mc s${i}"><h4>${esc(names[i]||("Player "+(i+1)))} (${G.sq[i].length}/16)</h4><div class="dr-chips">${chips||'<span style="font-size:10px;color:#64748b">No picks yet</span>'}</div></div>`;
   };
   el.innerHTML=`<div class="dr-wrap">
     <div class="top-nav"><button class="backb" id="drBack">← Menu</button><span class="dr-pick">R${roundNum}/16 · ${stLbl}</span></div>
