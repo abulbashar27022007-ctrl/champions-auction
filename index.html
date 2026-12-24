@@ -751,7 +751,7 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 <main>
 <p class="note" id="stat"></p>
 <section id="lobby"></section>
-<section id="game" class="hide"><div class="board"><div id="p0" class="side s0"></div><div id="p1" class="side s1"></div><div id="p2" class="side s2 hide"></div><div id="ctr" class="ctr"></div><div id="b0" class="bids"></div><div id="b1" class="bids"></div><div id="b2" class="bids hide"></div></div></section>
+<section id="game" class="hide"><div class="top-nav" style="margin-bottom:8px"><button class="backb" id="auBack">← Menu / Leave</button><span style="font-size:12px;color:#93a7eb;font-weight:800">AUCTION</span></div><div class="board"><div id="p0" class="side s0"></div><div id="p1" class="side s1"></div><div id="p2" class="side s2 hide"></div><div id="ctr" class="ctr"></div><div id="b0" class="bids"></div><div id="b1" class="bids"></div><div id="b2" class="bids hide"></div></div></section>
 <section id="hl" class="hide"></section>
 <section id="draft" class="hide"></section>
 <section id="mv" class="hide"></section>
@@ -1578,7 +1578,7 @@ function renderMV(){
 
 /* === Stadiums Dataset (40 Iconic World Football Stadiums, 2026 Verified) === */
 let STADIUMS=[],stadReady=false;
-fetch("stadiums.json").then(r=>r.json()).then(a=>{
+fetch("stadiums.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=4)STADIUMS=a;
 }).catch(()=>{}).finally(()=>{stadReady=true});
 const STAD_IMG={},STAD_TRY={};
@@ -1809,7 +1809,7 @@ function renderCap(){
 
 /* === Game 7: Scoreline Guess (loads matches.json externally, +2 Penalty Bonus) === */
 let MATCHES=[],matchReady=false,scDraft=[0,0],scPenDraft=[4,3];
-fetch("matches.json").then(r=>r.json()).then(a=>{
+fetch("matches.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=1)MATCHES=a;
 }).catch(()=>{}).finally(()=>{matchReady=true});
 function scorePts(gh,ga,rh,ra){
@@ -2727,7 +2727,7 @@ document.addEventListener("click",e=>{
   const imb=T.closest("[data-imp]");
   if(imb&&G&&G.gtype==="imp"){const actor=mode==="online"?mySeat:G.lturn;act(()=>impPick(actor,+imb.dataset.imp));return}
   if(T.closest("#imNext")&&G&&G.gtype==="imp"){if(mode==="online"&&mySeat!==0)return;act(()=>impNext());return}
-  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")||T.closest("#scBack")||T.closest("#i5Back")||T.closest("#tttBack")||T.closest("#imBack")||T.closest("#cpaBack")||T.closest("#trbBack")||T.closest("#gcBack")||T.closest("#shcBack")||T.closest("#trivBack")||T.closest("#tfBack")){
+  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")||T.closest("#scBack")||T.closest("#i5Back")||T.closest("#tttBack")||T.closest("#imBack")||T.closest("#cpaBack")||T.closest("#trbBack")||T.closest("#gcBack")||T.closest("#shcBack")||T.closest("#trivBack")||T.closest("#tfBack")||T.closest("#auBack")){
     if(mode==="online")return leaveRoom();
     G=null;mode=null;hubView=true;hideAll();$("lobby").classList.remove("hide");lobby();return;
   }
@@ -2777,7 +2777,7 @@ document.addEventListener("change",e=>{const t=e.target;
 
 /* === Careers Dataset (loads careers.json externally: 873+ top players) === */
 let CAREERS=[],carReady=false,gcDraftVal=250,shcPickerOpen=false,shcQuery="";
-fetch("careers.json").then(r=>r.json()).then(a=>{
+fetch("careers.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=20)CAREERS=a;
 }).catch(()=>{}).finally(()=>{carReady=true});
 
@@ -3265,7 +3265,7 @@ document.addEventListener("keydown",e=>{
 
 /* === Game 15: Football Trivia (loads trivia.json externally: 245+ Qs, 2P/3P) === */
 let TRIVIA=[],trivReady=false;
-fetch("trivia.json").then(r=>r.json()).then(a=>{
+fetch("trivia.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=10)TRIVIA=a;
 }).catch(()=>{}).finally(()=>{trivReady=true});
 
@@ -3399,7 +3399,7 @@ document.addEventListener("keydown",e=>{
 
 /* === Game 16: True or False Blitz (loads truefalse.json: 858+ facts, 2P/3P) === */
 let TRUEFALSE=[],tfReady=false;
-fetch("truefalse.json").then(r=>r.json()).then(a=>{
+fetch("truefalse.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=10)TRUEFALSE=a;
 }).catch(()=>{}).finally(()=>{tfReady=true});
 
@@ -3473,7 +3473,7 @@ document.addEventListener("click",e=>{
   if(T.closest("#tfNext")){if(mode==="online"&&mySeat!==0)return;act(()=>tfNext());return}
 });
 // Load players.json preserving ratings (r) for 2026-27 season!
-fetch("players.json").then(r=>r.json()).then(a=>{
+fetch("players.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=50&&!G){
     POOL=a.filter(p=>p.n&&p.p in LINE).map(p=>({n:p.n,p:p.p,r:+(p.r||75),c:p.c||"",k:p.k||"",nat:p.nat||"",l:LINE[p.p],v:+(p.v||0)}));
     a.forEach(p=>{if(p.i)IMG[p.n]=p.i});
