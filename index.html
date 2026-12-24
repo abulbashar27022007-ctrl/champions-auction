@@ -278,6 +278,45 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .hcard.hc-icon5{background:linear-gradient(135deg,#4f3b11 0%,#12163b 65%,#3b2c0c 100%);border-color:#fde68a88;box-shadow:0 8px 24px #0007,inset 0 1px 0 #fef3c733}
 .hc-icon5 .hcard-ico{background:linear-gradient(145deg,#785916,#2c2008);border:1.5px solid #fde68a99}
 .hc-icon5 .hcard-meta{color:#fde68a}
+.hcard.hc-ttt{background:linear-gradient(135deg,#1d2d6b 0%,#0f163f 68%,#153b5e 100%);border-color:#60a5fa66;box-shadow:0 8px 22px #0006,inset 0 1px 0 #60a5fa22}
+.hc-ttt .hcard-ico{background:linear-gradient(145deg,#1e40af,#0f1c4d);border:1.5px solid #60a5fa88}
+.hc-ttt .hcard-meta{color:#93c5fd}
+.hcard.hc-imp{background:linear-gradient(135deg,#3d1852 0%,#0f163f 68%,#4a1533 100%);border-color:#f472b666;box-shadow:0 8px 22px #0006,inset 0 1px 0 #f472b622}
+.hc-imp .hcard-ico{background:linear-gradient(145deg,#701a75,#2c0a33);border:1.5px solid #f472b688}
+.hc-imp .hcard-meta{color:#f9a8d4}
+/* Tic-Tac-Toe Football */
+.ttt-size{display:flex;gap:6px;background:#0a0f2e;border:1.5px solid #2c3f8d;border-radius:12px;padding:3px}
+.ttt-szb{padding:5px 12px;border-radius:9px;border:0;background:transparent;color:#9bb0e8;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:15px;cursor:pointer}
+.ttt-szb.on{background:var(--gold);color:#14162c}
+.ttt-board{display:grid;gap:5px;width:100%;max-width:410px;align-items:stretch}
+.ttt-hdr{padding:6px 4px;border-radius:10px;background:#111a47;border:1px solid #2c3f8d;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:13px;line-height:1.1;color:#dbeafe;word-break:break-word;min-height:46px}
+.ttt-hdr.corner{background:transparent;border-color:transparent;font-size:18px}
+.ttt-cell{min-height:66px;border-radius:12px;border:2px solid #2e4296;background:linear-gradient(160deg,#152158,#0b1030);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;transition:transform .12s,border-color .15s}
+.ttt-cell:hover:not(:disabled){border-color:#60a5fa;transform:scale(1.02)}
+.ttt-cell:disabled{cursor:default}
+.ttt-cell.x{border-color:#38bdf8;background:linear-gradient(160deg,#0c4a6e,#0b1e38)}
+.ttt-cell.o{border-color:#f472b6;background:linear-gradient(160deg,#701a5c,#270d2b)}
+.ttt-mark{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;font-size:26px;line-height:1}
+.ttt-cell.x .ttt-mark{color:#7dd3fc}
+.ttt-cell.o .ttt-mark{color:#f9a8d4}
+.ttt-pn{font-size:10px;color:#e2e8f0;font-weight:700;line-height:1.15;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttt-modal{position:fixed;inset:0;background:#05081acc;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
+.ttt-mbox{width:100%;max-width:360px;background:#0e153b;border:2px solid #4c66c8;border-radius:20px;padding:14px;box-shadow:0 20px 50px #000b;display:flex;flex-direction:column;gap:8px}
+.ttt-sres{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.ttt-sitem{padding:8px 10px;border-radius:10px;border:1px solid #2c3f8d;background:#141e52;color:#fff;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.ttt-sitem:hover{border-color:var(--gold);background:#1b2868}
+/* Impostor */
+.imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:390px}
+.imp-card{padding:10px 8px;border-radius:16px;border:2px solid #2e4296;background:linear-gradient(160deg,#18245e,#0d1338);color:#fff;cursor:pointer;text-align:center;position:relative;transition:transform .12s,border-color .15s}
+.imp-card.icon{border-color:#fde68a77;background:linear-gradient(160deg,#3d2f10,#15122b)}
+.imp-card:hover:not(:disabled){border-color:#f472b6;transform:translateY(-1px)}
+.imp-card:disabled{cursor:default}
+.imp-card.ok{border-color:#22c55e!important;background:linear-gradient(160deg,#14532d,#0a261a)!important;opacity:1!important}
+.imp-card.bad{border-color:#ef4444!important;background:linear-gradient(160deg,#4c1520,#210a10)!important;opacity:1!important}
+.imp-img{width:76px;height:76px;border-radius:12px;margin:0 auto 6px;background:#090d26;border:1.5px solid #2f4396;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.imp-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.imp-nm{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;font-size:19px;line-height:1.05;color:#fff}
+.imp-tag{font-size:11px;color:#b8c7ee;margin-top:3px;font-weight:700}
 /* 5-a-Side Icon Showdown */
 .i5-wrap{width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:10px;align-items:center}
 .i5-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
@@ -595,6 +634,8 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 <section id="cap" class="hide"></section>
 <section id="score" class="hide"></section>
 <section id="icon5" class="hide"></section>
+<section id="ttt" class="hide"></section>
+<section id="imp" class="hide"></section>
 <section id="end" class="hide"></section>
 <p class="cr">Player data and images: TheSportsDB</p>
 </main>
@@ -678,12 +719,12 @@ function showToast(text){
   toastTimer=setTimeout(()=>t.classList.remove("show"),2000);
 }
 
-const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value",stad:"Stadium Guess",cap:"Capacity Guess",score:"Scoreline Guess",icon5:"Icon 5-a-Side"};
+const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value",stad:"Stadium Guess",cap:"Capacity Guess",score:"Scoreline Guess",icon5:"Icon 5-a-Side",ttt:"Tic-Tac-Toe",imp:"Impostor"};
 function gameHubHTML(enabled){
-  const opts=[["auction","Auction"],["hl","Higher / Lower"],["draft","Snake Draft"],["mv","Market Value"],["stad","Stadium Guess"],["cap","Capacity Guess"],["score","Scoreline"],["icon5","Icon 5s"]];
+  const opts=[["auction","Auction"],["hl","Higher / Lower"],["draft","Snake Draft"],["mv","Market Value"],["stad","Stadium Guess"],["cap","Capacity Guess"],["score","Scoreline"],["icon5","Icon 5s"],["ttt","Tic-Tac-Toe"],["imp","Impostor"]];
   return `<div class="ghub">${opts.map(([k,lbl])=>`<button class="gtab${gameType===k?" on":""}" data-gtype="${k}" ${enabled?"":"disabled"}>${lbl}</button>`).join("")}</div>`;
 }
-function hideAll(){["lobby","game","hl","draft","mv","stad","cap","score","icon5","end"].forEach(id=>{const e=$(id);if(e)e.classList.add("hide")})}
+function hideAll(){["lobby","game","hl","draft","mv","stad","cap","score","icon5","ttt","imp","end"].forEach(id=>{const e=$(id);if(e)e.classList.add("hide")})}
 function lobby(){
   if(hubView){
     const cards=[
@@ -694,7 +735,9 @@ function lobby(){
       {k:"stad",cls:"hc-stad",ico:"🏟️",t:"Stadium Guess",d:"See an iconic football stadium and guess which club calls it home.",m:"10 Rounds · 4 Club Options",r:"Play →"},
       {k:"cap",cls:"hc-cap",ico:"🎟️",t:"Capacity Guess",d:"Both players guess the stadium's seating capacity — closest guess wins!",m:"10 Rounds · Closest Wins",r:"Play →"},
       {k:"score",cls:"hc-score",ico:"🎯",t:"Scoreline Guess",d:"Guess the exact score of legendary World Cup, UCL & derby classics!",m:"10 Rounds · Exact +3 · Result +1",r:"Play →"},
-      {k:"icon5",cls:"hc-icon5",ico:"👑",t:"5-a-Side Icon Showdown",d:"Draft a legendary 5-a-side team from Icons only, then clash in an instant Match Sim!",m:"10 Picks · Icons Only · Instant Sim",r:"Play →"}
+      {k:"icon5",cls:"hc-icon5",ico:"👑",t:"5-a-Side Icon Showdown",d:"Draft a legendary 5-a-side team from Icons only, then clash in an instant Match Sim!",m:"10 Picks · Icons Only · Instant Sim",r:"Play →"},
+      {k:"ttt",cls:"hc-ttt",ico:"❌",t:"Tic-Tac-Toe Football",d:"Claim cells by naming a player who matches both the Club & Country! Play 3×3 or 4×4.",m:"3×3 & 4×4 Grid · Strategy",r:"Play →"},
+      {k:"imp",cls:"hc-imp",ico:"🕵️",t:"Football Impostor",d:"Spot the odd one out among 4 stars — 3 share a club, country or position!",m:"10 Rounds · Odd One Out",r:"Play →"}
     ];
     $("lobby").innerHTML=`<h1>Champions Hub</h1><p class="hub-sub">Choose a game to play local or online</p>
       <div class="hub-cards">${cards.map(c=>`<button class="hcard ${c.cls}" data-pickgame="${c.k}">
@@ -708,8 +751,8 @@ function lobby(){
       ${window.FB?`<div class="hub-join"><p class="note">Have a friend's room code?</p><div class="jr"><input class="ni" id="jc" data-jc maxlength="4" placeholder="Room code" aria-label="Room code" style="text-transform:uppercase"><button class="mainb" id="join">Join</button></div></div>`:""}`;
     return;
   }
-  const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":gameType==="stad"?"Stadium Guess":gameType==="cap"?"Capacity Guess":gameType==="score"?"Scoreline Guess":gameType==="icon5"?"5-a-Side Icon Showdown":"Snake Draft";
-  const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":gameType==="stad"?"10 rounds · Guess which club owns the stadium!":gameType==="cap"?"10 rounds · Guess stadium capacity — closest wins!":gameType==="score"?"10 rounds · Exact +3 · Right Result + GD +2 · Result +1":gameType==="icon5"?"10 picks (GK·DEF·MID·ATT·FLEX) · Legends only → Match Sim":"32 picks · 5 options per turn → Lineup & Match Sim";
+  const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":gameType==="stad"?"Stadium Guess":gameType==="cap"?"Capacity Guess":gameType==="score"?"Scoreline Guess":gameType==="icon5"?"5-a-Side Icon Showdown":gameType==="ttt"?"Tic-Tac-Toe Football":gameType==="imp"?"Football Impostor":"Snake Draft";
+  const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":gameType==="stad"?"10 rounds · Guess which club owns the stadium!":gameType==="cap"?"10 rounds · Guess stadium capacity — closest wins!":gameType==="score"?"10 rounds · Exact +3 · Right Result + GD +2 · Result +1":gameType==="icon5"?"10 picks (GK·DEF·MID·ATT·FLEX) · Legends only → Match Sim":gameType==="ttt"?"3×3 or 4×4 Grid · Match Club + Country to claim cells!":gameType==="imp"?"10 rounds · Find the 1 odd player out among 4!":"32 picks · 5 options per turn → Lineup & Match Sim";
   const budRow=gameType==="auction"?`<div class="bl"><label for="bud">Budget per player ($M)</label><input class="ni" id="bud" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:"";
   $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1><div class="lr">${[0,1].map(i=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i])}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}<p class="note">${sub}</p><button class="mainb big" id="go">Play on this phone</button>${onlineBlock()}`;
 }
@@ -742,6 +785,8 @@ function begin(){
   if(gameType==="cap"){G=newCapGame();if(!G)return;hideAll();$("cap").classList.remove("hide");renderCap();return}
   if(gameType==="score"){G=newScoreGame();if(!G)return;hideAll();$("score").classList.remove("hide");renderScore();return}
   if(gameType==="icon5"){G=newIcon5Game();if(!G)return;hideAll();$("icon5").classList.remove("hide");renderIcon5();return}
+  if(gameType==="ttt"){G=newTTTGame(tttPrefSize);if(!G)return;hideAll();$("ttt").classList.remove("hide");renderTTT();return}
+  if(gameType==="imp"){G=newImpGame();if(!G)return;hideAll();$("imp").classList.remove("hide");renderImp();return}
   G=newGame();hideAll();$("game").classList.remove("hide");draw();
 }
 const genCode=()=>Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
@@ -769,6 +814,8 @@ function onRoom(snap){const v=snap.val();if(!v){setStat("Room closed");return le
   else if(G.gtype==="cap"){$("cap").classList.remove("hide");renderCap()}
   else if(G.gtype==="score"){$("score").classList.remove("hide");renderScore()}
   else if(G.gtype==="icon5"){$("icon5").classList.remove("hide");renderIcon5()}
+  else if(G.gtype==="ttt"){$("ttt").classList.remove("hide");renderTTT()}
+  else if(G.gtype==="imp"){$("imp").classList.remove("hide");renderImp()}
   else if(G.gtype==="draft"&&G.ph!=="end"){$("draft").classList.remove("hide");renderDraft()}
   else if(G.ph==="end")endView();
   else{$("game").classList.remove("hide");draw()}}
@@ -794,7 +841,7 @@ function roomView(){const m=roomMeta||{},st=m.seats||["",""],both=st[0]&&st[1];
 function startOnline(){
   if(!ready)return setStat("Loading players. Try again in a moment.");
   const f=window.FB;BUDGET=Math.min(2000,Math.max(30,budIn||250));
-  const st=gameType==="hl"?newHLGame():gameType==="draft"?newDraftGame():gameType==="mv"?newMVGame():gameType==="stad"?newStadGame():gameType==="cap"?newCapGame():gameType==="score"?newScoreGame():gameType==="icon5"?newIcon5Game():newGame();
+  const st=gameType==="hl"?newHLGame():gameType==="draft"?newDraftGame():gameType==="mv"?newMVGame():gameType==="stad"?newStadGame():gameType==="cap"?newCapGame():gameType==="score"?newScoreGame():gameType==="icon5"?newIcon5Game():gameType==="ttt"?newTTTGame(tttPrefSize):gameType==="imp"?newImpGame():newGame();
   if(!st)return;
   f.set(f.ref(f.db,"rooms/"+room+"/state"),{j:JSON.stringify(st)}).catch(()=>setStat("Could not start. Check your connection."));
 }
@@ -1796,6 +1843,255 @@ function renderIcon5(){
   </div>`;
 }
 
+
+/* === Game 9: Tic-Tac-Toe Football (3x3 & 4x4, Guaranteed Solvable) === */
+let tttPrefSize=3,tttModalCell=null,tttQuery="";
+function tttMatch(p,club,nat){return cleanClub(p.c)===club&&(p.nat||"")===nat}
+function buildTTTBoard(sz){
+  // Build club -> set of nationalities map from POOL
+  const byClub={};
+  POOL.forEach(p=>{
+    const c=cleanClub(p.c),nat=p.nat||"";
+    if(!c||!nat)return;
+    if(!byClub[c])byClub[c]=new Set();
+    byClub[c].add(nat);
+  });
+  const bigClubs=Object.keys(byClub).filter(c=>byClub[c].size>=sz+1);
+  if(bigClubs.length<sz)return null;
+  for(let attempt=0;attempt<120;attempt++){
+    const rows=shuffle(bigClubs).slice(0,sz);
+    // Find nationalities present in ALL chosen rows
+    let common=[...byClub[rows[0]]];
+    for(let r=1;r<sz;r++){
+      common=common.filter(n=>byClub[rows[r]].has(n));
+    }
+    if(common.length>=sz){
+      const cols=shuffle(common).slice(0,sz);
+      return{rows,cols};
+    }
+  }
+  // Safe fallback for 4x4 if random sampling misses: greedy club selection from top nationalities
+  const natCount={};
+  Object.values(byClub).forEach(st=>st.forEach(n=>natCount[n]=(natCount[n]||0)+1));
+  const topNats=Object.keys(natCount).filter(n=>natCount[n]>=sz).sort((a,b)=>natCount[b]-natCount[a]);
+  for(let i=0;i<Math.min(10,topNats.length);i++){
+    const cols=topNats.slice(i,i+sz);
+    if(cols.length<sz)break;
+    const okClubs=Object.keys(byClub).filter(c=>cols.every(n=>byClub[c].has(n)));
+    if(okClubs.length>=sz)return{rows:shuffle(okClubs).slice(0,sz),cols};
+  }
+  return null;
+}
+function newTTTGame(sz){
+  sz=sz===4?4:3;
+  tttPrefSize=sz;tttModalCell=null;tttQuery="";
+  const bd=buildTTTBoard(sz);
+  if(!bd){setStat("Need more players in players.json to build this "+sz+"×"+sz+" grid.");return null}
+  return{gtype:"ttt",ph:"ttt_play",sz,rows:bd.rows,cols:bd.cols,cells:Array(sz*sz).fill(null),turn:0,winner:-1,winLine:[],B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function tttCheckWin(cells,sz){
+  const lines=[];
+  for(let r=0;r<sz;r++)lines.push(Array.from({length:sz},(_,c)=>r*sz+c));
+  for(let c=0;c<sz;c++)lines.push(Array.from({length:sz},(_,r)=>r*sz+c));
+  lines.push(Array.from({length:sz},(_,i)=>i*sz+i));
+  lines.push(Array.from({length:sz},(_,i)=>i*sz+(sz-1-i)));
+  for(const ln of lines){
+    const f=cells[ln[0]];
+    if(f&&ln.every(idx=>cells[idx]&&cells[idx].by===f.by))return{winner:f.by,line:ln};
+  }
+  if(cells.every(x=>x!==null))return{winner:-2,line:[]}; // draw
+  return null;
+}
+function tttClaim(idx,pk){
+  if(!G||G.gtype!=="ttt"||G.ph!=="ttt_play")return false;
+  if(mode==="online"&&mySeat!==G.turn)return false;
+  if(G.cells[idx]!==null)return false;
+  const r=Math.floor(idx/G.sz),c=idx%G.sz;
+  const p=POOL[pk];
+  if(!p)return false;
+  if(tttMatch(p,G.rows[r],G.cols[c])){
+    G.cells[idx]={by:G.turn,n:p.n};
+    const res=tttCheckWin(G.cells,G.sz);
+    if(res){G.ph="ttt_end";G.winner=res.winner;G.winLine=res.line}
+    else G.turn=1-G.turn;
+    showToast("✓ "+p.n+" claimed!");
+  }else{
+    showToast("✗ "+p.n+" doesn't match "+G.rows[r]+" + "+G.cols[c]);
+    G.turn=1-G.turn;
+  }
+  tttModalCell=null;tttQuery="";
+  renderTTT();
+  return true;
+}
+function tttModalHTML(){
+  if(tttModalCell===null||!G||G.gtype!=="ttt"||G.ph!=="ttt_play")return "";
+  const r=Math.floor(tttModalCell/G.sz),c=tttModalCell%G.sz;
+  const q=(tttQuery||"").trim().toLowerCase();
+  const usedNames=new Set(G.cells.filter(Boolean).map(x=>x.n));
+  const list=POOL.map((p,k)=>({p,k})).filter(({p})=>!usedNames.has(p.n)&&(!q||p.n.toLowerCase().includes(q))).slice(0,25);
+  return `<div class="ttt-modal" id="tttModalBg">
+    <div class="ttt-mbox">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:'Barlow Condensed';font-weight:900;font-size:21px;color:#fff">${esc(G.rows[r])} × ${esc(G.cols[c])}</div>
+        <button class="backb" id="tttClose" style="padding:4px 10px">✕</button>
+      </div>
+      <input class="ni" id="tttSearch" value="${esc(tttQuery)}" placeholder="Search player name…" autocomplete="off" style="width:100%">
+      <div class="ttt-sres" id="tttRes">${list.map(({p,k})=>`<button class="ttt-sitem" data-tttp="${k}"><span>${esc(p.n)}</span><span style="font-size:11px;color:#9bb0e8">${esc(p.p)} · ${p.r}</span></button>`).join("")||`<div class="note">No matching player</div>`}</div>
+      <button class="mainb skip" id="tttSkip" style="margin-top:0;padding:8px;font-size:16px">Skip Turn</button>
+    </div>
+  </div>`;
+}
+function renderTTT(){
+  if(QUIET||!G||G.gtype!=="ttt")return;
+  const el=$("ttt");
+  const sz=G.sz;
+  const top=`<div class="top-nav"><button class="backb" id="tttBack">← Menu</button>
+    <div class="ttt-size">
+      <button class="ttt-szb${sz===3?" on":""}" data-tttsz="3" ${(mode==="online"&&mySeat!==0)?"disabled":""}>3×3</button>
+      <button class="ttt-szb${sz===4?" on":""}" data-tttsz="4" ${(mode==="online"&&mySeat!==0)?"disabled":""}>4×4</button>
+    </div>
+  </div>`;
+  const canAct=G.ph==="ttt_play"&&(mode!=="online"||mySeat===G.turn);
+  let status="";
+  if(G.ph==="ttt_end"){
+    status=G.winner===-2?"IT'S A DRAW!":`🏆 ${esc(names[G.winner])} (${G.winner===0?"X":"O"}) WINS!`;
+  }else{
+    status=canAct?`<b>${esc(names[G.turn])} (${G.turn===0?"X":"O"})</b>'s turn — tap a cell`:`Waiting for ${esc(names[G.turn])} (${G.turn===0?"X":"O"})…`;
+  }
+  const colsCSS=`repeat(${sz+1},1fr)`;
+  let grid=`<div class="ttt-board" style="grid-template-columns:${colsCSS}">`;
+  grid+=`<div class="ttt-hdr corner">⚽</div>`;
+  for(let c=0;c<sz;c++)grid+=`<div class="ttt-hdr">${esc(G.cols[c])}</div>`;
+  for(let r=0;r<sz;r++){
+    grid+=`<div class="ttt-hdr">${esc(G.rows[r])}</div>`;
+    for(let c=0;c<sz;c++){
+      const idx=r*sz+c,cell=G.cells[idx];
+      const win=G.winLine&&G.winLine.includes(idx);
+      if(cell){
+        grid+=`<button class="ttt-cell ${cell.by===0?"x":"o"}" style="${win?"box-shadow:0 0 0 2px #facc15,0 0 18px #facc1566":""}" disabled><div class="ttt-mark">${cell.by===0?"X":"O"}</div><div class="ttt-pn">${esc(cell.n)}</div></button>`;
+      }else{
+        grid+=`<button class="ttt-cell" data-tttc="${idx}" ${canAct?"":"disabled"}><span style="font-size:18px;color:#4f69c4">+</span></button>`;
+      }
+    }
+  }
+  grid+=`</div>`;
+  const canAgain=mode!=="online"||mySeat===0;
+  const endBtn=G.ph==="ttt_end"?(canAgain?`<button class="mainb big" id="tttNew">Play Again (${sz}×${sz})</button>`:`<p class="note">Waiting for host…</p>`):"";
+  el.innerHTML=`<div class="mv-wrap">${top}<div class="hl-status">${status}</div>${grid}${endBtn}<p class="note" style="margin-top:2px">Tap any cell and pick a player matching both Club & Country. Wrong guess loses your turn!</p></div>${tttModalHTML()}`;
+  const inp=$("tttSearch");
+  if(inp&&tttModalCell!==null){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
+}
+
+/* === Game 10: Football Impostor (Odd One Out, 10 Rounds) === */
+function buildImpRounds(n){
+  const byClub={},byNat={},byPos={};
+  POOL.forEach((p,k)=>{
+    const c=cleanClub(p.c),nat=p.nat||"",pos=p.p||"";
+    if(c){if(!byClub[c])byClub[c]=[];byClub[c].push(k)}
+    if(nat){if(!byNat[nat])byNat[nat]=[];byNat[nat].push(k)}
+    if(pos){if(!byPos[pos])byPos[pos]=[];byPos[pos].push(k)}
+  });
+  const clubKeys=Object.keys(byClub).filter(c=>byClub[c].length>=4);
+  const natKeys=Object.keys(byNat).filter(c=>byNat[c].length>=4);
+  const posKeys=Object.keys(byPos).filter(c=>byPos[c].length>=6);
+  const rounds=[];
+  for(let r=0;r<n;r++){
+    const modePick=r%3; // rotate club, country, position
+    let linkLbl="",grp=[],impCand=[];
+    if(modePick===0&&clubKeys.length){
+      const ck=clubKeys[Math.random()*clubKeys.length|0];
+      grp=shuffle(byClub[ck]).slice(0,3);
+      impCand=POOL.map((p,k)=>k).filter(k=>cleanClub(POOL[k].c)!==ck);
+      linkLbl=`Club: ${ck}`;
+    }else if(modePick===1&&natKeys.length){
+      const nk=natKeys[Math.random()*natKeys.length|0];
+      grp=shuffle(byNat[nk]).slice(0,3);
+      impCand=POOL.map((p,k)=>k).filter(k=>(POOL[k].nat||"")!==nk);
+      linkLbl=`Country: ${nk}`;
+    }else if(posKeys.length){
+      const pk=posKeys[Math.random()*posKeys.length|0];
+      grp=shuffle(byPos[pk]).slice(0,3);
+      impCand=POOL.map((p,k)=>k).filter(k=>(POOL[k].p||"")!==pk);
+      linkLbl=`Position: ${pk}`;
+    }
+    if(grp.length<3||!impCand.length)continue;
+    const imp=impCand[Math.random()*impCand.length|0];
+    rounds.push({opts:shuffle([...grp,imp]),imp,link:linkLbl});
+  }
+  return rounds;
+}
+function newImpGame(){
+  const rounds=buildImpRounds(10);
+  if(rounds.length<3){setStat("Need more players in players.json to play Football Impostor.");return null}
+  return{gtype:"imp",ph:"im_play",rnd:0,total:rounds.length,rounds,score:[0,0],picks:[null,null],lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function impPick(i,k){
+  if(!G||G.gtype!=="imp"||G.ph!=="im_play")return false;
+  if(G.picks[i]!==null)return false;
+  G.picks[i]=k;
+  if(mode==="local"&&G.picks[0]!==null&&G.picks[1]===null){G.lturn=1}
+  if(G.picks[0]!==null&&G.picks[1]!==null){
+    const ans=G.rounds[G.rnd].imp;
+    if(G.picks[0]===ans)G.score[0]++;
+    if(G.picks[1]===ans)G.score[1]++;
+    G.ph="im_rev";
+  }
+  renderImp();
+  return true;
+}
+function impNext(){
+  if(!G||G.gtype!=="imp"||G.ph!=="im_rev")return false;
+  if(G.rnd+1>=G.total){G.ph="im_end";renderImp();return true}
+  G.rnd++;G.picks=[null,null];G.lturn=0;G.ph="im_play";
+  renderImp();
+  return true;
+}
+function renderImp(){
+  if(QUIET||!G||G.gtype!=="imp")return;
+  const el=$("imp");
+  const top=`<div class="top-nav"><button class="backb" id="imBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const sc=`<div class="hl-score">
+    <div class="hl-sc s0"><span class="nm">${esc(names[0])}</span><span class="pts">${G.score[0]}</span></div>
+    <span style="font-family:'Barlow Condensed';font-weight:900;font-size:20px;color:#6b82d6">VS</span>
+    <div class="hl-sc s1"><span class="nm">${esc(names[1])}</span><span class="pts">${G.score[1]}</span></div>
+  </div>`;
+  if(G.ph==="im_end"){
+    const w=G.score[0]>G.score[1]?names[0]+" WINS!":G.score[1]>G.score[0]?names[1]+" WINS!":"IT'S A DRAW!";
+    const canAgain=mode!=="online"||mySeat===0;
+    el.innerHTML=`<div class="mv-wrap">${top}${sc}
+      <div class="hl-winbox">
+        <h2>🏆 ${esc(w)}</h2>
+        <p class="note" style="margin:4px 0 12px">Final Impostor Score: <b>${G.score[0]} - ${G.score[1]}</b></p>
+        ${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host to start again…</p>`}
+      </div>
+    </div>`;
+    return;
+  }
+  const rd=G.rounds[G.rnd],rev=G.ph==="im_rev";
+  const actor=mode==="online"?mySeat:G.lturn;
+  const canPick=!rev&&actor>=0&&G.picks[actor]===null;
+  const grid=`<div class="imp-grid">${rd.opts.map(k=>{
+    const p=POOL[k],u=ensureImg(p.n),ic=isIcon(p);
+    let cls="imp-card"+(ic?" icon":"");
+    if(rev){
+      if(k===rd.imp)cls+=" ok";
+      else if(G.picks[0]===k||G.picks[1]===k)cls+=" bad";
+    }
+    return `<button class="${cls}" data-imp="${k}" ${canPick?"":"disabled"}>
+      ${ic?`<span class="icon-badge">★ ICON</span>`:""}
+      <div class="imp-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
+      <div class="imp-nm">${esc(p.n)}</div>
+      <div class="imp-tag">${rev?`${esc(p.p)} · ${esc(cleanClub(p.c))} · ${esc(p.nat||"")}`:`Tap if Impostor`}</div>
+    </button>`;
+  }).join("")}</div>`;
+  const rNote=rev?`🕵️ Impostor: <b>${esc(POOL[rd.imp].n)}</b> (Other 3 share <b>${esc(rd.link)}</b>)`:(mode==="online"?(canPick?"3 share a secret link — spot the Impostor!":"Locked in! Waiting for "+esc(names[1-mySeat])+"…"):`${esc(names[actor])}'s turn: Who is the odd one out?`);
+  const pbar=`<div class="hl-pbar">
+    <div class="${rev?(G.picks[0]===rd.imp?"hl-pill ok":"hl-pill bad"):(G.picks[0]!==null?"hl-pill ok":"hl-pill")}">${esc(names[0])}: ${rev?(G.picks[0]===rd.imp?"Got it ✓":"Missed ✗"):(G.picks[0]!==null?"Locked ✓":"Picking…")}</div>
+    <div class="${rev?(G.picks[1]===rd.imp?"hl-pill ok":"hl-pill bad"):(G.picks[1]!==null?"hl-pill ok":"hl-pill")}">${esc(names[1])}: ${rev?(G.picks[1]===rd.imp?"Got it ✓":"Missed ✗"):(G.picks[1]!==null?"Locked ✓":"Picking…")}</div>
+  </div>`;
+  el.innerHTML=`<div class="mv-wrap">${top}${sc}<div class="hl-status">${rNote}</div>${grid}${pbar}${rev?`<button class="mainb big" id="imNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Round →"}</button>`:""}</div>`;
+}
+
 function renderHL(){
   if(QUIET||!G||G.gtype!=="hl")return;
   const el=$("hl");
@@ -2162,7 +2458,19 @@ document.addEventListener("click",e=>{
   const i5b=T.closest("[data-i5]");
   if(i5b&&G&&G.gtype==="icon5"){act(()=>i5Pick(+i5b.dataset.i5));return}
   if(T.closest("#i5Resim")&&G&&G.gtype==="icon5"){if(mode==="online"&&mySeat!==0)return;act(()=>{i5Sim();renderIcon5()});return}
-  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")||T.closest("#scBack")||T.closest("#i5Back")){
+  const tsz=T.closest("[data-tttsz]");
+  if(tsz&&G&&G.gtype==="ttt"){if(mode==="online"&&mySeat!==0)return;const ns=+tsz.dataset.tttsz;act(()=>{const g=newTTTGame(ns);if(g)G=g;renderTTT()});return}
+  if(T.closest("#tttNew")&&G&&G.gtype==="ttt"){if(mode==="online"&&mySeat!==0)return;act(()=>{const g=newTTTGame(G.sz);if(g)G=g;renderTTT()});return}
+  const ttc=T.closest("[data-tttc]");
+  if(ttc&&G&&G.gtype==="ttt"&&G.ph==="ttt_play"){if(mode==="online"&&mySeat!==G.turn)return;tttModalCell=+ttc.dataset.tttc;tttQuery="";renderTTT();return}
+  if(T.closest("#tttClose")||(T.id==="tttModalBg")){tttModalCell=null;tttQuery="";renderTTT();return}
+  if(T.closest("#tttSkip")&&G&&G.gtype==="ttt"&&G.ph==="ttt_play"){tttModalCell=null;tttQuery="";act(()=>{G.turn=1-G.turn;renderTTT()});return}
+  const ttp=T.closest("[data-tttp]");
+  if(ttp&&G&&G.gtype==="ttt"&&tttModalCell!==null){const ci=tttModalCell,pk=+ttp.dataset.tttp;act(()=>tttClaim(ci,pk));return}
+  const imb=T.closest("[data-imp]");
+  if(imb&&G&&G.gtype==="imp"){const actor=mode==="online"?mySeat:G.lturn;act(()=>impPick(actor,+imb.dataset.imp));return}
+  if(T.closest("#imNext")&&G&&G.gtype==="imp"){if(mode==="online"&&mySeat!==0)return;act(()=>impNext());return}
+  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")||T.closest("#scBack")||T.closest("#i5Back")||T.closest("#tttBack")||T.closest("#imBack")){
     if(mode==="online")return leaveRoom();
     G=null;mode=null;hubView=true;hideAll();$("lobby").classList.remove("hide");lobby();return;
   }
@@ -2180,6 +2488,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{const t=e.target;
  if(t.id==="mvInp"){mvDraftVal=Math.max(1,Math.min(500,parseInt(t.value)||1))}
  if(t.id==="cpInp"){capDraftVal=Math.max(5000,Math.min(150000,parseInt(t.value)||5000))}
+ if(t.id==="tttSearch"){tttQuery=t.value;const r=document.getElementById("tttRes");if(r&&G&&G.gtype==="ttt"){const q=tttQuery.trim().toLowerCase(),used=new Set(G.cells.filter(Boolean).map(x=>x.n));const list=POOL.map((p,k)=>({p,k})).filter(({p})=>!used.has(p.n)&&(!q||p.n.toLowerCase().includes(q))).slice(0,25);r.innerHTML=list.map(({p,k})=>`<button class="ttt-sitem" data-tttp="${k}"><span>${esc(p.n)}</span><span style="font-size:11px;color:#9bb0e8">${esc(p.p)} · ${p.r}</span></button>`).join("")||`<div class="note">No matching player</div>`}}
  if(t.dataset&&t.dataset.bud!==undefined)budIn=parseInt(t.value)||250;
  if(t.dataset&&t.dataset.my!==undefined){myName=t.value.trim()||"Player";names[0]=myName;try{localStorage.setItem("myName",myName)}catch(e){}}
  if(t.dataset&&t.dataset.rname!==undefined){
