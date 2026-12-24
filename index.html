@@ -1474,7 +1474,7 @@ function renderCap(){
 
 
 /* === Game 7: Scoreline Guess (loads matches.json externally, +2 Penalty Bonus) === */
-let MATCHES=[],matchReady=false,scDraft=[1,0],scPenDraft=[4,3];
+let MATCHES=[],matchReady=false,scDraft=[0,0],scPenDraft=[4,3];
 fetch("matches.json").then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=1)MATCHES=a;
 }).catch(()=>{}).finally(()=>{matchReady=true});
@@ -1488,7 +1488,7 @@ function scorePts(gh,ga,rh,ra){
 const hasPens=m=>m&&m.ph!==undefined&&m.pa!==undefined;
 function newScoreGame(){
   if(MATCHES.length<1){setStat(matchReady?"matches.json not found. Upload matches.json next to index.html.":"Loading matches. Try again in a moment.");return null}
-  scDraft=[1,0];scPenDraft=[4,3];
+  scDraft=[0,0];scPenDraft=[4,3];
   const n=Math.min(10,MATCHES.length);
   return{gtype:"score",ph:"sc_play",rnd:0,total:n,list:shuffle(MATCHES.map((_,k)=>k)).slice(0,n),score:[0,0],guesses:[null,null],penElig:[false,false],penGuess:[null,null],penBonus:[0,0],lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
@@ -1497,7 +1497,7 @@ function scoreLock(i,gh,ga){
   if(G.guesses[i]!==null)return false;
   const h=Math.max(0,Math.min(15,Math.round(+gh||0))),a=Math.max(0,Math.min(15,Math.round(+ga||0)));
   G.guesses[i]=[h,a];
-  if(mode==="local"&&G.guesses[0]!==null&&G.guesses[1]===null){G.lturn=1;scDraft=[1,0]}
+  if(mode==="local"&&G.guesses[0]!==null&&G.guesses[1]===null){G.lturn=1;scDraft=[0,0]}
   if(G.guesses[0]!==null&&G.guesses[1]!==null){
     const m=MATCHES[G.list[G.rnd]];
     const r0=scorePts(G.guesses[0][0],G.guesses[0][1],m.sh,m.sa);
@@ -1543,7 +1543,7 @@ function scorePenLock(i,ph,pa){
 function scoreNext(){
   if(!G||G.gtype!=="score"||G.ph!=="sc_rev")return false;
   if(G.rnd+1>=G.total){G.ph="sc_end";renderScore();return true}
-  G.rnd++;G.guesses=[null,null];G.penElig=[false,false];G.penGuess=[null,null];G.penBonus=[0,0];G.lturn=0;G.ph="sc_play";scDraft=[1,0];scPenDraft=[4,3];
+  G.rnd++;G.guesses=[null,null];G.penElig=[false,false];G.penGuess=[null,null];G.penBonus=[0,0];G.lturn=0;G.ph="sc_play";scDraft=[0,0];scPenDraft=[4,3];
   renderScore();
   return true;
 }
