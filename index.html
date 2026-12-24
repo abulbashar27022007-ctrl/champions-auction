@@ -119,6 +119,14 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .p3-tog{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}
 .p3-tog button{background:#121b45;border:1.5px solid #445ec266;border-radius:999px;padding:6px 14px;color:#dbe4ff;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
 .p3-tog button.on{background:linear-gradient(135deg,#065f46,#047857);border-color:#34d399;color:#fff}
+.hl-score.p1{display:flex;justify-content:center;align-items:center;padding:8px 14px}
+.hl-score.p1 .hl-sc{min-width:190px;text-align:center}
+.rnd-tog{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}
+.rnd-tog button{background:#121b45;border:1.5px solid #445ec266;border-radius:999px;padding:5px 12px;color:#dbe4ff;font-weight:800;font-size:11px;cursor:pointer;font-family:inherit}
+.rnd-tog button.on{background:linear-gradient(135deg,#7e22ce,#581c87);border-color:#c084fc;color:#fff}
+.solo-end-btn{background:#232f6b;border:1px solid #5972d688;color:#dbe4ff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;margin-left:6px}
+.solo-end-btn:hover{border-color:#f87171;color:#fecaca}
+
 
 .lp{display:grid;gap:8px;justify-items:center}
 .lp .cam{width:96px;height:96px;cursor:pointer;font-size:40px}
@@ -843,7 +851,8 @@ function showToast(text){
 }
 
 const GAMES_3P=new Set(["auction","hl","mv","stad","cap","score","imp","cp","trb","gc","shc","triv","tf"]);
-let localPlayers=2;
+const GAMES_1P=new Set(["hl","mv","stad","cap","score","imp","cp","trb","gc","shc","triv","tf"]);
+let localPlayers=2,localRounds=10;
 function getNP(){
   if(mode==="online"){
     if(G&&G.np)return G.np;
@@ -851,17 +860,32 @@ function getNP(){
     return Math.max(2,Math.min(3,cnt||2));
   }
   if(G&&G.np)return G.np;
-  return GAMES_3P.has(gameType)?localPlayers:2;
+  if(localPlayers===1&&GAMES_1P.has(gameType))return 1;
+  return GAMES_3P.has(gameType)?Math.max(2,localPlayers):2;
+}
+function getRoundCfg(){
+  const is1=(mode!=="online"&&localPlayers===1&&GAMES_1P.has(gameType));
+  const unlim=is1&&localRounds===0;
+  return{is1,unlim,total:unlim?999999:(is1?localRounds:10)};
+}
+function rndLbl(){
+  if(!G)return"";
+  return G.unlim?`${G.rnd+1} / ∞`:`${rndLbl()}`;
+}
+function soloFinishBtn(){
+  return (G&&G.unlim)?`<button class="solo-end-btn" id="soloFinish">Finish</button>`:"";
 }
 function mkArr(n,val){return Array.from({length:n},()=>typeof val==="function"?val():val)}
 function allDoneArr(a){return Array.isArray(a)&&a.every(v=>v!==null&&v!==undefined)}
 function nextIdx(a){return Array.isArray(a)?a.findIndex(v=>v===null||v===undefined):-1}
 function scoreBarHTML(scores){
   const n=scores.length;
-  if(n<=2)return `<div class="hl-score"><div class="hl-sc s0"><span class="nm">${esc(names[0])}</span><span class="pts">${scores[0]}</span></div><span style="font-family:'Barlow Condensed';font-weight:900;font-size:20px;color:#6b82d6">VS</span><div class="hl-sc s1"><span class="nm">${esc(names[1])}</span><span class="pts">${scores[1]}</span></div></div>`;
+  if(n===1)return `<div class="hl-score p1"><div class="hl-sc s0"><span class="nm">${esc(names[0]||"Player 1")}${G&&G.unlim?" · ∞":""}</span><span class="pts">${scores[0]} pts</span></div></div>`;
+  if(n===2)return `<div class="hl-score"><div class="hl-sc s0"><span class="nm">${esc(names[0])}</span><span class="pts">${scores[0]}</span></div><span style="font-family:'Barlow Condensed';font-weight:900;font-size:20px;color:#6b82d6">VS</span><div class="hl-sc s1"><span class="nm">${esc(names[1])}</span><span class="pts">${scores[1]}</span></div></div>`;
   return `<div class="hl-score p3">${scores.map((s,i)=>`<div class="hl-sc s${i}"><span class="nm">${esc(names[i]||("P"+(i+1)))}</span><span class="pts">${s}</span></div>`).join("")}</div>`;
 }
 function winBannerText(scores){
+  if(scores.length===1)return `SOLO SCORE: ${scores[0]} PTS${G&&G.rnd!==undefined?` (${G.unlim?G.rnd+1:G.total} rounds)`:""}!`;
   const mx=Math.max(...scores);
   const ws=scores.map((s,i)=>s===mx?(names[i]||("Player "+(i+1))):null).filter(Boolean);
   if(ws.length===scores.length)return "IT'S A DRAW!";
@@ -913,10 +937,12 @@ function lobby(){
   const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":gameType==="stad"?"Stadium Guess":gameType==="cap"?"Capacity Guess":gameType==="score"?"Scoreline Guess":gameType==="icon5"?"5-a-Side Icon Showdown":gameType==="ttt"?"Tic-Tac-Toe Football":gameType==="imp"?"Football Impostor":gameType==="cp"?"Career Path Guess":gameType==="trb"?"Trophy Battle":gameType==="gc"?"Goals & Caps Guess":gameType==="shc"?"Shared Clubs":gameType==="triv"?"Football Trivia":gameType==="tf"?"True or False Blitz":"Snake Draft";
   const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":gameType==="stad"?"10 rounds · Guess which club owns the stadium!":gameType==="cap"?"10 rounds · Guess stadium capacity — closest wins!":gameType==="score"?"10 rounds · Exact +3 · Right Result + GD +2 · Result +1":gameType==="icon5"?"10 picks (GK·DEF·MID·ATT·FLEX) · Legends only → Match Sim":gameType==="ttt"?"3×3 or 4×4 Grid · Match Club + Country to claim cells!":gameType==="imp"?"10 rounds · Find the 1 odd player out among 4!":gameType==="cp"?"10 rounds · Guess the star from their club career path!":gameType==="trb"?"10 rounds · Who won more trophies? (UCL, WC, BdOr, LG, Total)":gameType==="gc"?"10 rounds · Guess career goals or international caps — closest wins!":gameType==="shc"?"10 rounds · Name a player who played for both clubs!":gameType==="triv"?"10 rounds · Type direct (+2 pts) or Show 4 Options (+1 pt)!":gameType==="tf"?"12 rounds · True or False football fact blitz (2–3 players)!":"32 picks · 5 options per turn → Lineup & Match Sim";
   const budRow=gameType==="auction"?`<div class="bl"><label for="bud">Budget per player ($M)</label><input class="ni" id="bud" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:"";
-  const can3=GAMES_3P.has(gameType);
-  const lpCount=can3?localPlayers:2;
-  const p3Tog=can3?`<div class="p3-tog"><button class="${localPlayers===2?"on":""}" data-lpc="2">2 Players</button><button class="${localPlayers===3?"on":""}" data-lpc="3">3 Players</button></div>`:"";
-  $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1>${p3Tog}<div class="lr${lpCount===3?" p3":""}">${Array.from({length:lpCount},(_,i)=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}<p class="note">${sub}</p><button class="mainb big" id="go">Play on this phone</button>${onlineBlock()}`;
+  const can1=GAMES_1P.has(gameType),can3=GAMES_3P.has(gameType);
+  const lpCount=can1&&localPlayers===1?1:(can3?Math.max(2,localPlayers):2);
+  const p3Tog=(can1||can3)?`<div class="p3-tog">${can1?`<button class="${lpCount===1?"on":""}" data-lpc="1">1 Player</button>`:""}<button class="${lpCount===2?"on":""}" data-lpc="2">2 Players</button>${can3?`<button class="${lpCount===3?"on":""}" data-lpc="3">3 Players</button>`:""}</div>`:"";
+  const rndTog=(can1&&lpCount===1)?`<div class="rnd-tog"><button class="${localRounds===10?"on":""}" data-lrc="10">10 Rounds</button><button class="${localRounds===20?"on":""}" data-lrc="20">20 Rounds</button><button class="${localRounds===0?"on":""}" data-lrc="0">∞ Unlimited</button></div>`:"";
+  const goLbl=lpCount===1?(localRounds===0?"Play Solo (∞ Unlimited)":`Play Solo (${localRounds} Rounds)`):"Play on this phone";
+  $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1>${p3Tog}${rndTog}<div class="lr${lpCount===3?" p3":""}"${lpCount===1?' style="grid-template-columns:1fr;max-width:220px;margin:10px auto"':""}>${Array.from({length:lpCount},(_,i)=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}<p class="note">${sub}</p><button class="mainb big" id="go">${goLbl}</button>${lpCount===1?"":onlineBlock()}`;
 }
 
 function readPic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);{const u=c.toDataURL("image/jpeg",.8);if(i===2)myPic=u;else pics[i]=u}lobby()};im.src=r.result};r.readAsDataURL(f)}
@@ -1399,7 +1425,7 @@ function buildHLPairs(total){
   return pairs;
 }
 function newHLGame(){
-  const np=getNP();return{gtype:"hl",np,ph:"hl_play",rnd:0,total:10,pairs:buildHLPairs(10),score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP(),rc=getRoundCfg(),n=rc.unlim?40:rc.total;return{gtype:"hl",np,unlim:rc.unlim,ph:"hl_play",rnd:0,total:rc.unlim?999999:n,pairs:buildHLPairs(n),score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function hlCardHTML(k,hideRat,cls){
   const p=POOL[k],u=ensureImg(p.n);
@@ -1430,7 +1456,8 @@ function hlPick(i,dir){
 }
 function hlNext(){
   if(!G||G.gtype!=="hl"||G.ph!=="hl_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="hl_end";renderHL();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="hl_end";renderHL();return true}
+  if(G.unlim&&G.rnd+1>=G.pairs.length)G.pairs.push(...buildHLPairs(25));
   G.rnd++;G.picks=mkArr(G.np||2,null);G.lturn=0;G.ph="hl_play";
   renderHL();
   return true;
@@ -1463,10 +1490,11 @@ function buildMVList(n){
   return out;
 }
 function newMVGame(){
-  const list=buildMVList(10);
+  const np=getNP(),rc=getRoundCfg(),n=rc.unlim?60:rc.total;
+  const list=buildMVList(n);
   if(!list||list.length<1)return null;
   mvDraftVal=50;
-  const np=getNP();return{gtype:"mv",np,ph:"mv_play",rnd:0,total:list.length,list,score:mkArr(np,0),guesses:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  return{gtype:"mv",np,unlim:rc.unlim,ph:"mv_play",rnd:0,total:rc.unlim?999999:list.length,list,score:mkArr(np,0),guesses:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function mvLock(i,val){
   if(!G||G.gtype!=="mv"||G.ph!=="mv_play")return false;
@@ -1477,7 +1505,8 @@ function mvLock(i,val){
   if(allDoneArr(G.guesses)){
     const real=mvOf(POOL[G.list[G.rnd]]);
     const ds=G.guesses.map(x=>Math.abs(x-real)),mn=Math.min(...ds);
-    ds.forEach((d,idx)=>{if(d===mn)G.score[idx]++});
+    if(G.guesses.length===1){if(ds[0]<=Math.max(10,real*0.2))G.score[0]++}
+    else ds.forEach((d,idx)=>{if(d===mn)G.score[idx]++});
     G.ph="mv_rev";
   }else if(mode==="local"){G.lturn=nextIdx(G.guesses);mvDraftVal=50}
   renderMV();
@@ -1485,7 +1514,8 @@ function mvLock(i,val){
 }
 function mvNext(){
   if(!G||G.gtype!=="mv"||G.ph!=="mv_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="mv_end";renderMV();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="mv_end";renderMV();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...buildMVList(30));
   G.rnd++;G.guesses=mkArr(G.np||2,null);G.lturn=0;G.ph="mv_play";mvDraftVal=50;
   renderMV();
   return true;
@@ -1493,7 +1523,7 @@ function mvNext(){
 function renderMV(){
   if(QUIET||!G||G.gtype!=="mv")return;
   const el=$("mv");
-  const top=`<div class="top-nav"><button class="backb" id="mvBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="mvBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="mv_end"){
     const w=winBannerText(G.score);
@@ -1585,7 +1615,7 @@ function buildStadRounds(n){
 }
 function newStadGame(){
   if(STADIUMS.length<4){setStat(stadReady?"stadiums.json not found. Upload stadiums.json next to index.html.":"Loading stadiums. Try again in a moment.");return null}
-  const np=getNP();stDirectQ="";return{gtype:"stad",np,ph:"st_play",rnd:0,total:10,rounds:buildStadRounds(10),score:mkArr(np,0),picks:mkArr(np,null),usedOpts:mkArr(np,false),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP();const rc=getRoundCfg(),n=rc.unlim?STADIUMS.length:Math.min(rc.total,STADIUMS.length);stDirectQ="";return{gtype:"stad",np,unlim:rc.unlim,ph:"st_play",rnd:0,total:rc.unlim?999999:n,rounds:buildStadRounds(n),score:mkArr(np,0),picks:mkArr(np,null),usedOpts:mkArr(np,false),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 let stDirectQ="";
 function stadRevealOpts(i){
@@ -1621,7 +1651,8 @@ function renderStadDD(){
 }
 function stadNext(){
   if(!G||G.gtype!=="stad"||G.ph!=="st_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="st_end";renderStad();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="st_end";renderStad();return true}
+  if(G.unlim&&G.rnd+1>=G.rounds.length)G.rounds.push(...buildStadRounds(Math.min(30,STADIUMS.length)));
   const _stnp=G.np||2;G.rnd++;G.picks=mkArr(_stnp,null);G.usedOpts=mkArr(_stnp,false);G.ptsWon=mkArr(_stnp,0);G.lturn=0;stDirectQ="";G.ph="st_play";
   renderStad();
   return true;
@@ -1629,7 +1660,7 @@ function stadNext(){
 function renderStad(){
   if(QUIET||!G||G.gtype!=="stad")return;
   const el=$("stad");
-  const top=`<div class="top-nav"><button class="backb" id="stBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="stBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="st_end"){
     const w=winBannerText(G.score);
@@ -1692,7 +1723,7 @@ let capDraftVal=55000;
 function newCapGame(){
   if(STADIUMS.length<4){setStat(stadReady?"stadiums.json not found. Upload stadiums.json next to index.html.":"Loading stadiums. Try again in a moment.");return null}
   capDraftVal=55000;
-  const np=getNP();return{gtype:"cap",np,ph:"cp_play",rnd:0,total:10,list:shuffle(STADIUMS.map((_,k)=>k)).slice(0,10),score:mkArr(np,0),guesses:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP(),rc=getRoundCfg(),pool=shuffle(STADIUMS.map((_,k)=>k)),n=rc.unlim?pool.length:Math.min(rc.total,pool.length);return{gtype:"cap",np,unlim:rc.unlim,ph:"cp_play",rnd:0,total:rc.unlim?999999:n,list:pool.slice(0,n),score:mkArr(np,0),guesses:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function capLock(i,val){
   if(!G||G.gtype!=="cap"||G.ph!=="cp_play")return false;
@@ -1703,7 +1734,8 @@ function capLock(i,val){
   if(allDoneArr(G.guesses)){
     const real=STADIUMS[G.list[G.rnd]].cap;
     const ds=G.guesses.map(x=>Math.abs(x-real)),mn=Math.min(...ds);
-    ds.forEach((d,idx)=>{if(d===mn)G.score[idx]++});
+    if(G.guesses.length===1){if(ds[0]<=Math.max(5000,real*0.15))G.score[0]++}
+    else ds.forEach((d,idx)=>{if(d===mn)G.score[idx]++});
     G.ph="cp_rev";
   }else if(mode==="local"){G.lturn=nextIdx(G.guesses);capDraftVal=55000}
   renderCap();
@@ -1711,7 +1743,8 @@ function capLock(i,val){
 }
 function capNext(){
   if(!G||G.gtype!=="cap"||G.ph!=="cp_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="cp_end";renderCap();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="cp_end";renderCap();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...shuffle(STADIUMS.map((_,k)=>k)));
   G.rnd++;G.guesses=mkArr(G.np||2,null);G.lturn=0;G.ph="cp_play";capDraftVal=55000;
   renderCap();
   return true;
@@ -1719,7 +1752,7 @@ function capNext(){
 function renderCap(){
   if(QUIET||!G||G.gtype!=="cap")return;
   const el=$("cap");
-  const top=`<div class="top-nav"><button class="backb" id="cpBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="cpBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="cp_end"){
     const w=winBannerText(G.score);
@@ -1790,8 +1823,8 @@ const hasPens=m=>m&&m.ph!==undefined&&m.pa!==undefined;
 function newScoreGame(){
   if(MATCHES.length<1){setStat(matchReady?"matches.json not found. Upload matches.json next to index.html.":"Loading matches. Try again in a moment.");return null}
   scDraft=[0,0];scPenDraft=[4,3];
-  const n=Math.min(10,MATCHES.length);
-  const np=getNP();return{gtype:"score",np,ph:"sc_play",rnd:0,total:n,list:shuffle(MATCHES.map((_,k)=>k)).slice(0,n),score:mkArr(np,0),guesses:mkArr(np,null),penElig:mkArr(np,false),penGuess:mkArr(np,null),penBonus:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const rc=getRoundCfg(),pool=shuffle(MATCHES.map((_,k)=>k)),n=rc.unlim?pool.length:Math.min(rc.total,pool.length);
+  const np=getNP();return{gtype:"score",np,unlim:rc.unlim,ph:"sc_play",rnd:0,total:rc.unlim?999999:n,list:pool.slice(0,n),score:mkArr(np,0),guesses:mkArr(np,null),penElig:mkArr(np,false),penGuess:mkArr(np,null),penBonus:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function scoreLock(i,gh,ga){
   if(!G||G.gtype!=="score"||G.ph!=="sc_play")return false;
@@ -1840,7 +1873,8 @@ function scorePenLock(i,ph,pa){
 }
 function scoreNext(){
   if(!G||G.gtype!=="score"||G.ph!=="sc_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="sc_end";renderScore();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="sc_end";renderScore();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...shuffle(MATCHES.map((_,k)=>k)));
   const np=G.np||2;G.rnd++;G.guesses=mkArr(np,null);G.penElig=mkArr(np,false);G.penGuess=mkArr(np,null);G.penBonus=mkArr(np,0);G.lturn=0;scDraft=[0,0];scPenDraft=[4,3];G.ph="sc_play";
   renderScore();
   return true;
@@ -1848,7 +1882,7 @@ function scoreNext(){
 function renderScore(){
   if(QUIET||!G||G.gtype!=="score")return;
   const el=$("score");
-  const top=`<div class="top-nav"><button class="backb" id="scBack">← Menu</button><span class="hl-rnd">MATCH ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="scBack">← Menu</button><span class="hl-rnd">MATCH ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="sc_end"){
     const w=winBannerText(G.score);
@@ -2248,9 +2282,9 @@ function buildImpRounds(n){
   return rounds;
 }
 function newImpGame(){
-  const rounds=buildImpRounds(10);
+  const rc=getRoundCfg(),rounds=buildImpRounds(rc.unlim?40:rc.total);
   if(rounds.length<3){setStat("Need more players in players.json to play Football Impostor.");return null}
-  const np=getNP();return{gtype:"imp",np,ph:"im_play",rnd:0,total:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP();return{gtype:"imp",np,unlim:rc.unlim,ph:"im_play",rnd:0,total:rc.unlim?999999:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function impPick(i,k){
   if(!G||G.gtype!=="imp"||G.ph!=="im_play")return false;
@@ -2266,7 +2300,8 @@ function impPick(i,k){
 }
 function impNext(){
   if(!G||G.gtype!=="imp"||G.ph!=="im_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="im_end";renderImp();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="im_end";renderImp();return true}
+  if(G.unlim&&G.rnd+1>=G.rounds.length)G.rounds.push(...buildImpRounds(20));
   G.rnd++;G.picks=mkArr(G.np||2,null);G.lturn=0;G.ph="im_play";
   renderImp();
   return true;
@@ -2274,7 +2309,7 @@ function impNext(){
 function renderImp(){
   if(QUIET||!G||G.gtype!=="imp")return;
   const el=$("imp");
-  const top=`<div class="top-nav"><button class="backb" id="imBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="imBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="im_end"){
     const w=winBannerText(G.score);
@@ -2316,7 +2351,7 @@ function renderImp(){
 function renderHL(){
   if(QUIET||!G||G.gtype!=="hl")return;
   const el=$("hl");
-  const top=`<div class="top-nav"><button class="backb" id="hlBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="hlBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="hl_end"){
     const w=winBannerText(G.score);
@@ -2776,9 +2811,9 @@ function buildCPRounds(n){
 }
 function newCPGame(){
   if(!ensureCareers())return null;
-  const rounds=buildCPRounds(10);
+  const rc=getRoundCfg(),rounds=buildCPRounds(rc.unlim?50:rc.total);
   if(rounds.length<3){setStat("Need more players in careers.json.");return null}
-  const np=getNP();cpaDirectQ="";return{gtype:"cp",np,ph:"cp_play",rnd:0,total:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),usedOpts:mkArr(np,false),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP();cpaDirectQ="";return{gtype:"cp",np,unlim:rc.unlim,ph:"cp_play",rnd:0,total:rc.unlim?999999:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),usedOpts:mkArr(np,false),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 let cpaDirectQ="";
 function cpaRevealOpts(i){
@@ -2814,7 +2849,8 @@ function renderCPADD(){
 }
 function cpaNext(){
   if(!G||G.gtype!=="cp"||G.ph!=="cp_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="cp_end";renderCP();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="cp_end";renderCP();return true}
+  if(G.unlim&&G.rnd+1>=G.rounds.length)G.rounds.push(...buildCPRounds(25));
   const _cpnp=G.np||2;G.rnd++;G.picks=mkArr(_cpnp,null);G.usedOpts=mkArr(_cpnp,false);G.ptsWon=mkArr(_cpnp,0);G.lturn=0;cpaDirectQ="";G.ph="cp_play";
   renderCP();
   return true;
@@ -2822,7 +2858,7 @@ function cpaNext(){
 function renderCP(){
   if(QUIET||!G||G.gtype!=="cp")return;
   const el=$("cpath");
-  const top=`<div class="top-nav"><button class="backb" id="cpaBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="cpaBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="cp_end"){
     const w=winBannerText(G.score);
@@ -2910,9 +2946,9 @@ function buildTRBRounds(n){
 }
 function newTRBGame(){
   if(!ensureCareers())return null;
-  const rounds=buildTRBRounds(10);
+  const rc=getRoundCfg(),rounds=buildTRBRounds(rc.unlim?50:rc.total);
   if(rounds.length<3){setStat("Need more players in careers.json.");return null}
-  const np=getNP();return{gtype:"trb",np,ph:"tr_play",rnd:0,total:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP();return{gtype:"trb",np,unlim:rc.unlim,ph:"tr_play",rnd:0,total:rc.unlim?999999:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function trbPick(i,side){
   if(!G||G.gtype!=="trb"||G.ph!=="tr_play")return false;
@@ -2932,7 +2968,8 @@ function trbPick(i,side){
 }
 function trbNext(){
   if(!G||G.gtype!=="trb"||G.ph!=="tr_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="tr_end";renderTRB();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="tr_end";renderTRB();return true}
+  if(G.unlim&&G.rnd+1>=G.rounds.length)G.rounds.push(...buildTRBRounds(25));
   G.rnd++;G.picks=mkArr(G.np||2,null);G.lturn=0;G.ph="tr_play";
   renderTRB();
   return true;
@@ -2940,7 +2977,7 @@ function trbNext(){
 function renderTRB(){
   if(QUIET||!G||G.gtype!=="trb")return;
   const el=$("trb");
-  const top=`<div class="top-nav"><button class="backb" id="trbBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="trbBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="tr_end"){
     const w=winBannerText(G.score);
@@ -2992,10 +3029,10 @@ function buildGCRounds(n){
 }
 function newGCGame(){
   if(!ensureCareers())return null;
-  const rounds=buildGCRounds(10);
+  const rc=getRoundCfg(),rounds=buildGCRounds(rc.unlim?50:rc.total);
   if(rounds.length<3){setStat("Need more players in careers.json.");return null}
   gcDraftVal=250;
-  const np=getNP();return{gtype:"gc",np,ph:"gc_play",rnd:0,total:rounds.length,rounds,score:mkArr(np,0),guesses:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP();return{gtype:"gc",np,unlim:rc.unlim,ph:"gc_play",rnd:0,total:rc.unlim?999999:rounds.length,rounds,score:mkArr(np,0),guesses:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function gcLock(i,val){
   if(!G||G.gtype!=="gc"||G.ph!=="gc_play")return false;
@@ -3005,7 +3042,8 @@ function gcLock(i,val){
   if(allDoneArr(G.guesses)){
     const rd=G.rounds[G.rnd],real=CAREERS[rd.idx][rd.mk];
     const ds=G.guesses.map(g=>Math.abs(g-real)),mn=Math.min(...ds);
-    ds.forEach((d,idx)=>{if(d===mn)G.score[idx]++});
+    if(G.guesses.length===1){const tol=Math.max(rd.mk==="g"?10:8,real*0.2);if(ds[0]<=tol)G.score[0]++}
+    else ds.forEach((d,idx)=>{if(d===mn)G.score[idx]++});
     G.ph="gc_rev";
   }else if(mode==="local"){G.lturn=nextIdx(G.guesses);gcDraftVal=G.rounds[G.rnd].mk==="g"?250:70}
   renderGC();
@@ -3013,7 +3051,8 @@ function gcLock(i,val){
 }
 function gcNext(){
   if(!G||G.gtype!=="gc"||G.ph!=="gc_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="gc_end";renderGC();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="gc_end";renderGC();return true}
+  if(G.unlim&&G.rnd+1>=G.rounds.length)G.rounds.push(...buildGCRounds(25));
   G.rnd++;G.guesses=mkArr(G.np||2,null);G.lturn=0;G.ph="gc_play";
   gcDraftVal=G.rounds[G.rnd].mk==="g"?250:70;
   renderGC();
@@ -3022,7 +3061,7 @@ function gcNext(){
 function renderGC(){
   if(QUIET||!G||G.gtype!=="gc")return;
   const el=$("gc");
-  const top=`<div class="top-nav"><button class="backb" id="gcBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="gcBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="gc_end"){
     const w=winBannerText(G.score);
@@ -3091,10 +3130,10 @@ function validSharedAnswers(a,b){
 }
 function newSHCGame(){
   if(!ensureCareers())return null;
-  const rounds=buildSharedClubRounds(10);
+  const rc=getRoundCfg(),rounds=buildSharedClubRounds(rc.unlim?40:rc.total);
   if(rounds.length<3){setStat("Need more club overlap in careers.json.");return null}
   shcPickerOpen=false;shcQuery="";
-  const np=getNP();return{gtype:"shc",np,ph:"sh_play",rnd:0,total:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const np=getNP();return{gtype:"shc",np,unlim:rc.unlim,ph:"sh_play",rnd:0,total:rc.unlim?999999:rounds.length,rounds,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function shcPick(i,cIdx){
   if(!G||G.gtype!=="shc"||G.ph!=="sh_play")return false;
@@ -3112,7 +3151,8 @@ function shcPick(i,cIdx){
 }
 function shcNext(){
   if(!G||G.gtype!=="shc"||G.ph!=="sh_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="sh_end";renderSHC();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="sh_end";renderSHC();return true}
+  if(G.unlim&&G.rnd+1>=G.rounds.length)G.rounds.push(...buildSharedClubRounds(25));
   G.rnd++;G.picks=mkArr(G.np||2,null);G.lturn=0;G.ph="sh_play";shcPickerOpen=false;shcQuery="";
   renderSHC();
   return true;
@@ -3126,7 +3166,7 @@ function renderSHCPickerList(){
 function renderSHC(){
   if(QUIET||!G||G.gtype!=="shc")return;
   const el=$("shc");
-  const top=`<div class="top-nav"><button class="backb" id="shcBack">← Menu</button><span class="hl-rnd">ROUND ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="shcBack">← Menu</button><span class="hl-rnd">ROUND ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="sh_end"){
     const w=winBannerText(G.score);
@@ -3180,6 +3220,13 @@ document.addEventListener("click",e=>{
   const T=e.target;
   const lpc=T.closest("[data-lpc]");
   if(lpc){localPlayers=+lpc.dataset.lpc;lobby();return}
+  const lrc=T.closest("[data-lrc]");
+  if(lrc){localRounds=+lrc.dataset.lrc;lobby();return}
+  if(T.closest("#soloFinish")&&G&&G.unlim){
+    const endMap={hl:"hl_end",mv:"mv_end",stad:"st_end",cap:"cp_end",score:"sc_end",imp:"im_end",cp:"cp_end",trb:"tr_end",gc:"gc_end",shc:"sh_end",triv:"tv_end",tf:"tf_end"};
+    const rMap={hl:renderHL,mv:renderMV,stad:renderStad,cap:renderCap,score:renderScore,imp:renderImp,cp:renderCP,trb:renderTRB,gc:renderGC,shc:renderSHC,triv:renderTriv,tf:renderTF};
+    if(endMap[G.gtype]){G.ph=endMap[G.gtype];rMap[G.gtype]();return}
+  }
   if(!G)return;
   if(T.closest("#cpaShowOpts")&&G.gtype==="cp"){const actor=mode==="online"?mySeat:G.lturn;act(()=>cpaRevealOpts(actor));return}
   const cpd=T.closest("[data-cpa-direct]");
@@ -3236,8 +3283,8 @@ function newTrivGame(){
   if(!trivReady){setStat("Loading trivia.json… Try again in a moment.");return null}
   if(TRIVIA.length<10){setStat("trivia.json not found. Put trivia.json beside index.html.");return null}
   const np=getNP();trivDirectQ="";
-  const list=shuffle(TRIVIA.map((_,k)=>k)).slice(0,10);
-  return{gtype:"triv",np,ph:"tv_play",rnd:0,total:list.length,list,score:mkArr(np,0),picks:mkArr(np,null),usedOpts:mkArr(np,false),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const rc=getRoundCfg();const pool=shuffle(TRIVIA.map((_,k)=>k));const list=rc.unlim?pool:pool.slice(0,Math.min(rc.total,pool.length));
+  return{gtype:"triv",np,unlim:rc.unlim,ph:"tv_play",rnd:0,total:rc.unlim?999999:list.length,list,score:mkArr(np,0),picks:mkArr(np,null),usedOpts:mkArr(np,false),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function trivRevealOpts(i){
   if(!G||G.gtype!=="triv"||G.ph!=="tv_play")return false;
@@ -3272,7 +3319,8 @@ function trivPick(i,val,isDirect){
 function trivNext(){
   if(!G||G.gtype!=="triv"||G.ph!=="tv_rev")return false;
   const np=G.np||2;
-  if(G.rnd+1>=G.total){G.ph="tv_end";renderTriv();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="tv_end";renderTriv();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...shuffle(TRIVIA.map((_,k)=>k)));
   G.rnd++;G.picks=mkArr(np,null);G.usedOpts=mkArr(np,false);G.ptsWon=mkArr(np,0);G.lturn=0;trivDirectQ="";G.ph="tv_play";
   renderTriv();
   return true;
@@ -3280,7 +3328,7 @@ function trivNext(){
 function renderTriv(){
   if(QUIET||!G||G.gtype!=="triv")return;
   const el=$("triv");
-  const top=`<div class="top-nav"><button class="backb" id="trivBack">← Menu</button><span class="hl-rnd">Q ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="trivBack">← Menu</button><span class="hl-rnd">Q ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="tv_end"){
     const w=winBannerText(G.score);
@@ -3359,8 +3407,8 @@ function newTFGame(){
   if(!tfReady){setStat("Loading truefalse.json… Try again in a moment.");return null}
   if(TRUEFALSE.length<10){setStat("truefalse.json not found. Put truefalse.json beside index.html.");return null}
   const np=getNP();
-  const list=shuffle(TRUEFALSE.map((_,k)=>k)).slice(0,12);
-  return{gtype:"tf",np,ph:"tf_play",rnd:0,total:list.length,list,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+  const rc=getRoundCfg();const pool=shuffle(TRUEFALSE.map((_,k)=>k));const n=rc.unlim?pool.length:(rc.is1?Math.min(rc.total,pool.length):12);const list=pool.slice(0,n);
+  return{gtype:"tf",np,unlim:rc.unlim,ph:"tf_play",rnd:0,total:rc.unlim?999999:list.length,list,score:mkArr(np,0),picks:mkArr(np,null),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
 }
 function tfPick(i,val){
   if(!G||G.gtype!=="tf"||G.ph!=="tf_play")return false;
@@ -3376,7 +3424,8 @@ function tfPick(i,val){
 }
 function tfNext(){
   if(!G||G.gtype!=="tf"||G.ph!=="tf_rev")return false;
-  if(G.rnd+1>=G.total){G.ph="tf_end";renderTF();return true}
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="tf_end";renderTF();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...shuffle(TRUEFALSE.map((_,k)=>k)));
   G.rnd++;G.picks=mkArr(G.np||2,null);G.lturn=0;G.ph="tf_play";
   renderTF();
   return true;
@@ -3384,7 +3433,7 @@ function tfNext(){
 function renderTF(){
   if(QUIET||!G||G.gtype!=="tf")return;
   const el=$("tf");
-  const top=`<div class="top-nav"><button class="backb" id="tfBack">← Menu</button><span class="hl-rnd">FACT ${Math.min(G.rnd+1,G.total)} / ${G.total}</span></div>`;
+  const top=`<div class="top-nav"><button class="backb" id="tfBack">← Menu</button><span class="hl-rnd">FACT ${rndLbl()}</span>${soloFinishBtn()}</div>`;
   const sc=scoreBarHTML(G.score);
   if(G.ph==="tf_end"){
     const w=winBannerText(G.score);
