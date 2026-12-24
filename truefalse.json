@@ -1,0 +1,5150 @@
+[
+  {
+    "s": "Pacho played for PSG during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Pacho represented PSG."
+  },
+  {
+    "s": "In UEFA Champions League 2000 · Final, Real Madrid vs Valencia ended 3-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 3-0 Valencia ()."
+  },
+  {
+    "s": "Kaká represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Kaká is from Brazil."
+  },
+  {
+    "s": "In UEFA Euro 2024 · Quarter-Final, Portugal vs France ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Portugal 0-0 France ()."
+  },
+  {
+    "s": "Victor Boniface played for Bayern Munich during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Victor Boniface never played for Bayern Munich in our records."
+  },
+  {
+    "s": "Olympiastadion Berlin is the home stadium of Everton.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Olympiastadion Berlin is the home stadium of Hertha BSC."
+  },
+  {
+    "s": "Craven Cottage is the home stadium of Fulham.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Craven Cottage is located in London and hosts Fulham."
+  },
+  {
+    "s": "Anfield is the home stadium of Qatar NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Anfield is the home stadium of Liverpool."
+  },
+  {
+    "s": "In UEFA Euro 2024 · Round of 16, England vs Slovakia ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was England 2-1 Slovakia ()."
+  },
+  {
+    "s": "Anfield is the home stadium of Liverpool.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Anfield is located in Liverpool and hosts Liverpool."
+  },
+  {
+    "s": "Juventus won 12 consecutive Serie A titles between 2012 and 2023.",
+    "a": false,
+    "cat": "Serie A",
+    "exp": "Juventus won 9 straight (2012-2020); Inter won 2020-21."
+  },
+  {
+    "s": "Amex Stadium is the home stadium of AS Roma / Lazio.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Amex Stadium is the home stadium of Brighton & Hove Albion."
+  },
+  {
+    "s": "Lamine Yamal became the youngest goalscorer in UEFA Euro history in 2024.",
+    "a": true,
+    "cat": "International",
+    "exp": "He scored vs France aged 16 years and 362 days."
+  },
+  {
+    "s": "Marc Cucurella represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Marc Cucurella is from Spain."
+  },
+  {
+    "s": "Deco represented Portugal at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Deco is from Portugal."
+  },
+  {
+    "s": "In Bundesliga 2017–18 · Revierderby, Borussia Dortmund vs Schalke 04 ended 3-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Borussia Dortmund 4-4 Schalke 04 ()."
+  },
+  {
+    "s": "Aviva Stadium is the home stadium of Ireland NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Aviva Stadium is located in Dublin and hosts Ireland NT."
+  },
+  {
+    "s": "In UEFA Euro 2020 · Semi-Final, England vs Denmark ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was England 2-1 Denmark ()."
+  },
+  {
+    "s": "Arena Națională is the home stadium of Juventus.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Arena Națională is the home stadium of Romania NT."
+  },
+  {
+    "s": "Amex Stadium is the home stadium of Brighton & Hove Albion.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Amex Stadium is located in Brighton and hosts Brighton & Hove Albion."
+  },
+  {
+    "s": "Benito Villamarín is the home stadium of Real Betis.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Benito Villamarín is located in Seville and hosts Real Betis."
+  },
+  {
+    "s": "Leicester City won the 2015-16 Premier League title.",
+    "a": true,
+    "cat": "Premier League",
+    "exp": "Under Claudio Ranieri, they shocked the world at 5000-1 odds."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group H, Portugal vs Ghana ended 4-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Portugal 3-2 Ghana ()."
+  },
+  {
+    "s": "Eric Maxim Choupo-Moting played for Liverpool during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Eric Maxim Choupo-Moting never played for Liverpool in our records."
+  },
+  {
+    "s": "Estadio El Sadar is the home stadium of Osasuna.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estadio El Sadar is located in Pamplona and hosts Osasuna."
+  },
+  {
+    "s": "Volksparkstadion is the home stadium of Ajax.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Volksparkstadion is the home stadium of Hamburger SV."
+  },
+  {
+    "s": "Jan Breydel Stadium is the home stadium of RB Salzburg.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Jan Breydel Stadium is the home stadium of Club Brugge."
+  },
+  {
+    "s": "In UEFA Nations League 2025 · Final, Portugal vs Spain ended 2-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Portugal 2-2 Spain ()."
+  },
+  {
+    "s": "In UEFA Europa League 2016 · Final, Liverpool vs Sevilla ended 1-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Liverpool 1-3 Sevilla ()."
+  },
+  {
+    "s": "Estádio Municipal de Braga is the home stadium of SC Braga.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estádio Municipal de Braga is located in Braga and hosts SC Braga."
+  },
+  {
+    "s": "Allianz Arena is the home stadium of Bayern Munich.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Allianz Arena is located in Munich and hosts Bayern Munich."
+  },
+  {
+    "s": "In Serie A 2021–22 · Derby della Capitale, AS Roma vs Lazio ended 3-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was AS Roma 3-0 Lazio ()."
+  },
+  {
+    "s": "London Stadium is the home stadium of Al-Nassr.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, London Stadium is the home stadium of West Ham United."
+  },
+  {
+    "s": "Ibrox Stadium is the home stadium of Genoa / Sampdoria.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Ibrox Stadium is the home stadium of Rangers."
+  },
+  {
+    "s": "Frank Rijkaard played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Frank Rijkaard never played for Man United in our records."
+  },
+  {
+    "s": "Sergio Busquets played for Barcelona during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Sergio Busquets represented Barcelona."
+  },
+  {
+    "s": "In Ligue 1 2024–25 · Le Classique, Marseille vs PSG ended 0-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Marseille 0-3 PSG ()."
+  },
+  {
+    "s": "In UCL 2009–10 · Quarter-Final (2nd Leg), Barcelona vs Arsenal ended 3-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Barcelona 4-1 Arsenal ()."
+  },
+  {
+    "s": "Joey Veerman represented Uruguay at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Joey Veerman represented Netherlands."
+  },
+  {
+    "s": "Raúl Albiol played for Liverpool during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Raúl Albiol never played for Liverpool in our records."
+  },
+  {
+    "s": "Kylian Mbappé scored 4 goals in the 2022 World Cup final.",
+    "a": false,
+    "cat": "World Cup",
+    "exp": "He scored a hat-trick (3 goals) plus his shootout penalty."
+  },
+  {
+    "s": "Brennan Johnson represented Cameroon at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Brennan Johnson represented Wales."
+  },
+  {
+    "s": "Johan Cruyff Arena is the home stadium of Ajax.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Johan Cruyff Arena is located in Amsterdam and hosts Ajax."
+  },
+  {
+    "s": "Jordan Pickford represented Bulgaria at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Jordan Pickford represented England."
+  },
+  {
+    "s": "Leonardo Bonucci played for Bari during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Leonardo Bonucci represented Bari."
+  },
+  {
+    "s": "Parken Stadium is the home stadium of Juventus.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Parken Stadium is the home stadium of FC Copenhagen."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Semi-Final, Germany vs Italy ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 0-2 Italy ()."
+  },
+  {
+    "s": "Francesco Totti represented Trinidad at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Francesco Totti represented Italy."
+  },
+  {
+    "s": "Deutsche Bank Park is the home stadium of RC Lens.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Deutsche Bank Park is the home stadium of Eintracht Frankfurt."
+  },
+  {
+    "s": "In UEFA Champions League 2019 · Final, Liverpool vs Tottenham ended 1-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 2-0 Tottenham ()."
+  },
+  {
+    "s": "Sergio Busquets won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Sergio Busquets won 1 World Cup title(s)."
+  },
+  {
+    "s": "In UEFA Champions League 2016 · Final, Real Madrid vs Atlético Madrid ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 1-1 Atlético Madrid ()."
+  },
+  {
+    "s": "In UEFA Euro 2020 · Round of 16, Croatia vs Spain ended 2-5.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Croatia 3-5 Spain ()."
+  },
+  {
+    "s": "Stadium of Light is the home stadium of Sunderland.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadium of Light is located in Sunderland and hosts Sunderland."
+  },
+  {
+    "s": "Manchester City won 4 consecutive Premier League titles from 2021 to 2024.",
+    "a": true,
+    "cat": "Premier League",
+    "exp": "The first club in English top-flight history to do so."
+  },
+  {
+    "s": "Veltins-Arena is the home stadium of Schalke 04.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Veltins-Arena is located in Gelsenkirchen and hosts Schalke 04."
+  },
+  {
+    "s": "In FIFA World Cup 1986 · Quarter-Final, Argentina vs England ended 3-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Argentina 2-1 England ()."
+  },
+  {
+    "s": "St. Jakob-Park is the home stadium of Flamengo / Fluminense.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, St. Jakob-Park is the home stadium of FC Basel."
+  },
+  {
+    "s": "Giuseppe Bergomi represented Italy at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Giuseppe Bergomi is from Italy."
+  },
+  {
+    "s": "William Saliba represented France at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — William Saliba is from France."
+  },
+  {
+    "s": "Denzel Dumfries represented Slovakia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Denzel Dumfries represented Netherlands."
+  },
+  {
+    "s": "Sylvain Wiltord played for Rennes during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Sylvain Wiltord represented Rennes."
+  },
+  {
+    "s": "David Luiz represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — David Luiz is from Brazil."
+  },
+  {
+    "s": "In UCL 2012–13 · Group G, Celtic vs Barcelona ended 3-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Celtic 2-1 Barcelona ()."
+  },
+  {
+    "s": "Rodri won the 2024 Ballon d'Or award.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "Rodri won ahead of Vinícius Júnior after winning Euro 2024 & PL."
+  },
+  {
+    "s": "Mercedes-Benz Stadium is the home stadium of Corinthians.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Mercedes-Benz Stadium is the home stadium of Atlanta United."
+  },
+  {
+    "s": "Mineirão is the home stadium of Cruzeiro.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Mineirão is located in Belo Horizonte and hosts Cruzeiro."
+  },
+  {
+    "s": "In UCL 2023–24 · Semi-Final (2nd Leg), Real Madrid vs Bayern Munich ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 2-1 Bayern Munich ()."
+  },
+  {
+    "s": "In UEFA Champions League 2020 · Final, PSG vs Bayern Munich ended 0-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was PSG 0-1 Bayern Munich ()."
+  },
+  {
+    "s": "Péter Gulácsi represented Nigeria at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Péter Gulácsi represented Hungary."
+  },
+  {
+    "s": "Stade de France is the home stadium of France NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stade de France is located in Saint-Denis and hosts France NT."
+  },
+  {
+    "s": "In UCL 2018–19 · R16 (2nd Leg), Real Madrid vs Ajax ended 1-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 1-4 Ajax ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Quarter-Final, Morocco vs Portugal ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Morocco 1-0 Portugal ()."
+  },
+  {
+    "s": "Goodison Park is the home stadium of Malaysia NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Goodison Park is the home stadium of Everton Women."
+  },
+  {
+    "s": "Marco Reus represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Marco Reus is from Germany."
+  },
+  {
+    "s": "David Silva won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — David Silva won 1 World Cup title(s)."
+  },
+  {
+    "s": "Fabián Ruiz played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Fabián Ruiz never played for Dortmund in our records."
+  },
+  {
+    "s": "La Bombonera is the home stadium of Hertha BSC.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, La Bombonera is the home stadium of Boca Juniors."
+  },
+  {
+    "s": "Kasper Schmeichel played for Anderlecht during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Kasper Schmeichel represented Anderlecht."
+  },
+  {
+    "s": "In Premier League 2022–23, Liverpool vs Man United ended 8-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 7-0 Man United ()."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Round of 16, Belgium vs Japan ended 3-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Belgium 3-2 Japan ()."
+  },
+  {
+    "s": "The Ballon d'Or was cancelled in 2020 due to COVID-19.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "France Football skipped the 2020 ceremony."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Group F, Germany vs Sweden ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Germany 2-1 Sweden ()."
+  },
+  {
+    "s": "Stade Vélodrome is the home stadium of Hamburger SV.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stade Vélodrome is the home stadium of Marseille."
+  },
+  {
+    "s": "St James' Park is the home stadium of Newcastle United.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "St James' Park is located in Newcastle and hosts Newcastle United."
+  },
+  {
+    "s": "In Leagues Cup 2023 · Final, Inter Miami vs Nashville SC ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Inter Miami 1-1 Nashville SC ()."
+  },
+  {
+    "s": "Vítor Baía represented Czechia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Vítor Baía represented Portugal."
+  },
+  {
+    "s": "Pelé won 3 FIFA World Cups as a player.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Pelé won in 1958, 1962, and 1970."
+  },
+  {
+    "s": "In UEFA Champions League 2025 · Final, PSG vs Inter Milan ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was PSG 5-0 Inter Milan ()."
+  },
+  {
+    "s": "FNB Stadium is the home stadium of Olympiacos.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, FNB Stadium is the home stadium of Kaizer Chiefs."
+  },
+  {
+    "s": "Morgan Gibbs-White played for Bayern Munich during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Morgan Gibbs-White never played for Bayern Munich in our records."
+  },
+  {
+    "s": "Jean-Philippe Mateta represented France at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Jean-Philippe Mateta is from France."
+  },
+  {
+    "s": "Bukit Jalil National Stadium is the home stadium of Aston Villa.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Bukit Jalil National Stadium is the home stadium of Malaysia NT."
+  },
+  {
+    "s": "In UCL 2023–24 · Quarter-Final (2nd Leg), Man City vs Real Madrid ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 1-1 Real Madrid ()."
+  },
+  {
+    "s": "Filippo Inzaghi represented South Korea at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Filippo Inzaghi represented Italy."
+  },
+  {
+    "s": "Cairo International Stadium is the home stadium of Al Ahly / Zamalek.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Cairo International Stadium is located in Cairo and hosts Al Ahly / Zamalek."
+  },
+  {
+    "s": "Johan Cruyff Arena is the home stadium of RB Leipzig.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Johan Cruyff Arena is the home stadium of Ajax."
+  },
+  {
+    "s": "Strawberry Arena is the home stadium of Beşiktaş.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Strawberry Arena is the home stadium of Sweden NT."
+  },
+  {
+    "s": "Elland Road is the home stadium of RB Leipzig.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Elland Road is the home stadium of Leeds United."
+  },
+  {
+    "s": "Red Bull Arena Salzburg is the home stadium of Osasuna.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Red Bull Arena Salzburg is the home stadium of RB Salzburg."
+  },
+  {
+    "s": "George Weah was the first African player to win the Ballon d'Or.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "He won the award in 1995 while playing for AC Milan."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Quarter-Final, England vs Portugal ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was England 0-0 Portugal ()."
+  },
+  {
+    "s": "In UCL 2019–20 · Group B, Tottenham vs Bayern Munich ended 1-7.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Tottenham 2-7 Bayern Munich ()."
+  },
+  {
+    "s": "Pedro played for Lazio during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Pedro represented Lazio."
+  },
+  {
+    "s": "In UEFA Champions League 2003 · Final, Juventus vs AC Milan ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Juventus 0-0 AC Milan ()."
+  },
+  {
+    "s": "In Eredivisie 2023–24, Ajax vs Feyenoord ended 1-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Ajax 0-4 Feyenoord ()."
+  },
+  {
+    "s": "MetLife Stadium is the home stadium of Real Betis.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, MetLife Stadium is the home stadium of USA (2026 WC Final)."
+  },
+  {
+    "s": "Fikayo Tomori played for Porto during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Fikayo Tomori never played for Porto in our records."
+  },
+  {
+    "s": "Viktor Tsygankov represented Czechia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Viktor Tsygankov represented Ukraine."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · 3rd Place, Belgium vs England ended 1-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Belgium 2-0 England ()."
+  },
+  {
+    "s": "Jorginho played for Ajax during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Jorginho never played for Ajax in our records."
+  },
+  {
+    "s": "Allianz Arena is the home stadium of Celtic.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Allianz Arena is the home stadium of Bayern Munich."
+  },
+  {
+    "s": "In La Liga 2024–25 · El Clásico, Real Madrid vs Barcelona ended 0-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 0-4 Barcelona ()."
+  },
+  {
+    "s": "In UEFA Champions League 2012 · Final, Bayern Munich vs Chelsea ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Bayern Munich 1-1 Chelsea ()."
+  },
+  {
+    "s": "Joshua Kimmich played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Joshua Kimmich never played for Man United in our records."
+  },
+  {
+    "s": "In La Liga 2005–06 · El Clásico, Real Madrid vs Barcelona ended 0-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 0-3 Barcelona ()."
+  },
+  {
+    "s": "Tüpraş Stadium is the home stadium of Beşiktaş.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Tüpraş Stadium is located in Istanbul and hosts Beşiktaş."
+  },
+  {
+    "s": "Mehdi Taremi played for FC Porto during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Mehdi Taremi represented FC Porto."
+  },
+  {
+    "s": "In La Liga 2016–17 · El Clásico, Real Madrid vs Barcelona ended 1-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 2-3 Barcelona ()."
+  },
+  {
+    "s": "Adriano represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Adriano is from Brazil."
+  },
+  {
+    "s": "Laurent Blanc played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Laurent Blanc never played for Dortmund in our records."
+  },
+  {
+    "s": "Stadio Luigi Ferraris is the home stadium of West Ham United.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Luigi Ferraris is the home stadium of Genoa / Sampdoria."
+  },
+  {
+    "s": "Vincenzo Montella represented Belgium at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Vincenzo Montella represented Italy."
+  },
+  {
+    "s": "Cafu played for Real Madrid during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Cafu never played for Real Madrid in our records."
+  },
+  {
+    "s": "In Premier League 2022–23, Newcastle vs Tottenham ended 7-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Newcastle 6-1 Tottenham ()."
+  },
+  {
+    "s": "Parc des Princes is the home stadium of AS Roma / Lazio.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Parc des Princes is the home stadium of Paris Saint-Germain."
+  },
+  {
+    "s": "Graeme Souness represented Sweden at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Graeme Souness represented Scotland."
+  },
+  {
+    "s": "In UCL 2006–07 · Semi-Final (2nd Leg), AC Milan vs Man United ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was AC Milan 3-0 Man United ()."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Quarter-Final, Uruguay vs Ghana ended 0-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Uruguay 1-1 Ghana ()."
+  },
+  {
+    "s": "In UEFA Europa League 2021 · Final, Villarreal vs Man United ended 0-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Villarreal 1-1 Man United ()."
+  },
+  {
+    "s": "In Supercopa 2025 · Final, Real Madrid vs Barcelona ended 2-5.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 2-5 Barcelona ()."
+  },
+  {
+    "s": "Willy Sagnol represented Spain at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Willy Sagnol represented France."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Round of 16, France vs Argentina ended 4-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was France 4-3 Argentina ()."
+  },
+  {
+    "s": "Estádio José Alvalade is the home stadium of Sporting CP.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estádio José Alvalade is located in Lisbon and hosts Sporting CP."
+  },
+  {
+    "s": "Gheorghe Hagi represented Jamaica at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Gheorghe Hagi represented Romania."
+  },
+  {
+    "s": "In Bundesliga 2018–19, Borussia Dortmund vs Bayern Munich ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Borussia Dortmund 3-2 Bayern Munich ()."
+  },
+  {
+    "s": "In UCL 2023–24 · Quarter-Final (1st Leg), Real Madrid vs Man City ended 3-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 3-3 Man City ()."
+  },
+  {
+    "s": "Veltins-Arena is the home stadium of RB Salzburg.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Veltins-Arena is the home stadium of Schalke 04."
+  },
+  {
+    "s": "João Pedro represented Slovenia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — João Pedro represented Brazil."
+  },
+  {
+    "s": "Morumbis is the home stadium of SC Braga.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Morumbis is the home stadium of São Paulo FC."
+  },
+  {
+    "s": "In Premier League 2020–21, Man United vs Tottenham ended 1-6.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man United 1-6 Tottenham ()."
+  },
+  {
+    "s": "In La Liga 2010–11 · El Clásico, Barcelona vs Real Madrid ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Barcelona 5-0 Real Madrid ()."
+  },
+  {
+    "s": "Molineux Stadium is the home stadium of Villarreal.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Molineux Stadium is the home stadium of Wolverhampton."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Final, Argentina vs France ended 4-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Argentina 3-3 France ()."
+  },
+  {
+    "s": "William Saliba played for Marseille during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — William Saliba represented Marseille."
+  },
+  {
+    "s": "RCDE Stadium is the home stadium of Espanyol.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "RCDE Stadium is located in Barcelona and hosts Espanyol."
+  },
+  {
+    "s": "Zbigniew Boniek played for Widzew Łódź during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Zbigniew Boniek represented Widzew Łódź."
+  },
+  {
+    "s": "Marcus Rashford played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Marcus Rashford never played for Dortmund in our records."
+  },
+  {
+    "s": "Red Bull Arena Salzburg is the home stadium of RB Salzburg.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Red Bull Arena Salzburg is located in Salzburg and hosts RB Salzburg."
+  },
+  {
+    "s": "Artem Dovbyk represented Serbia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Artem Dovbyk represented Ukraine."
+  },
+  {
+    "s": "In La Liga 2017–18 · El Clásico, Real Madrid vs Barcelona ended 0-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 0-3 Barcelona ()."
+  },
+  {
+    "s": "Sylvain Wiltord represented Romania at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Sylvain Wiltord represented France."
+  },
+  {
+    "s": "Federico Dimarco played for Atlético Madrid during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Federico Dimarco never played for Atlético Madrid in our records."
+  },
+  {
+    "s": "Kasper Schmeichel represented Denmark at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Kasper Schmeichel is from Denmark."
+  },
+  {
+    "s": "In Premier League 2023–24, Liverpool vs Newcastle ended 4-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Liverpool 4-3 Newcastle ()."
+  },
+  {
+    "s": "Groupama Stadium is the home stadium of Borussia Dortmund.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Groupama Stadium is the home stadium of Lyon."
+  },
+  {
+    "s": "In UEFA Conference League 2025 · Final, Chelsea vs Real Betis ended 4-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Chelsea 4-1 Real Betis ()."
+  },
+  {
+    "s": "In UEFA Champions League 2024 · Final, Real Madrid vs Borussia Dortmund ended 2-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 2-0 Borussia Dortmund ()."
+  },
+  {
+    "s": "In Premier League 2011–12, Man City vs QPR ended 3-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 3-2 QPR ()."
+  },
+  {
+    "s": "Estadio Monumental is the home stadium of Marseille.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estadio Monumental is the home stadium of River Plate."
+  },
+  {
+    "s": "Sergio Agüero represented Argentina at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Sergio Agüero is from Argentina."
+  },
+  {
+    "s": "René Higuita played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — René Higuita never played for Inter Milan in our records."
+  },
+  {
+    "s": "Maracanã is the home stadium of Flamengo / Fluminense.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Maracanã is located in Rio de Janeiro and hosts Flamengo / Fluminense."
+  },
+  {
+    "s": "Laurent Blanc represented France at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Laurent Blanc is from France."
+  },
+  {
+    "s": "Davor Šuker played for Tottenham during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Davor Šuker never played for Tottenham in our records."
+  },
+  {
+    "s": "Ibrox Stadium is the home stadium of Rangers.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Ibrox Stadium is located in Glasgow and hosts Rangers."
+  },
+  {
+    "s": "Ollie Watkins played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Ollie Watkins never played for Man United in our records."
+  },
+  {
+    "s": "In La Liga 2015–16 · El Clásico, Real Madrid vs Barcelona ended 1-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 0-4 Barcelona ()."
+  },
+  {
+    "s": "Robinho represented N. Ireland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Robinho represented Brazil."
+  },
+  {
+    "s": "In UEFA Nations League 2019 · Final, Portugal vs Netherlands ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Portugal 1-0 Netherlands ()."
+  },
+  {
+    "s": "Callum McGregor played for Notts County during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Callum McGregor represented Notts County."
+  },
+  {
+    "s": "James Milner represented England at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — James Milner is from England."
+  },
+  {
+    "s": "Stadio Olimpico is the home stadium of Olympiacos.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Olimpico is the home stadium of AS Roma / Lazio."
+  },
+  {
+    "s": "James Milner played for Brighton during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — James Milner represented Brighton."
+  },
+  {
+    "s": "Jérôme Boateng played for Lyon during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Jérôme Boateng represented Lyon."
+  },
+  {
+    "s": "In UEFA Champions League 2010 · Final, Bayern Munich vs Inter Milan ended 1-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Bayern Munich 0-2 Inter Milan ()."
+  },
+  {
+    "s": "Diego Maradona won the UEFA Champions League with Napoli.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "Maradona won 2 Serie A titles and 1 UEFA Cup with Napoli, never the UCL."
+  },
+  {
+    "s": "In Copa del Rey 2014 · Final, Barcelona vs Real Madrid ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Barcelona 1-2 Real Madrid ()."
+  },
+  {
+    "s": "Didier Deschamps played for Chelsea during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Didier Deschamps represented Chelsea."
+  },
+  {
+    "s": "Kervin Arriaga represented Honduras at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Kervin Arriaga is from Honduras."
+  },
+  {
+    "s": "Estadio Centenario is the home stadium of Uruguay NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estadio Centenario is located in Montevideo and hosts Uruguay NT."
+  },
+  {
+    "s": "In UEFA Nations League 2022–23, England vs Germany ended 4-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was England 3-3 Germany ()."
+  },
+  {
+    "s": "Zinedine Zidane played for Barcelona before joining Real Madrid.",
+    "a": false,
+    "cat": "Transfers",
+    "exp": "Zidane joined Real Madrid from Juventus in 2001."
+  },
+  {
+    "s": "Allianz Parque is the home stadium of Palmeiras.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Allianz Parque is located in São Paulo and hosts Palmeiras."
+  },
+  {
+    "s": "Harry Kane represented England at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Harry Kane is from England."
+  },
+  {
+    "s": "Cafu represented Ukraine at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Cafu represented Brazil."
+  },
+  {
+    "s": "Ramires represented Georgia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Ramires represented Brazil."
+  },
+  {
+    "s": "Tottenham Hotspur Stadium is the home stadium of Atlético Madrid.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Tottenham Hotspur Stadium is the home stadium of Tottenham Hotspur."
+  },
+  {
+    "s": "Dušan Vlahović played for Fiorentina during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Dušan Vlahović represented Fiorentina."
+  },
+  {
+    "s": "Elland Road is the home stadium of Leeds United.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Elland Road is located in Leeds and hosts Leeds United."
+  },
+  {
+    "s": "Sepp Maier represented Finland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Sepp Maier represented Germany."
+  },
+  {
+    "s": "Hugo Sánchez played for Liverpool during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Hugo Sánchez never played for Liverpool in our records."
+  },
+  {
+    "s": "Fortuna Arena is the home stadium of Slavia Prague.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Fortuna Arena is located in Prague and hosts Slavia Prague."
+  },
+  {
+    "s": "Moisés Caicedo represented Ecuador at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Moisés Caicedo is from Ecuador."
+  },
+  {
+    "s": "Estádio José Alvalade is the home stadium of LAFC.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estádio José Alvalade is the home stadium of Sporting CP."
+  },
+  {
+    "s": "Jonathan Tah played for Hamburger SV during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Jonathan Tah represented Hamburger SV."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Quarter-Final, Brazil vs France ended 2-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Brazil 0-1 France ()."
+  },
+  {
+    "s": "In UEFA Champions League 2006 · Final, Barcelona vs Arsenal ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 2-1 Arsenal ()."
+  },
+  {
+    "s": "Gabriel Magalhães represented Armenia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Gabriel Magalhães represented Brazil."
+  },
+  {
+    "s": "In La Liga 2025–26 · Madrid Derby, Atlético Madrid vs Real Madrid ended 5-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Atlético Madrid 5-2 Real Madrid ()."
+  },
+  {
+    "s": "London Stadium is the home stadium of West Ham United.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "London Stadium is located in London and hosts West Ham United."
+  },
+  {
+    "s": "Aït-Nouri played for Man City during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Aït-Nouri represented Man City."
+  },
+  {
+    "s": "Mateo Kovačić won the UEFA Champions League at least 4 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Mateo Kovačić won 4 Champions League title(s)."
+  },
+  {
+    "s": "Carlo Ancelotti is the only manager to win 5 Champions League titles.",
+    "a": true,
+    "cat": "Managers",
+    "exp": "2 with AC Milan and 3 with Real Madrid."
+  },
+  {
+    "s": "Álex Baena represented USA at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Álex Baena represented Spain."
+  },
+  {
+    "s": "Guti represented Poland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Guti represented Spain."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Group F, Germany vs South Korea ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 0-2 South Korea ()."
+  },
+  {
+    "s": "Celtic Park is the home stadium of Sevilla.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Celtic Park is the home stadium of Celtic."
+  },
+  {
+    "s": "Luka Modrić played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Luka Modrić never played for Man United in our records."
+  },
+  {
+    "s": "Eric García played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Eric García never played for AC Milan in our records."
+  },
+  {
+    "s": "Stadio Renato Dall'Ara is the home stadium of Beşiktaş.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Renato Dall'Ara is the home stadium of Bologna."
+  },
+  {
+    "s": "In Premier League 2022–23, Arsenal vs Liverpool ended 4-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Arsenal 3-2 Liverpool ()."
+  },
+  {
+    "s": "In UEFA Champions League 2015 · Final, Juventus vs Barcelona ended 1-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Juventus 1-3 Barcelona ()."
+  },
+  {
+    "s": "In Serie A 2024–25, Inter Milan vs Juventus ended 4-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Inter Milan 4-4 Juventus ()."
+  },
+  {
+    "s": "Aviva Stadium is the home stadium of Al-Ittihad / Al-Ahli.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Aviva Stadium is the home stadium of Ireland NT."
+  },
+  {
+    "s": "Lev Yashin is the only goalkeeper ever to win the Ballon d'Or.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "Yashin won the Ballon d'Or in 1963."
+  },
+  {
+    "s": "In UEFA Europa League 2020 · Final, Sevilla vs Inter Milan ended 3-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Sevilla 3-2 Inter Milan ()."
+  },
+  {
+    "s": "Bryan Mbeumo represented Serbia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Bryan Mbeumo represented Cameroon."
+  },
+  {
+    "s": "Etihad Stadium is the home stadium of Real Madrid.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Etihad Stadium is the home stadium of Manchester City."
+  },
+  {
+    "s": "Bremer represented Egypt at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Bremer represented Brazil."
+  },
+  {
+    "s": "Henrik Larsson played for Celtic during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Henrik Larsson represented Celtic."
+  },
+  {
+    "s": "Goodison Park is the home stadium of Everton Women.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Goodison Park is located in Liverpool and hosts Everton Women."
+  },
+  {
+    "s": "Deco played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Deco never played for Inter Milan in our records."
+  },
+  {
+    "s": "Estadio Nacional Julio Martínez Prádanos is the home stadium of Torino.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estadio Nacional Julio Martínez Prádanos is the home stadium of Chile NT."
+  },
+  {
+    "s": "In UEFA Champions League 2013 · Final, Borussia Dortmund vs Bayern Munich ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Borussia Dortmund 1-2 Bayern Munich ()."
+  },
+  {
+    "s": "Roger Milla played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Roger Milla never played for PSG in our records."
+  },
+  {
+    "s": "Stefan Effenberg represented Norway at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Stefan Effenberg represented Germany."
+  },
+  {
+    "s": "Roger Milla represented Cameroon at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Roger Milla is from Cameroon."
+  },
+  {
+    "s": "Sepp Maier played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Sepp Maier never played for PSG in our records."
+  },
+  {
+    "s": "Alan Shearer scored 300 goals in the Premier League.",
+    "a": false,
+    "cat": "Premier League",
+    "exp": "Shearer holds the record with 260 Premier League goals."
+  },
+  {
+    "s": "Luzhniki Stadium is the home stadium of Russia NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Luzhniki Stadium is located in Moscow and hosts Russia NT."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Semi-Final, Brazil vs Germany ended 2-7.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Brazil 1-7 Germany ()."
+  },
+  {
+    "s": "Matteo Politano played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Matteo Politano never played for PSG in our records."
+  },
+  {
+    "s": "Marcus Rashford represented Honduras at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Marcus Rashford represented England."
+  },
+  {
+    "s": "Timo Werner played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Timo Werner never played for Inter Milan in our records."
+  },
+  {
+    "s": "In UEFA Champions League 2008 · Final, Man United vs Chelsea ended 2-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man United 1-1 Chelsea ()."
+  },
+  {
+    "s": "In UEFA Euro 2024 · Quarter-Final, Spain vs Germany ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 2-1 Germany ()."
+  },
+  {
+    "s": "Joshua Kimmich represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Joshua Kimmich is from Germany."
+  },
+  {
+    "s": "Principality Stadium is the home stadium of Wales NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Principality Stadium is located in Cardiff and hosts Wales NT."
+  },
+  {
+    "s": "Estádio do Dragão is the home stadium of SC Braga.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estádio do Dragão is the home stadium of FC Porto."
+  },
+  {
+    "s": "Gabriel Magalhães played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Gabriel Magalhães never played for AC Milan in our records."
+  },
+  {
+    "s": "Karaiskakis Stadium is the home stadium of Olympiacos.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Karaiskakis Stadium is located in Piraeus and hosts Olympiacos."
+  },
+  {
+    "s": "San Siro is the home stadium of AC Milan / Inter Milan.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "San Siro is located in Milan and hosts AC Milan / Inter Milan."
+  },
+  {
+    "s": "Zé Roberto represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Zé Roberto is from Brazil."
+  },
+  {
+    "s": "In FIFA Club World Cup 2022 · Final, Real Madrid vs Al-Hilal ended 4-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 5-3 Al-Hilal ()."
+  },
+  {
+    "s": "In Ligue 1 2022–23, PSG vs Monaco ended 2-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was PSG 1-3 Monaco ()."
+  },
+  {
+    "s": "In La Liga 2023–24 · El Clásico, Real Madrid vs Barcelona ended 3-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 3-2 Barcelona ()."
+  },
+  {
+    "s": "Spain won UEFA Euro 2024 in Germany.",
+    "a": true,
+    "cat": "International",
+    "exp": "Spain defeated England 2-1 in the Berlin final."
+  },
+  {
+    "s": "In UEFA Champions League 1999 · Final, Man United vs Bayern Munich ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man United 2-1 Bayern Munich ()."
+  },
+  {
+    "s": "PGE Narodowy is the home stadium of Poland NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "PGE Narodowy is located in Warsaw and hosts Poland NT."
+  },
+  {
+    "s": "Matmut Atlantique is the home stadium of Bordeaux.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Matmut Atlantique is located in Bordeaux and hosts Bordeaux."
+  },
+  {
+    "s": "Luuk de Jong represented Finland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Luuk de Jong represented Netherlands."
+  },
+  {
+    "s": "RAMS Park is the home stadium of Real Betis.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, RAMS Park is the home stadium of Galatasaray."
+  },
+  {
+    "s": "Borussia-Park is the home stadium of B. Mönchengladbach.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Borussia-Park is located in Mönchengladbach and hosts B. Mönchengladbach."
+  },
+  {
+    "s": "Claude Makélélé represented Scotland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Claude Makélélé represented France."
+  },
+  {
+    "s": "Teddy Sheringham represented England at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Teddy Sheringham is from England."
+  },
+  {
+    "s": "Paolo Maldini played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Paolo Maldini never played for Man United in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Semi-Final, Croatia vs England ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Croatia 2-1 England ()."
+  },
+  {
+    "s": "In AFCON 2019 · Final, Algeria vs Senegal ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Algeria 1-0 Senegal ()."
+  },
+  {
+    "s": "In La Liga 2024–25 · El Clásico, Barcelona vs Real Madrid ended 4-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 4-3 Real Madrid ()."
+  },
+  {
+    "s": "In Premier League 2013–14, Chelsea vs Arsenal ended 5-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Chelsea 6-0 Arsenal ()."
+  },
+  {
+    "s": "In Copa América 2007 · Final, Brazil vs Argentina ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Brazil 3-0 Argentina ()."
+  },
+  {
+    "s": "Douglas Costa played for Juventus during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Douglas Costa represented Juventus."
+  },
+  {
+    "s": "Stadium of Light is the home stadium of Bordeaux.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadium of Light is the home stadium of Sunderland."
+  },
+  {
+    "s": "Reale Arena is the home stadium of Real Sociedad.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Reale Arena is located in San Sebastián and hosts Real Sociedad."
+  },
+  {
+    "s": "Diego Milito represented Algeria at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Diego Milito represented Argentina."
+  },
+  {
+    "s": "Luke Shaw played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Luke Shaw never played for Inter Milan in our records."
+  },
+  {
+    "s": "Guti won the UEFA Champions League at least 3 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Guti won 3 Champions League title(s)."
+  },
+  {
+    "s": "In UCL 2018–19 · Semi-Final (2nd Leg), Liverpool vs Barcelona ended 4-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Liverpool 4-0 Barcelona ()."
+  },
+  {
+    "s": "Loïs Openda played for Club Brugge during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Loïs Openda represented Club Brugge."
+  },
+  {
+    "s": "Etihad Stadium is the home stadium of Manchester City.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Etihad Stadium is located in Manchester and hosts Manchester City."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Group B, Spain vs Netherlands ended 1-5.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 1-5 Netherlands ()."
+  },
+  {
+    "s": "Mike Maignan represented Denmark at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Mike Maignan represented France."
+  },
+  {
+    "s": "In UCL 2024–25 · League Phase, Real Madrid vs Borussia Dortmund ended 6-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 5-2 Borussia Dortmund ()."
+  },
+  {
+    "s": "In UCL 2016–17 · R16 (2nd Leg), Barcelona vs PSG ended 6-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 6-1 PSG ()."
+  },
+  {
+    "s": "In UEFA Euro 2024 · Semi-Final, Spain vs France ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 2-1 France ()."
+  },
+  {
+    "s": "In FIFA World Cup 2002 · Final, Brazil vs Germany ended 2-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 2-0 Germany ()."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Quarter-Final, Brazil vs Colombia ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 2-1 Colombia ()."
+  },
+  {
+    "s": "Claude Makélélé played for PSG during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Claude Makélélé represented PSG."
+  },
+  {
+    "s": "Stade Bollaert-Delelis is the home stadium of RC Lens.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stade Bollaert-Delelis is located in Lens and hosts RC Lens."
+  },
+  {
+    "s": "Xabi Alonso played for Barcelona during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Xabi Alonso never played for Barcelona in our records."
+  },
+  {
+    "s": "Stadio Renato Dall'Ara is the home stadium of Bologna.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Renato Dall'Ara is located in Bologna and hosts Bologna."
+  },
+  {
+    "s": "Rodrygo represented Ivory Coast at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Rodrygo represented Brazil."
+  },
+  {
+    "s": "Weserstadion is the home stadium of Werder Bremen.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Weserstadion is located in Bremen and hosts Werder Bremen."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Semi-Final, Argentina vs Croatia ended 3-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Argentina 3-0 Croatia ()."
+  },
+  {
+    "s": "Selhurst Park is the home stadium of Crystal Palace.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Selhurst Park is located in London and hosts Crystal Palace."
+  },
+  {
+    "s": "Teddy Sheringham played for Man City during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Teddy Sheringham never played for Man City in our records."
+  },
+  {
+    "s": "Riyadh Air Metropolitano is the home stadium of Atlético Madrid.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Riyadh Air Metropolitano is located in Madrid and hosts Atlético Madrid."
+  },
+  {
+    "s": "Julian Brandt played for Bayer Leverkusen during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Julian Brandt represented Bayer Leverkusen."
+  },
+  {
+    "s": "Molineux Stadium is the home stadium of Wolverhampton.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Molineux Stadium is located in Wolverhampton and hosts Wolverhampton."
+  },
+  {
+    "s": "David Silva played for Valencia during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — David Silva represented Valencia."
+  },
+  {
+    "s": "In FIFA World Cup 1998 · Final, Brazil vs France ended 0-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 0-3 France ()."
+  },
+  {
+    "s": "Jérôme Boateng won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Jérôme Boateng won 1 World Cup title(s)."
+  },
+  {
+    "s": "Didier Deschamps won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Didier Deschamps won 1 World Cup title(s)."
+  },
+  {
+    "s": "Diego Costa played for Chelsea during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Diego Costa represented Chelsea."
+  },
+  {
+    "s": "In Bundesliga 2023–24, Bayer Leverkusen vs Werder Bremen ended 6-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Bayer Leverkusen 5-0 Werder Bremen ()."
+  },
+  {
+    "s": "Romelu Lukaku played for Chelsea during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Romelu Lukaku represented Chelsea."
+  },
+  {
+    "s": "René Higuita represented Chile at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — René Higuita represented Colombia."
+  },
+  {
+    "s": "Dennis Bergkamp played for Bayern Munich during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Dennis Bergkamp never played for Bayern Munich in our records."
+  },
+  {
+    "s": "Old Trafford is the home stadium of Manchester United.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Old Trafford is located in Manchester and hosts Manchester United."
+  },
+  {
+    "s": "Emirates Stadium is the home stadium of Schalke 04.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Emirates Stadium is the home stadium of Arsenal."
+  },
+  {
+    "s": "Mason Mount represented Chile at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Mason Mount represented England."
+  },
+  {
+    "s": "Davor Šuker represented Croatia at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Davor Šuker is from Croatia."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Semi-Final, Netherlands vs Argentina ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Netherlands 0-0 Argentina ()."
+  },
+  {
+    "s": "In UEFA Champions League 2002 · Final, Bayer Leverkusen vs Real Madrid ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Bayer Leverkusen 1-2 Real Madrid ()."
+  },
+  {
+    "s": "Julian Brandt represented Colombia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Julian Brandt represented Germany."
+  },
+  {
+    "s": "Wataru Endo represented Croatia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Wataru Endo represented Japan."
+  },
+  {
+    "s": "Stadio Giuseppe Sinigaglia is the home stadium of Chelsea.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Giuseppe Sinigaglia is the home stadium of Como 1907."
+  },
+  {
+    "s": "Allianz Parque is the home stadium of Japan NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Allianz Parque is the home stadium of Palmeiras."
+  },
+  {
+    "s": "In Premier League 2022–23, Man City vs Man United ended 6-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 6-3 Man United ()."
+  },
+  {
+    "s": "James Rodríguez won the UEFA Champions League at least 2 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — James Rodríguez won 2 Champions League title(s)."
+  },
+  {
+    "s": "Old Trafford is the home stadium of Villarreal.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Old Trafford is the home stadium of Manchester United."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group B, England vs Iran ended 6-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was England 6-2 Iran ()."
+  },
+  {
+    "s": "In Serie A 2023–24, Inter Milan vs AC Milan ended 5-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Inter Milan 5-1 AC Milan ()."
+  },
+  {
+    "s": "Álex Baena played for Chelsea during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Álex Baena never played for Chelsea in our records."
+  },
+  {
+    "s": "David Luiz played for Flamengo during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — David Luiz represented Flamengo."
+  },
+  {
+    "s": "Spotify Camp Nou is the home stadium of FC Barcelona.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Spotify Camp Nou is located in Barcelona and hosts FC Barcelona."
+  },
+  {
+    "s": "Kim Min-jae played for Fenerbahçe during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Kim Min-jae represented Fenerbahçe."
+  },
+  {
+    "s": "In UCL 2024–25 · Quarter-Final (1st Leg), Arsenal vs Real Madrid ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Arsenal 3-0 Real Madrid ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group G, Cameroon vs Brazil ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Cameroon 1-0 Brazil ()."
+  },
+  {
+    "s": "In UEFA Champions League 2011 · Final, Barcelona vs Man United ended 4-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Barcelona 3-1 Man United ()."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Quarter-Final, Germany vs Argentina ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Germany 1-1 Argentina ()."
+  },
+  {
+    "s": "Stefan Ortega represented Cameroon at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Stefan Ortega represented Germany."
+  },
+  {
+    "s": "Stade Vélodrome is the home stadium of Marseille.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stade Vélodrome is located in Marseille and hosts Marseille."
+  },
+  {
+    "s": "Gewiss Stadium is the home stadium of Espanyol.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Gewiss Stadium is the home stadium of Atalanta."
+  },
+  {
+    "s": "Michael Owen represented England at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Michael Owen is from England."
+  },
+  {
+    "s": "André Onana represented France at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — André Onana represented Cameroon."
+  },
+  {
+    "s": "In UCL 2024–25 · Quarter-Final (2nd Leg), Real Madrid vs Arsenal ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 1-2 Arsenal ()."
+  },
+  {
+    "s": "Seoul World Cup Stadium is the home stadium of South Korea NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Seoul World Cup Stadium is located in Seoul and hosts South Korea NT."
+  },
+  {
+    "s": "Jérémy Doku played for Anderlecht during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Jérémy Doku represented Anderlecht."
+  },
+  {
+    "s": "RheinEnergieStadion is the home stadium of 1. FC Köln.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "RheinEnergieStadion is located in Cologne and hosts 1. FC Köln."
+  },
+  {
+    "s": "Estádio do Dragão is the home stadium of FC Porto.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estádio do Dragão is located in Porto and hosts FC Porto."
+  },
+  {
+    "s": "Kingdom Arena is the home stadium of Olympiacos.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Kingdom Arena is the home stadium of Al-Hilal."
+  },
+  {
+    "s": "Estádio Municipal de Braga is the home stadium of Kaizer Chiefs.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estádio Municipal de Braga is the home stadium of SC Braga."
+  },
+  {
+    "s": "Ernst-Happel-Stadion is the home stadium of RB Salzburg.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Ernst-Happel-Stadion is the home stadium of Austria NT."
+  },
+  {
+    "s": "In UCL 2008–09 · Semi-Final (2nd Leg), Chelsea vs Barcelona ended 0-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Chelsea 1-1 Barcelona ()."
+  },
+  {
+    "s": "In UCL 2012–13 · Semi-Final (1st Leg), Borussia Dortmund vs Real Madrid ended 3-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Borussia Dortmund 4-1 Real Madrid ()."
+  },
+  {
+    "s": "MHPArena is the home stadium of Kaizer Chiefs.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, MHPArena is the home stadium of VfB Stuttgart."
+  },
+  {
+    "s": "Guti played for Real Madrid during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Guti represented Real Madrid."
+  },
+  {
+    "s": "Mercedes-Benz Stadium is the home stadium of Atlanta United.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Mercedes-Benz Stadium is located in Atlanta and hosts Atlanta United."
+  },
+  {
+    "s": "Callum McGregor represented Scotland at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Callum McGregor is from Scotland."
+  },
+  {
+    "s": "Marco van Basten played for AC Milan during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Marco van Basten represented AC Milan."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Quarter-Final, Netherlands vs Brazil ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Netherlands 2-1 Brazil ()."
+  },
+  {
+    "s": "Frank Rijkaard represented Denmark at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Frank Rijkaard represented Netherlands."
+  },
+  {
+    "s": "Celtic Park is the home stadium of Celtic.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Celtic Park is located in Glasgow and hosts Celtic."
+  },
+  {
+    "s": "Gewiss Stadium is the home stadium of Atalanta.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Gewiss Stadium is located in Bergamo and hosts Atalanta."
+  },
+  {
+    "s": "In AFCON 2021 · Final, Senegal vs Egypt ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Senegal 0-0 Egypt ()."
+  },
+  {
+    "s": "Jonathan Tah represented Ireland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Jonathan Tah represented Germany."
+  },
+  {
+    "s": "In Premier League 2013–14, Liverpool vs Arsenal ended 4-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 5-1 Arsenal ()."
+  },
+  {
+    "s": "In FIFA Club World Cup 2025 · Final, Chelsea vs PSG ended 3-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Chelsea 3-0 PSG ()."
+  },
+  {
+    "s": "Vincenzo Montella played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Vincenzo Montella never played for PSG in our records."
+  },
+  {
+    "s": "Joachim Andersen represented Costa Rica at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Joachim Andersen represented Denmark."
+  },
+  {
+    "s": "In UEFA Champions League 2009 · Final, Barcelona vs Man United ended 2-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 2-0 Man United ()."
+  },
+  {
+    "s": "Allianz Stadium is the home stadium of Juventus.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Allianz Stadium is located in Turin and hosts Juventus."
+  },
+  {
+    "s": "In Copa del Rey 2025 · Final, Barcelona vs Real Madrid ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Barcelona 3-2 Real Madrid ()."
+  },
+  {
+    "s": "Jan Breydel Stadium is the home stadium of Club Brugge.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Jan Breydel Stadium is located in Bruges and hosts Club Brugge."
+  },
+  {
+    "s": "In Bundesliga 2019–20, Bayern Munich vs Borussia Dortmund ended 5-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Bayern Munich 4-0 Borussia Dortmund ()."
+  },
+  {
+    "s": "Lusail Stadium is the home stadium of Qatar NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Lusail Stadium is located in Lusail and hosts Qatar NT."
+  },
+  {
+    "s": "Dani Olmo played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Dani Olmo never played for PSG in our records."
+  },
+  {
+    "s": "Saitama Stadium 2002 is the home stadium of Schalke 04.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Saitama Stadium 2002 is the home stadium of Urawa Red Diamonds."
+  },
+  {
+    "s": "Volksparkstadion is the home stadium of Hamburger SV.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Volksparkstadion is located in Hamburg and hosts Hamburger SV."
+  },
+  {
+    "s": "Deco won the UEFA Champions League at least 2 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Deco won 2 Champions League title(s)."
+  },
+  {
+    "s": "Allan represented Czechia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Allan represented Brazil."
+  },
+  {
+    "s": "Real Madrid won 4 consecutive Champions League titles from 2016 to 2019.",
+    "a": false,
+    "cat": "Champions League",
+    "exp": "They won 3 in a row (2016, 2017, 2018). Liverpool won 2019."
+  },
+  {
+    "s": "Michael Owen played for Newcastle during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Michael Owen represented Newcastle."
+  },
+  {
+    "s": "In UEFA Champions League 2021 · Final, Man City vs Chelsea ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man City 0-1 Chelsea ()."
+  },
+  {
+    "s": "Tottenham Hotspur Stadium is the home stadium of Tottenham Hotspur.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Tottenham Hotspur Stadium is located in London and hosts Tottenham Hotspur."
+  },
+  {
+    "s": "João Pedro played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — João Pedro never played for Dortmund in our records."
+  },
+  {
+    "s": "Denzel Dumfries played for PSV during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Denzel Dumfries represented PSV."
+  },
+  {
+    "s": "Lukas Hradecky represented Finland at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Lukas Hradecky is from Finland."
+  },
+  {
+    "s": "Lucas Paquetá played for Lyon during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Lucas Paquetá represented Lyon."
+  },
+  {
+    "s": "Morgan Gibbs-White represented Morocco at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Morgan Gibbs-White represented England."
+  },
+  {
+    "s": "Hampden Park is the home stadium of Scotland NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Hampden Park is located in Glasgow and hosts Scotland NT."
+  },
+  {
+    "s": "Rajko Mitić Stadium is the home stadium of Red Star Belgrade.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Rajko Mitić Stadium is located in Belgrade and hosts Red Star Belgrade."
+  },
+  {
+    "s": "In Premier League 2009–10, Man United vs Man City ended 3-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man United 4-3 Man City ()."
+  },
+  {
+    "s": "Didier Deschamps represented France at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Didier Deschamps is from France."
+  },
+  {
+    "s": "Lionel Messi has won 8 Ballon d'Or awards.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "Messi won a record 8 Ballon d'Or awards between 2009 and 2023."
+  },
+  {
+    "s": "In UEFA Euro 2024 · Semi-Final, Netherlands vs England ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Netherlands 1-2 England ()."
+  },
+  {
+    "s": "Gregor Kobel played for Juventus during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Gregor Kobel never played for Juventus in our records."
+  },
+  {
+    "s": "Ramires played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Ramires never played for PSG in our records."
+  },
+  {
+    "s": "Matmut Atlantique is the home stadium of France NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Matmut Atlantique is the home stadium of Bordeaux."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Quarter-Final, Argentina vs Germany ended 0-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Argentina 0-4 Germany ()."
+  },
+  {
+    "s": "In UCL 2022–23 · Semi-Final (2nd Leg), Man City vs Real Madrid ended 4-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 4-0 Real Madrid ()."
+  },
+  {
+    "s": "MetLife Stadium is the home stadium of USA (2026 WC Final).",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "MetLife Stadium is located in East Rutherford and hosts USA (2026 WC Final)."
+  },
+  {
+    "s": "In UCL 2018–19 · Semi-Final (2nd Leg), Ajax vs Tottenham ended 3-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Ajax 2-3 Tottenham ()."
+  },
+  {
+    "s": "Estadio Centenario is the home stadium of PSV Eindhoven.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estadio Centenario is the home stadium of Uruguay NT."
+  },
+  {
+    "s": "Liverpool came back from 3-0 down to beat AC Milan in the 2005 UCL final.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "The Miracle of Istanbul ended 3-3; Liverpool won on penalties."
+  },
+  {
+    "s": "Ramón Sánchez-Pizjuán is the home stadium of Sevilla.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Ramón Sánchez-Pizjuán is located in Seville and hosts Sevilla."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Quarter-Final, Netherlands vs Argentina ended 1-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Netherlands 2-2 Argentina ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Quarter-Final, Croatia vs Brazil ended 0-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Croatia 1-1 Brazil ()."
+  },
+  {
+    "s": "Thiago Silva played for Tottenham during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Thiago Silva never played for Tottenham in our records."
+  },
+  {
+    "s": "Signal Iduna Park is the home stadium of Borussia Dortmund.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Signal Iduna Park is located in Dortmund and hosts Borussia Dortmund."
+  },
+  {
+    "s": "Estadio Monumental is the home stadium of River Plate.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estadio Monumental is located in Buenos Aires and hosts River Plate."
+  },
+  {
+    "s": "Rasmus Højlund played for Man City during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Rasmus Højlund never played for Man City in our records."
+  },
+  {
+    "s": "In UEFA Europa League 2019 · Final, Chelsea vs Arsenal ended 5-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Chelsea 4-1 Arsenal ()."
+  },
+  {
+    "s": "Douglas Luiz played for Vasco da Gama during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Douglas Luiz represented Vasco da Gama."
+  },
+  {
+    "s": "Mateo Kovačić played for Real Madrid during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Mateo Kovačić represented Real Madrid."
+  },
+  {
+    "s": "Paolo Maldini played for both AC Milan and Inter Milan.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "Maldini was a one-club man at AC Milan (25 seasons)."
+  },
+  {
+    "s": "Santiago Bernabéu is the home stadium of Real Madrid.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Santiago Bernabéu is located in Madrid and hosts Real Madrid."
+  },
+  {
+    "s": "Romário represented Japan at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Romário represented Brazil."
+  },
+  {
+    "s": "Lamine Yamal represented Jamaica at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Lamine Yamal represented Spain."
+  },
+  {
+    "s": "Yerry Mina represented Ireland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Yerry Mina represented Colombia."
+  },
+  {
+    "s": "In La Liga 2021–22 · El Clásico, Real Madrid vs Barcelona ended 0-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 0-4 Barcelona ()."
+  },
+  {
+    "s": "Hillsborough Stadium is the home stadium of Sheffield Wednesday.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Hillsborough Stadium is located in Sheffield and hosts Sheffield Wednesday."
+  },
+  {
+    "s": "Frank Rijkaard won the UEFA Champions League at least 3 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Frank Rijkaard won 3 Champions League title(s)."
+  },
+  {
+    "s": "Jorginho represented Italy at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Jorginho is from Italy."
+  },
+  {
+    "s": "Chelsea conceded only 15 goals in the 2004-05 Premier League season.",
+    "a": true,
+    "cat": "Premier League",
+    "exp": "A record that still stands today."
+  },
+  {
+    "s": "Pau Cubarsí represented Portugal at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Pau Cubarsí represented Spain."
+  },
+  {
+    "s": "PGE Narodowy is the home stadium of Manchester City.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, PGE Narodowy is the home stadium of Poland NT."
+  },
+  {
+    "s": "In International Friendly 2024, Spain vs Brazil ended 4-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Spain 3-3 Brazil ()."
+  },
+  {
+    "s": "In UCL 2007–08 · Quarter-Final (2nd Leg), Liverpool vs Arsenal ended 3-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 4-2 Arsenal ()."
+  },
+  {
+    "s": "Zbigniew Boniek represented Honduras at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Zbigniew Boniek represented Poland."
+  },
+  {
+    "s": "Borussia-Park is the home stadium of Flamengo / Fluminense.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Borussia-Park is the home stadium of B. Mönchengladbach."
+  },
+  {
+    "s": "In Premier League 2024–25, Arsenal vs Man City ended 5-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Arsenal 5-1 Man City ()."
+  },
+  {
+    "s": "Şükrü Saracoğlu Stadium is the home stadium of Liverpool.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Şükrü Saracoğlu Stadium is the home stadium of Fenerbahçe."
+  },
+  {
+    "s": "Nani played for Porto during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Nani never played for Porto in our records."
+  },
+  {
+    "s": "BMO Stadium is the home stadium of Fulham.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, BMO Stadium is the home stadium of LAFC."
+  },
+  {
+    "s": "Ramón Sánchez-Pizjuán is the home stadium of Galatasaray.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Ramón Sánchez-Pizjuán is the home stadium of Sevilla."
+  },
+  {
+    "s": "In Premier League 2021–22, Tottenham vs Arsenal ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Tottenham 3-0 Arsenal ()."
+  },
+  {
+    "s": "Willy Sagnol played for Ajax during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Willy Sagnol never played for Ajax in our records."
+  },
+  {
+    "s": "Mesut Özil represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Mesut Özil is from Germany."
+  },
+  {
+    "s": "Francesco Totti won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Francesco Totti won 1 World Cup title(s)."
+  },
+  {
+    "s": "In Premier League 2013–14, Crystal Palace vs Liverpool ended 3-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Crystal Palace 3-3 Liverpool ()."
+  },
+  {
+    "s": "Arena Națională is the home stadium of Romania NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Arena Națională is located in Bucharest and hosts Romania NT."
+  },
+  {
+    "s": "In UEFA Conference League 2024 · Final, Olympiacos vs Fiorentina ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Olympiacos 1-0 Fiorentina ()."
+  },
+  {
+    "s": "Puskás Aréna is the home stadium of Al-Hilal.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Puskás Aréna is the home stadium of Hungary NT."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Round of 16, Portugal vs Switzerland ended 5-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Portugal 6-1 Switzerland ()."
+  },
+  {
+    "s": "Manuel Neuer represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Manuel Neuer is from Germany."
+  },
+  {
+    "s": "In Bundesliga 2015–16, Bayern Munich vs VfL Wolfsburg ended 5-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Bayern Munich 5-1 VfL Wolfsburg ()."
+  },
+  {
+    "s": "In UEFA Champions League 2004 · Final, AS Monaco vs FC Porto ended 2-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was AS Monaco 0-3 FC Porto ()."
+  },
+  {
+    "s": "Red Bull Arena is the home stadium of RB Leipzig.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Red Bull Arena is located in Leipzig and hosts RB Leipzig."
+  },
+  {
+    "s": "NSK Olimpiyskiy is the home stadium of Tottenham Hotspur.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, NSK Olimpiyskiy is the home stadium of Dynamo Kyiv."
+  },
+  {
+    "s": "Maracanã is the home stadium of Arsenal.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Maracanã is the home stadium of Flamengo / Fluminense."
+  },
+  {
+    "s": "In UCL 2021–22 · R16 (2nd Leg), Real Madrid vs PSG ended 3-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 3-1 PSG ()."
+  },
+  {
+    "s": "Graeme Souness played for Rangers during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Graeme Souness represented Rangers."
+  },
+  {
+    "s": "José Mourinho won the Champions League with both FC Porto and Inter Milan.",
+    "a": true,
+    "cat": "Managers",
+    "exp": "He won in 2004 with Porto and 2010 with Inter."
+  },
+  {
+    "s": "Wembley Stadium is the home stadium of England NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Wembley Stadium is located in London and hosts England NT."
+  },
+  {
+    "s": "Franco Mastantuono represented Iran at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Franco Mastantuono represented Argentina."
+  },
+  {
+    "s": "Jay-Jay Okocha represented Brazil at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Jay-Jay Okocha represented Nigeria."
+  },
+  {
+    "s": "Thiago Silva represented Italy at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Thiago Silva represented Brazil."
+  },
+  {
+    "s": "In UCL 2006–07 · Quarter-Final (2nd Leg), Man United vs AS Roma ended 6-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man United 7-1 AS Roma ()."
+  },
+  {
+    "s": "Stadio Olimpico is the home stadium of AS Roma / Lazio.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Olimpico is located in Rome and hosts AS Roma / Lazio."
+  },
+  {
+    "s": "Cairo International Stadium is the home stadium of Eintracht Frankfurt.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Cairo International Stadium is the home stadium of Al Ahly / Zamalek."
+  },
+  {
+    "s": "Aaron Ramsey played for Atlético Madrid during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Aaron Ramsey never played for Atlético Madrid in our records."
+  },
+  {
+    "s": "Marco van Basten represented Netherlands at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Marco van Basten is from Netherlands."
+  },
+  {
+    "s": "James Rodríguez played for Real Madrid during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — James Rodríguez represented Real Madrid."
+  },
+  {
+    "s": "Leon Bailey represented Jamaica at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Leon Bailey is from Jamaica."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Round of 16, Morocco vs Spain ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Morocco 0-0 Spain ()."
+  },
+  {
+    "s": "In UEFA Euro 2024 · Final, Spain vs England ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Spain 2-1 England ()."
+  },
+  {
+    "s": "Jay-Jay Okocha played for Barcelona during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Jay-Jay Okocha never played for Barcelona in our records."
+  },
+  {
+    "s": "MHPArena is the home stadium of VfB Stuttgart.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "MHPArena is located in Stuttgart and hosts VfB Stuttgart."
+  },
+  {
+    "s": "Mesut Özil played for Tottenham during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Mesut Özil never played for Tottenham in our records."
+  },
+  {
+    "s": "In Premier League 2011–12, Man United vs Man City ended 2-6.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man United 1-6 Man City ()."
+  },
+  {
+    "s": "Gerard Piqué won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Gerard Piqué won 1 World Cup title(s)."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group D, Tunisia vs France ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Tunisia 1-0 France ()."
+  },
+  {
+    "s": "Estádio da Luz is the home stadium of Benfica.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estádio da Luz is located in Lisbon and hosts Benfica."
+  },
+  {
+    "s": "Erling Haaland scored 36 goals in the 2022-23 Premier League season.",
+    "a": true,
+    "cat": "Premier League",
+    "exp": "He broke the single-season 38-game record."
+  },
+  {
+    "s": "In Premier League 2010–11, Newcastle vs Arsenal ended 4-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Newcastle 4-4 Arsenal ()."
+  },
+  {
+    "s": "In UEFA Euro 2020 · Round of 16, France vs Switzerland ended 2-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was France 3-3 Switzerland ()."
+  },
+  {
+    "s": "Aït-Nouri represented Algeria at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Aït-Nouri is from Algeria."
+  },
+  {
+    "s": "In UEFA Euro 2016 · Final, Portugal vs France ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Portugal 1-0 France ()."
+  },
+  {
+    "s": "Benito Villamarín is the home stadium of Celta Vigo.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Benito Villamarín is the home stadium of Real Betis."
+  },
+  {
+    "s": "Estadio de la Cerámica is the home stadium of Villarreal.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estadio de la Cerámica is located in Villarreal and hosts Villarreal."
+  },
+  {
+    "s": "Dani Olmo represented Algeria at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Dani Olmo represented Spain."
+  },
+  {
+    "s": "In UEFA Champions League 2005 · Final, AC Milan vs Liverpool ended 3-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was AC Milan 3-3 Liverpool ()."
+  },
+  {
+    "s": "In La Liga 2013–14 · El Clásico, Real Madrid vs Barcelona ended 3-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 3-4 Barcelona ()."
+  },
+  {
+    "s": "Douglas Costa represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Douglas Costa is from Brazil."
+  },
+  {
+    "s": "Estadio Azteca is the home stadium of Palmeiras.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estadio Azteca is the home stadium of Club América."
+  },
+  {
+    "s": "Mateo Kovačić represented Mexico at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Mateo Kovačić represented Croatia."
+  },
+  {
+    "s": "In Copa América 2019 · Final, Brazil vs Peru ended 3-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 3-1 Peru ()."
+  },
+  {
+    "s": "Ibrahima Konaté played for Napoli during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Ibrahima Konaté never played for Napoli in our records."
+  },
+  {
+    "s": "Luka Modrić won the 2018 Ballon d'Or.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "Breaking the 10-year Messi-Ronaldo streak."
+  },
+  {
+    "s": "Strawberry Arena is the home stadium of Sweden NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Strawberry Arena is located in Stockholm and hosts Sweden NT."
+  },
+  {
+    "s": "Pauleta represented Portugal at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Pauleta is from Portugal."
+  },
+  {
+    "s": "Francesco Totti spent his entire senior career at AS Roma.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Totti played 25 senior seasons exclusively for Roma."
+  },
+  {
+    "s": "In UEFA Euro 2012 · Semi-Final, Germany vs Italy ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 1-2 Italy ()."
+  },
+  {
+    "s": "Deutsche Bank Park is the home stadium of Eintracht Frankfurt.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Deutsche Bank Park is located in Frankfurt and hosts Eintracht Frankfurt."
+  },
+  {
+    "s": "In UEFA Nations League 2021 · Final, Spain vs France ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 1-2 France ()."
+  },
+  {
+    "s": "Pedro represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Pedro is from Spain."
+  },
+  {
+    "s": "In Premier League 2011–12, Man United vs Arsenal ended 8-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man United 8-2 Arsenal ()."
+  },
+  {
+    "s": "De Kuip is the home stadium of Feyenoord.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "De Kuip is located in Rotterdam and hosts Feyenoord."
+  },
+  {
+    "s": "Ousmane Dembélé represented Gabon at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Ousmane Dembélé represented France."
+  },
+  {
+    "s": "Chase Stadium is the home stadium of Everton Women.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Chase Stadium is the home stadium of Inter Miami."
+  },
+  {
+    "s": "In La Liga 2018–19 · El Clásico, Barcelona vs Real Madrid ended 5-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 5-1 Real Madrid ()."
+  },
+  {
+    "s": "Matteo Politano represented Italy at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Matteo Politano is from Italy."
+  },
+  {
+    "s": "Gerard Piqué represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Gerard Piqué is from Spain."
+  },
+  {
+    "s": "In La Liga 2008–09 · El Clásico, Real Madrid vs Barcelona ended 1-6.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 2-6 Barcelona ()."
+  },
+  {
+    "s": "Micky van de Ven represented Czechia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Micky van de Ven represented Netherlands."
+  },
+  {
+    "s": "Antonee Robinson represented Argentina at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Antonee Robinson represented USA."
+  },
+  {
+    "s": "Deniz Undav represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Deniz Undav is from Germany."
+  },
+  {
+    "s": "Andrés Iniesta represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Andrés Iniesta is from Spain."
+  },
+  {
+    "s": "In La Liga 2023–24 · El Clásico, Barcelona vs Real Madrid ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 1-2 Real Madrid ()."
+  },
+  {
+    "s": "Kaoru Mitoma played for Kawasaki Frontale during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Kaoru Mitoma represented Kawasaki Frontale."
+  },
+  {
+    "s": "Dušan Vlahović represented Serbia at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Dušan Vlahović is from Serbia."
+  },
+  {
+    "s": "Clarence Seedorf won the Champions League with 3 different clubs.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Ajax (1995), Real Madrid (1998), and AC Milan (2003, 2007)."
+  },
+  {
+    "s": "Joachim Andersen played for Barcelona during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Joachim Andersen never played for Barcelona in our records."
+  },
+  {
+    "s": "Bryan Mbeumo played for Man United during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Bryan Mbeumo represented Man United."
+  },
+  {
+    "s": "Parken Stadium is the home stadium of FC Copenhagen.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Parken Stadium is located in Copenhagen and hosts FC Copenhagen."
+  },
+  {
+    "s": "In UEFA Champions League 2022 · Final, Real Madrid vs Liverpool ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 1-0 Liverpool ()."
+  },
+  {
+    "s": "Morumbis is the home stadium of São Paulo FC.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Morumbis is located in São Paulo and hosts São Paulo FC."
+  },
+  {
+    "s": "Kervin Arriaga played for Juventus during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Kervin Arriaga never played for Juventus in our records."
+  },
+  {
+    "s": "Santiago Bernabéu is the home stadium of Ajax.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Santiago Bernabéu is the home stadium of Real Madrid."
+  },
+  {
+    "s": "In UEFA Euro 2012 · Final, Spain vs Italy ended 5-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Spain 4-0 Italy ()."
+  },
+  {
+    "s": "James Rodríguez represented Belgium at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — James Rodríguez represented Colombia."
+  },
+  {
+    "s": "In FIFA Club World Cup 2023 · Final, Man City vs Fluminense ended 5-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man City 4-0 Fluminense ()."
+  },
+  {
+    "s": "Nani represented Portugal at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Nani is from Portugal."
+  },
+  {
+    "s": "Principality Stadium is the home stadium of Dynamo Kyiv.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Principality Stadium is the home stadium of Wales NT."
+  },
+  {
+    "s": "In Serie A 2022–23, Napoli vs Udinese ended 0-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Napoli 1-1 Udinese ()."
+  },
+  {
+    "s": "In UCL 2018–19 · R16 (2nd Leg), Juventus vs Atlético Madrid ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Juventus 3-0 Atlético Madrid ()."
+  },
+  {
+    "s": "Zinedine Zidane represented Netherlands at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Zinedine Zidane represented France."
+  },
+  {
+    "s": "Mohamed Salah represented Bosnia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Mohamed Salah represented Egypt."
+  },
+  {
+    "s": "Jules Koundé played for Sevilla during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Jules Koundé represented Sevilla."
+  },
+  {
+    "s": "Nuno Mendes played for PSG during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Nuno Mendes represented PSG."
+  },
+  {
+    "s": "Emirates Stadium is the home stadium of Arsenal.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Emirates Stadium is located in London and hosts Arsenal."
+  },
+  {
+    "s": "Keylor Navas represented Uruguay at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Keylor Navas represented Costa Rica."
+  },
+  {
+    "s": "Mestalla is the home stadium of Bologna.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Mestalla is the home stadium of Valencia."
+  },
+  {
+    "s": "In UEFA Euro 2020 · Semi-Final, Italy vs Spain ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Italy 1-1 Spain ()."
+  },
+  {
+    "s": "In UEFA Euro 2004 · Final, Portugal vs Greece ended 0-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Portugal 0-1 Greece ()."
+  },
+  {
+    "s": "Craven Cottage is the home stadium of Bologna.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Craven Cottage is the home stadium of Fulham."
+  },
+  {
+    "s": "Stefan Effenberg played for Tottenham during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Stefan Effenberg never played for Tottenham in our records."
+  },
+  {
+    "s": "Fabián Ruiz represented Liberia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Fabián Ruiz represented Spain."
+  },
+  {
+    "s": "In Copa América 2021 · Final, Brazil vs Argentina ended 2-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Brazil 0-1 Argentina ()."
+  },
+  {
+    "s": "Abanca-Balaídos is the home stadium of Lyon.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Abanca-Balaídos is the home stadium of Celta Vigo."
+  },
+  {
+    "s": "Diego Milito played for Porto during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Diego Milito never played for Porto in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Quarter-Final, England vs France ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was England 1-2 France ()."
+  },
+  {
+    "s": "Pablo Sarabia represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Pablo Sarabia is from Spain."
+  },
+  {
+    "s": "In UEFA Euro 2000 · Final, France vs Italy ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was France 2-1 Italy ()."
+  },
+  {
+    "s": "Neo Química Arena is the home stadium of Corinthians.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Neo Química Arena is located in São Paulo and hosts Corinthians."
+  },
+  {
+    "s": "Nicolas Jackson represented Japan at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Nicolas Jackson represented Senegal."
+  },
+  {
+    "s": "In UEFA Europa League 2022 · Final, Eintracht Frankfurt vs Rangers ended 2-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Eintracht Frankfurt 1-1 Rangers ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group E, Japan vs Spain ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Japan 2-1 Spain ()."
+  },
+  {
+    "s": "Portugal won Euro 2016 in France without Cristiano Ronaldo scoring in the final.",
+    "a": true,
+    "cat": "International",
+    "exp": "Éder scored the extra-time winner after Ronaldo went off injured."
+  },
+  {
+    "s": "Raphinha played for Rennes during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Raphinha represented Rennes."
+  },
+  {
+    "s": "City Ground is the home stadium of Uruguay NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, City Ground is the home stadium of Nottingham Forest."
+  },
+  {
+    "s": "Manuel Neuer played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Manuel Neuer never played for PSG in our records."
+  },
+  {
+    "s": "Jérémy Doku represented Belgium at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Jérémy Doku is from Belgium."
+  },
+  {
+    "s": "In UEFA Conference League 2022 · Final, AS Roma vs Feyenoord ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was AS Roma 1-0 Feyenoord ()."
+  },
+  {
+    "s": "Groupama Stadium is the home stadium of Lyon.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Groupama Stadium is located in Lyon and hosts Lyon."
+  },
+  {
+    "s": "Arsenal went unbeaten in the 2003-04 Premier League season.",
+    "a": true,
+    "cat": "Premier League",
+    "exp": "The Invincibles finished 26W-12D-0L."
+  },
+  {
+    "s": "Hugo Sánchez represented Poland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Hugo Sánchez represented Mexico."
+  },
+  {
+    "s": "RAMS Park is the home stadium of Galatasaray.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "RAMS Park is located in Istanbul and hosts Galatasaray."
+  },
+  {
+    "s": "Ashley Cole represented Netherlands at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Ashley Cole represented England."
+  },
+  {
+    "s": "Luke Shaw represented Belgium at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Luke Shaw represented England."
+  },
+  {
+    "s": "Manuel Neuer won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Manuel Neuer won 1 World Cup title(s)."
+  },
+  {
+    "s": "Nuno Mendes represented Portugal at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Nuno Mendes is from Portugal."
+  },
+  {
+    "s": "Stamford Bridge is the home stadium of Bologna.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stamford Bridge is the home stadium of Chelsea."
+  },
+  {
+    "s": "Brian Brobbey played for Real Madrid during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Brian Brobbey never played for Real Madrid in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group E, Spain vs Costa Rica ended 7-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 7-0 Costa Rica ()."
+  },
+  {
+    "s": "Estadio Azteca is the home stadium of Club América.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estadio Azteca is located in Mexico City and hosts Club América."
+  },
+  {
+    "s": "King Abdullah Sports City is the home stadium of Osasuna.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, King Abdullah Sports City is the home stadium of Al-Ittihad / Al-Ahli."
+  },
+  {
+    "s": "Ernst-Happel-Stadion is the home stadium of Austria NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Ernst-Happel-Stadion is located in Vienna and hosts Austria NT."
+  },
+  {
+    "s": "Luzhniki Stadium is the home stadium of Japan NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Luzhniki Stadium is the home stadium of Russia NT."
+  },
+  {
+    "s": "Diego Costa represented Ireland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Diego Costa represented Spain."
+  },
+  {
+    "s": "Weserstadion is the home stadium of Hertha BSC.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Weserstadion is the home stadium of Werder Bremen."
+  },
+  {
+    "s": "In Premier League 2023–24, Chelsea vs Man United ended 4-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Chelsea 4-3 Man United ()."
+  },
+  {
+    "s": "In Copa América 2015 · Final, Chile vs Argentina ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Chile 0-0 Argentina ()."
+  },
+  {
+    "s": "Accor Stadium is the home stadium of Australia NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Accor Stadium is located in Sydney and hosts Australia NT."
+  },
+  {
+    "s": "Federico Dimarco represented Guinea at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Federico Dimarco represented Italy."
+  },
+  {
+    "s": "Myles Lewis-Skelly represented Spain at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Myles Lewis-Skelly represented England."
+  },
+  {
+    "s": "Savio played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Savio never played for Inter Milan in our records."
+  },
+  {
+    "s": "BMO Stadium is the home stadium of LAFC.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "BMO Stadium is located in Los Angeles and hosts LAFC."
+  },
+  {
+    "s": "In UCL 2017–18 · Quarter-Final (2nd Leg), AS Roma vs Barcelona ended 3-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was AS Roma 3-0 Barcelona ()."
+  },
+  {
+    "s": "Bum-kun Cha played for Eintracht Frankfurt during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Bum-kun Cha represented Eintracht Frankfurt."
+  },
+  {
+    "s": "In Premier League 2019–20, Southampton vs Leicester City ended 0-9.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Southampton 0-9 Leicester City ()."
+  },
+  {
+    "s": "Fernando Redondo represented USA at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Fernando Redondo represented Argentina."
+  },
+  {
+    "s": "RheinEnergieStadion is the home stadium of FC Barcelona.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, RheinEnergieStadion is the home stadium of 1. FC Köln."
+  },
+  {
+    "s": "Giuseppe Bergomi played for Bayern Munich during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Giuseppe Bergomi never played for Bayern Munich in our records."
+  },
+  {
+    "s": "In UCL 2024–25 · Semi-Final (2nd Leg), Inter Milan vs Barcelona ended 3-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Inter Milan 4-3 Barcelona ()."
+  },
+  {
+    "s": "Decathlon Arena is the home stadium of Club Brugge.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Decathlon Arena is the home stadium of Lille OSC."
+  },
+  {
+    "s": "Mike Maignan played for Tottenham during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Mike Maignan never played for Tottenham in our records."
+  },
+  {
+    "s": "Allianz Stadium is the home stadium of Newcastle United.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Allianz Stadium is the home stadium of Juventus."
+  },
+  {
+    "s": "Laurent Blanc won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Laurent Blanc won 1 World Cup title(s)."
+  },
+  {
+    "s": "Estadio de la Cerámica is the home stadium of LAFC.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estadio de la Cerámica is the home stadium of Villarreal."
+  },
+  {
+    "s": "Luka Modrić represented Croatia at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Luka Modrić is from Croatia."
+  },
+  {
+    "s": "Bum-kun Cha represented South Korea at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Bum-kun Cha is from South Korea."
+  },
+  {
+    "s": "In Premier League 2019–20, Liverpool vs Man City ended 4-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 3-1 Man City ()."
+  },
+  {
+    "s": "Fikayo Tomori represented Bulgaria at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Fikayo Tomori represented England."
+  },
+  {
+    "s": "Gerard Piqué played for Man United during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Gerard Piqué represented Man United."
+  },
+  {
+    "s": "In Premier League 2018–19, Man City vs Liverpool ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 2-1 Liverpool ()."
+  },
+  {
+    "s": "Stadio Diego A. Maradona is the home stadium of Napoli.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Diego A. Maradona is located in Naples and hosts Napoli."
+  },
+  {
+    "s": "Henrik Larsson represented Uruguay at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Henrik Larsson represented Sweden."
+  },
+  {
+    "s": "Estádio da Luz is the home stadium of Australia NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estádio da Luz is the home stadium of Benfica."
+  },
+  {
+    "s": "England won Euro 2020 on penalties at Wembley.",
+    "a": false,
+    "cat": "International",
+    "exp": "Italy beat England 3-2 on penalties in the Euro 2020 final."
+  },
+  {
+    "s": "De Kuip is the home stadium of Fiorentina.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, De Kuip is the home stadium of Feyenoord."
+  },
+  {
+    "s": "Ibrahima Konaté represented Senegal at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Ibrahima Konaté represented France."
+  },
+  {
+    "s": "In UEFA Champions League 2007 · Final, AC Milan vs Liverpool ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was AC Milan 2-1 Liverpool ()."
+  },
+  {
+    "s": "In UEFA Champions League 2018 · Final, Real Madrid vs Liverpool ended 4-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 3-1 Liverpool ()."
+  },
+  {
+    "s": "Ullevaal Stadion is the home stadium of Norway NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Ullevaal Stadion is located in Oslo and hosts Norway NT."
+  },
+  {
+    "s": "San Mamés is the home stadium of Lille OSC.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, San Mamés is the home stadium of Athletic Club."
+  },
+  {
+    "s": "Hampden Park is the home stadium of VfB Stuttgart.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Hampden Park is the home stadium of Scotland NT."
+  },
+  {
+    "s": "Frenkie de Jong played for Porto during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Frenkie de Jong never played for Porto in our records."
+  },
+  {
+    "s": "France won the 2018 FIFA World Cup in Russia.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "They defeated Croatia 4-2 in the final."
+  },
+  {
+    "s": "Brazil is the only country to have won 5 FIFA World Cups.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Brazil won in 1958, 1962, 1970, 1994, and 2002."
+  },
+  {
+    "s": "In AFCON 2023 · Final, Nigeria vs Ivory Coast ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Nigeria 1-2 Ivory Coast ()."
+  },
+  {
+    "s": "In Premier League 2024–25, Man City vs Arsenal ended 3-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man City 2-2 Arsenal ()."
+  },
+  {
+    "s": "Victor Boniface represented Ecuador at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Victor Boniface represented Nigeria."
+  },
+  {
+    "s": "RCDE Stadium is the home stadium of Santos FC.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, RCDE Stadium is the home stadium of Espanyol."
+  },
+  {
+    "s": "David Silva represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — David Silva is from Spain."
+  },
+  {
+    "s": "In Serie A 2009–10, Inter Milan vs AC Milan ended 4-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Inter Milan 4-0 AC Milan ()."
+  },
+  {
+    "s": "Neo Química Arena is the home stadium of Feyenoord.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Neo Química Arena is the home stadium of Corinthians."
+  },
+  {
+    "s": "Mehdi Taremi represented Iran at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Mehdi Taremi is from Iran."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Semi-Final, Portugal vs France ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Portugal 0-1 France ()."
+  },
+  {
+    "s": "Al-Awwal Park is the home stadium of Al-Nassr.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Al-Awwal Park is located in Riyadh and hosts Al-Nassr."
+  },
+  {
+    "s": "Pau Cubarsí played for Liverpool during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Pau Cubarsí never played for Liverpool in our records."
+  },
+  {
+    "s": "Filippo Inzaghi played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Filippo Inzaghi never played for Dortmund in our records."
+  },
+  {
+    "s": "Pedro won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Pedro won 1 World Cup title(s)."
+  },
+  {
+    "s": "Şükrü Saracoğlu Stadium is the home stadium of Fenerbahçe.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Şükrü Saracoğlu Stadium is located in Istanbul and hosts Fenerbahçe."
+  },
+  {
+    "s": "Chase Stadium is the home stadium of Inter Miami.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Chase Stadium is located in Fort Lauderdale and hosts Inter Miami."
+  },
+  {
+    "s": "In FIFA World Cup 2002 · Group A, France vs Senegal ended 0-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was France 0-1 Senegal ()."
+  },
+  {
+    "s": "Mestalla is the home stadium of Valencia.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Mestalla is located in Valencia and hosts Valencia."
+  },
+  {
+    "s": "In UCL 2018–19 · R16 (2nd Leg), PSG vs Man United ended 0-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was PSG 1-3 Man United ()."
+  },
+  {
+    "s": "Tüpraş Stadium is the home stadium of Japan NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Tüpraş Stadium is the home stadium of Beşiktaş."
+  },
+  {
+    "s": "Evan Ferguson represented Ivory Coast at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Evan Ferguson represented Ireland."
+  },
+  {
+    "s": "Harry Kewell represented Belgium at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Harry Kewell represented Australia."
+  },
+  {
+    "s": "Spotify Camp Nou is the home stadium of Belgium NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Spotify Camp Nou is the home stadium of FC Barcelona."
+  },
+  {
+    "s": "Stadio Luigi Ferraris is the home stadium of Genoa / Sampdoria.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Luigi Ferraris is located in Genoa and hosts Genoa / Sampdoria."
+  },
+  {
+    "s": "Olympiastadion Berlin is the home stadium of Hertha BSC.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Olympiastadion Berlin is located in Berlin and hosts Hertha BSC."
+  },
+  {
+    "s": "Arkadiusz Milik represented Cameroon at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Arkadiusz Milik represented Poland."
+  },
+  {
+    "s": "In Premier League 2023–24, Tottenham vs Chelsea ended 2-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Tottenham 1-4 Chelsea ()."
+  },
+  {
+    "s": "Sepp Maier won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Sepp Maier won 1 World Cup title(s)."
+  },
+  {
+    "s": "In UEFA Champions League 2017 · Final, Juventus vs Real Madrid ended 2-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Juventus 1-4 Real Madrid ()."
+  },
+  {
+    "s": "Bryan Zaragoza played for Liverpool during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Bryan Zaragoza never played for Liverpool in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group C, Argentina vs Saudi Arabia ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Argentina 1-2 Saudi Arabia ()."
+  },
+  {
+    "s": "Frank Lampard represented England at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Frank Lampard is from England."
+  },
+  {
+    "s": "Stade Louis II is the home stadium of AS Monaco.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stade Louis II is located in Monaco and hosts AS Monaco."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Round of 16, Portugal vs Netherlands ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Portugal 1-0 Netherlands ()."
+  },
+  {
+    "s": "Stadio Artemio Franchi is the home stadium of Sheffield Wednesday.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Artemio Franchi is the home stadium of Fiorentina."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Group B, Portugal vs Spain ended 4-3.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Portugal 3-3 Spain ()."
+  },
+  {
+    "s": "In AFC Asian Cup 2023 · Final, Jordan vs Qatar ended 1-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Jordan 1-3 Qatar ()."
+  },
+  {
+    "s": "In UEFA Champions League 2023 · Final, Man City vs Inter Milan ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Man City 1-0 Inter Milan ()."
+  },
+  {
+    "s": "In UEFA Europa League 2025 · Final, Tottenham vs Man United ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Tottenham 1-0 Man United ()."
+  },
+  {
+    "s": "Gareth Bale played for Southampton during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Gareth Bale represented Southampton."
+  },
+  {
+    "s": "Wembley Stadium is the home stadium of Beşiktaş.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Wembley Stadium is the home stadium of England NT."
+  },
+  {
+    "s": "In FIFA World Cup 2002 · Quarter-Final, England vs Brazil ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was England 1-2 Brazil ()."
+  },
+  {
+    "s": "Villa Park is the home stadium of Aston Villa.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Villa Park is located in Birmingham and hosts Aston Villa."
+  },
+  {
+    "s": "Franco Mastantuono played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Franco Mastantuono never played for PSG in our records."
+  },
+  {
+    "s": "Dejan Kulusevski represented Venezuela at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Dejan Kulusevski represented Sweden."
+  },
+  {
+    "s": "Stadio Olimpico Grande Torino is the home stadium of Celta Vigo.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Olimpico Grande Torino is the home stadium of Torino."
+  },
+  {
+    "s": "Stadio Artemio Franchi is the home stadium of Fiorentina.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Artemio Franchi is located in Florence and hosts Fiorentina."
+  },
+  {
+    "s": "Kingdom Arena is the home stadium of Al-Hilal.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Kingdom Arena is located in Riyadh and hosts Al-Hilal."
+  },
+  {
+    "s": "Loïs Openda represented England at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Loïs Openda represented Belgium."
+  },
+  {
+    "s": "In FIFA World Cup 2006 · Final, Italy vs France ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Italy 1-1 France ()."
+  },
+  {
+    "s": "BayArena is the home stadium of Bayer Leverkusen.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "BayArena is located in Leverkusen and hosts Bayer Leverkusen."
+  },
+  {
+    "s": "Douglas Luiz represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Douglas Luiz is from Brazil."
+  },
+  {
+    "s": "Graeme Souness won the UEFA Champions League at least 3 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Graeme Souness won 3 Champions League title(s)."
+  },
+  {
+    "s": "In UEFA Champions League 2014 · Final, Real Madrid vs Atlético Madrid ended 3-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 4-1 Atlético Madrid ()."
+  },
+  {
+    "s": "Andrés Iniesta played for Juventus during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Andrés Iniesta never played for Juventus in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Quarter-Final, Brazil vs Belgium ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 1-2 Belgium ()."
+  },
+  {
+    "s": "Péter Gulácsi played for Juventus during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Péter Gulácsi never played for Juventus in our records."
+  },
+  {
+    "s": "Zé Roberto played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Zé Roberto never played for AC Milan in our records."
+  },
+  {
+    "s": "Marco Reus played for LA Galaxy during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Marco Reus represented LA Galaxy."
+  },
+  {
+    "s": "In Premier League 2015–16, Chelsea vs Tottenham ended 3-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Chelsea 2-2 Tottenham ()."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Group D, Uruguay vs England ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Uruguay 2-1 England ()."
+  },
+  {
+    "s": "Gareth Bale won the UEFA Champions League at least 5 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Gareth Bale won 5 Champions League title(s)."
+  },
+  {
+    "s": "Randal Kolo Muani represented Switzerland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Randal Kolo Muani represented France."
+  },
+  {
+    "s": "In Premier League 2022–23, Liverpool vs Bournemouth ended 9-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Liverpool 9-0 Bournemouth ()."
+  },
+  {
+    "s": "Jean-Philippe Mateta played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Jean-Philippe Mateta never played for AC Milan in our records."
+  },
+  {
+    "s": "In Premier League 2024–25, Liverpool vs Tottenham ended 5-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Liverpool 5-1 Tottenham ()."
+  },
+  {
+    "s": "Gheorghe Hagi played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Gheorghe Hagi never played for Man United in our records."
+  },
+  {
+    "s": "In UEFA Europa League 2023 · Final, Sevilla vs AS Roma ended 2-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Sevilla 1-1 AS Roma ()."
+  },
+  {
+    "s": "Giuseppe Bergomi won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Giuseppe Bergomi won 1 World Cup title(s)."
+  },
+  {
+    "s": "Andrés Iniesta won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Andrés Iniesta won 1 World Cup title(s)."
+  },
+  {
+    "s": "In UEFA Nations League 2023 · Final, Spain vs Croatia ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 0-0 Croatia ()."
+  },
+  {
+    "s": "Kaká played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Kaká never played for Dortmund in our records."
+  },
+  {
+    "s": "Zinedine Zidane won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Zinedine Zidane won 1 World Cup title(s)."
+  },
+  {
+    "s": "Raphinha represented Ghana at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Raphinha represented Brazil."
+  },
+  {
+    "s": "In UEFA Euro 2016 · Semi-Final, Germany vs France ended 0-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Germany 0-2 France ()."
+  },
+  {
+    "s": "In UEFA Europa League 2024 · Final, Atalanta vs Bayer Leverkusen ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Atalanta 3-0 Bayer Leverkusen ()."
+  },
+  {
+    "s": "Jules Koundé represented France at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Jules Koundé is from France."
+  },
+  {
+    "s": "Stefan Ortega played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Stefan Ortega never played for AC Milan in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group E, Germany vs Japan ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 1-2 Japan ()."
+  },
+  {
+    "s": "Accor Stadium is the home stadium of Espanyol.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Accor Stadium is the home stadium of Australia NT."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Final, France vs Croatia ended 5-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was France 4-2 Croatia ()."
+  },
+  {
+    "s": "Ullevaal Stadion is the home stadium of Arsenal.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Ullevaal Stadion is the home stadium of Norway NT."
+  },
+  {
+    "s": "San Siro is the home stadium of Russia NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, San Siro is the home stadium of AC Milan / Inter Milan."
+  },
+  {
+    "s": "In UCL 2024–25 · Semi-Final (1st Leg), Barcelona vs Inter Milan ended 3-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 3-3 Inter Milan ()."
+  },
+  {
+    "s": "In EFL Cup 2025 · Final, Newcastle vs Liverpool ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Newcastle 2-1 Liverpool ()."
+  },
+  {
+    "s": "In UEFA Euro 2016 · Round of 16, England vs Iceland ended 2-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was England 1-2 Iceland ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Semi-Final, France vs Morocco ended 2-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was France 2-0 Morocco ()."
+  },
+  {
+    "s": "Rodrigo De Paul represented Georgia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Rodrigo De Paul represented Argentina."
+  },
+  {
+    "s": "King Baudouin Stadium is the home stadium of Belgium NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "King Baudouin Stadium is located in Brussels and hosts Belgium NT."
+  },
+  {
+    "s": "André Onana played for Man United during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — André Onana represented Man United."
+  },
+  {
+    "s": "Uruguay won the very first FIFA World Cup in 1930.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "They beat Argentina 4-2 in Montevideo."
+  },
+  {
+    "s": "Marcos Alonso played for PSG during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Marcos Alonso never played for PSG in our records."
+  },
+  {
+    "s": "Neymar joined PSG from Barcelona for €222M in 2017.",
+    "a": true,
+    "cat": "Transfers",
+    "exp": "It remains the world-record football transfer fee."
+  },
+  {
+    "s": "Mason Mount played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Mason Mount never played for Inter Milan in our records."
+  },
+  {
+    "s": "Frank Lampard played for Ajax during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Frank Lampard never played for Ajax in our records."
+  },
+  {
+    "s": "In UEFA Euro 2008 · Final, Germany vs Spain ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 0-1 Spain ()."
+  },
+  {
+    "s": "Signal Iduna Park is the home stadium of Club Brugge.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Signal Iduna Park is the home stadium of Borussia Dortmund."
+  },
+  {
+    "s": "Marco van Basten won the UEFA Champions League at least 2 times.",
+    "a": true,
+    "cat": "Champions League",
+    "exp": "Yes — Marco van Basten won 2 Champions League title(s)."
+  },
+  {
+    "s": "Hill Dickinson Stadium is the home stadium of Everton.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Hill Dickinson Stadium is located in Liverpool and hosts Everton."
+  },
+  {
+    "s": "Francesco Totti played for Barcelona during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Francesco Totti never played for Barcelona in our records."
+  },
+  {
+    "s": "In Serie A 2022–23, Napoli vs Juventus ended 5-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Napoli 5-1 Juventus ()."
+  },
+  {
+    "s": "Dušan Tadić played for Fenerbahçe during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Dušan Tadić represented Fenerbahçe."
+  },
+  {
+    "s": "Brennan Johnson played for Nottingham Forest during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Brennan Johnson represented Nottingham Forest."
+  },
+  {
+    "s": "Abanca-Balaídos is the home stadium of Celta Vigo.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Abanca-Balaídos is located in Vigo and hosts Celta Vigo."
+  },
+  {
+    "s": "Kaoru Mitoma represented Japan at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Kaoru Mitoma is from Japan."
+  },
+  {
+    "s": "Dejan Kulusevski played for Man City during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Dejan Kulusevski never played for Man City in our records."
+  },
+  {
+    "s": "In FA Cup 2025 · Final, Crystal Palace vs Man City ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Crystal Palace 1-0 Man City ()."
+  },
+  {
+    "s": "Lucas Paquetá represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Lucas Paquetá is from Brazil."
+  },
+  {
+    "s": "James Maddison played for Ajax during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — James Maddison never played for Ajax in our records."
+  },
+  {
+    "s": "FNB Stadium is the home stadium of Kaizer Chiefs.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "FNB Stadium is located in Johannesburg and hosts Kaizer Chiefs."
+  },
+  {
+    "s": "In UCL 2021–22 · Semi-Final (2nd Leg), Real Madrid vs Man City ended 3-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 3-1 Man City ()."
+  },
+  {
+    "s": "Japan National Stadium is the home stadium of Japan NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Japan National Stadium is located in Tokyo and hosts Japan NT."
+  },
+  {
+    "s": "In Copa América 2024 · Final, Argentina vs Colombia ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Argentina 1-0 Colombia ()."
+  },
+  {
+    "s": "Philips Stadion is the home stadium of Sporting CP.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Philips Stadion is the home stadium of PSV Eindhoven."
+  },
+  {
+    "s": "Joey Veerman played for Ajax during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Joey Veerman never played for Ajax in our records."
+  },
+  {
+    "s": "Kim Min-jae represented Brazil at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Kim Min-jae represented South Korea."
+  },
+  {
+    "s": "Stade de France is the home stadium of Nottingham Forest.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stade de France is the home stadium of France NT."
+  },
+  {
+    "s": "Adriano played for Inter Milan during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Adriano represented Inter Milan."
+  },
+  {
+    "s": "Sergio Agüero played for Barcelona during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Sergio Agüero represented Barcelona."
+  },
+  {
+    "s": "Miroslav Klose scored 16 goals in FIFA World Cup history.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Klose broke Ronaldo's record of 15 in 2014."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Final, Germany vs Argentina ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 1-0 Argentina ()."
+  },
+  {
+    "s": "Giovanni Di Lorenzo played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Giovanni Di Lorenzo never played for AC Milan in our records."
+  },
+  {
+    "s": "Marcos Alonso represented Spain at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Marcos Alonso is from Spain."
+  },
+  {
+    "s": "Pablo Sarabia played for Porto during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Pablo Sarabia never played for Porto in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Group F, Mexico vs Germany ended 0-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Mexico 1-0 Germany ()."
+  },
+  {
+    "s": "Red Bull Arena is the home stadium of Inter Miami.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Red Bull Arena is the home stadium of RB Leipzig."
+  },
+  {
+    "s": "Andreas Christensen represented Spain at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Andreas Christensen represented Denmark."
+  },
+  {
+    "s": "In Premier League 2020–21, Aston Villa vs Liverpool ended 6-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Aston Villa 7-2 Liverpool ()."
+  },
+  {
+    "s": "Emil Forsberg represented N. Ireland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Emil Forsberg represented Sweden."
+  },
+  {
+    "s": "Brian Brobbey represented Netherlands at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Brian Brobbey is from Netherlands."
+  },
+  {
+    "s": "Karaiskakis Stadium is the home stadium of England NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Karaiskakis Stadium is the home stadium of Olympiacos."
+  },
+  {
+    "s": "Stadio Olimpico Grande Torino is the home stadium of Torino.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Olimpico Grande Torino is located in Turin and hosts Torino."
+  },
+  {
+    "s": "In Bundesliga 2015–16, Bayern Munich vs Borussia Dortmund ended 6-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Bayern Munich 5-1 Borussia Dortmund ()."
+  },
+  {
+    "s": "Vila Belmiro is the home stadium of Santos FC.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Vila Belmiro is located in Santos and hosts Santos FC."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · 3rd Place, Brazil vs Netherlands ended 0-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 0-3 Netherlands ()."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Final, Netherlands vs Spain ended 0-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Netherlands 0-1 Spain ()."
+  },
+  {
+    "s": "Cristian Romero played for Chelsea during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Cristian Romero never played for Chelsea in our records."
+  },
+  {
+    "s": "Randal Kolo Muani played for PSG during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Randal Kolo Muani represented PSG."
+  },
+  {
+    "s": "Stadio Diego A. Maradona is the home stadium of Manchester City.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stadio Diego A. Maradona is the home stadium of Napoli."
+  },
+  {
+    "s": "Pacho represented Ecuador at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Pacho is from Ecuador."
+  },
+  {
+    "s": "Savio represented Brazil at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Savio is from Brazil."
+  },
+  {
+    "s": "Estadio Nacional Julio Martínez Prádanos is the home stadium of Chile NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Estadio Nacional Julio Martínez Prádanos is located in Santiago and hosts Chile NT."
+  },
+  {
+    "s": "Michael Laudrup represented Peru at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Michael Laudrup represented Denmark."
+  },
+  {
+    "s": "Fabio Cannavaro was the last defender to win the Ballon d'Or.",
+    "a": true,
+    "cat": "Ballon d'Or",
+    "exp": "He won it in 2006 after captaining Italy to World Cup glory."
+  },
+  {
+    "s": "In UEFA Conference League 2023 · Final, Fiorentina vs West Ham ended 0-2.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Fiorentina 1-2 West Ham ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Group C, Argentina vs Mexico ended 3-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Argentina 2-0 Mexico ()."
+  },
+  {
+    "s": "Stadio Giuseppe Sinigaglia is the home stadium of Como 1907.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stadio Giuseppe Sinigaglia is located in Como and hosts Como 1907."
+  },
+  {
+    "s": "In UCL 2021–22 · Semi-Final (1st Leg), Man City vs Real Madrid ended 4-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 4-3 Real Madrid ()."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Group D, Argentina vs Croatia ended 0-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Argentina 0-3 Croatia ()."
+  },
+  {
+    "s": "Rasmus Højlund represented Denmark at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Rasmus Højlund is from Denmark."
+  },
+  {
+    "s": "In UCL 2024–25 · League Phase, Bayern Munich vs Dinamo Zagreb ended 9-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Bayern Munich 9-2 Dinamo Zagreb ()."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Semi-Final, Germany vs Spain ended 0-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Germany 0-1 Spain ()."
+  },
+  {
+    "s": "Tijjani Reijnders represented Morocco at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Tijjani Reijnders represented Netherlands."
+  },
+  {
+    "s": "King Power Stadium is the home stadium of Palmeiras.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, King Power Stadium is the home stadium of Leicester City."
+  },
+  {
+    "s": "In UCL 2024–25 · League Phase, Barcelona vs Bayern Munich ended 4-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 4-1 Bayern Munich ()."
+  },
+  {
+    "s": "Philips Stadion is the home stadium of PSV Eindhoven.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Philips Stadion is located in Eindhoven and hosts PSV Eindhoven."
+  },
+  {
+    "s": "Puskás Aréna is the home stadium of Hungary NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Puskás Aréna is located in Budapest and hosts Hungary NT."
+  },
+  {
+    "s": "Pauleta played for Bordeaux during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Pauleta represented Bordeaux."
+  },
+  {
+    "s": "In UCL 2018–19 · Quarter-Final (2nd Leg), Man City vs Tottenham ended 4-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 4-3 Tottenham ()."
+  },
+  {
+    "s": "In Saudi Pro League 2023–24, Al-Hilal vs Al-Nassr ended 2-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Al-Hilal 3-0 Al-Nassr ()."
+  },
+  {
+    "s": "Decathlon Arena is the home stadium of Lille OSC.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Decathlon Arena is located in Lille and hosts Lille OSC."
+  },
+  {
+    "s": "In UCL 2003–04 · Quarter-Final (2nd Leg), Deportivo La Coruña vs AC Milan ended 5-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Deportivo La Coruña 4-0 AC Milan ()."
+  },
+  {
+    "s": "Fabio Cannavaro represented Costa Rica at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Fabio Cannavaro represented Italy."
+  },
+  {
+    "s": "Stamford Bridge is the home stadium of Chelsea.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Stamford Bridge is located in London and hosts Chelsea."
+  },
+  {
+    "s": "Kaká won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Kaká won 1 World Cup title(s)."
+  },
+  {
+    "s": "Morocco became the first African nation to reach a World Cup semi-final in 2022.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "They beat Spain and Portugal before losing to France."
+  },
+  {
+    "s": "NSK Olimpiyskiy is the home stadium of Dynamo Kyiv.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "NSK Olimpiyskiy is located in Kyiv and hosts Dynamo Kyiv."
+  },
+  {
+    "s": "In UEFA Super Cup 2024, Real Madrid vs Atalanta ended 2-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 2-0 Atalanta ()."
+  },
+  {
+    "s": "La Bombonera is the home stadium of Boca Juniors.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "La Bombonera is located in Buenos Aires and hosts Boca Juniors."
+  },
+  {
+    "s": "Christian Eriksen played for Atlético Madrid during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Christian Eriksen never played for Atlético Madrid in our records."
+  },
+  {
+    "s": "Riyadh Air Metropolitano is the home stadium of Kaizer Chiefs.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Riyadh Air Metropolitano is the home stadium of Atlético Madrid."
+  },
+  {
+    "s": "Zinedine Zidane played for Man United during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Zinedine Zidane never played for Man United in our records."
+  },
+  {
+    "s": "Christian Eriksen represented Denmark at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Christian Eriksen is from Denmark."
+  },
+  {
+    "s": "In EFL Cup 2024 · Final, Chelsea vs Liverpool ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Chelsea 0-1 Liverpool ()."
+  },
+  {
+    "s": "Jordan Pickford played for AC Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Jordan Pickford never played for AC Milan in our records."
+  },
+  {
+    "s": "In Premier League 2023–24, Chelsea vs Man City ended 3-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Chelsea 4-4 Man City ()."
+  },
+  {
+    "s": "Bukit Jalil National Stadium is the home stadium of Malaysia NT.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Bukit Jalil National Stadium is located in Kuala Lumpur and hosts Malaysia NT."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Group D, Nigeria vs Argentina ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Nigeria 1-2 Argentina ()."
+  },
+  {
+    "s": "In Premier League 2008–09, Liverpool vs Arsenal ended 5-4.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 4-4 Arsenal ()."
+  },
+  {
+    "s": "Cesc Fàbregas played for Tottenham during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Cesc Fàbregas never played for Tottenham in our records."
+  },
+  {
+    "s": "Lukas Hradecky played for Eintracht Frankfurt during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Lukas Hradecky represented Eintracht Frankfurt."
+  },
+  {
+    "s": "In Premier League 2021–22, Man United vs Liverpool ended 0-5.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man United 0-5 Liverpool ()."
+  },
+  {
+    "s": "In UEFA Champions League 2001 · Final, Bayern Munich vs Valencia ended 2-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Bayern Munich 1-1 Valencia ()."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · Round of 16, Brazil vs South Korea ended 4-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Brazil 4-1 South Korea ()."
+  },
+  {
+    "s": "Robert Lewandowski scored 5 goals in 9 minutes against Wolfsburg in 2015.",
+    "a": true,
+    "cat": "Bundesliga",
+    "exp": "He came off the bench to score 5 between minutes 51 and 60."
+  },
+  {
+    "s": "Al-Awwal Park is the home stadium of Chelsea.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Al-Awwal Park is the home stadium of Al-Nassr."
+  },
+  {
+    "s": "In UCL 2013–14 · Semi-Final (2nd Leg), Bayern Munich vs Real Madrid ended 0-4.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Bayern Munich 0-4 Real Madrid ()."
+  },
+  {
+    "s": "In Premier League 2023–24, Arsenal vs Chelsea ended 4-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Arsenal 5-0 Chelsea ()."
+  },
+  {
+    "s": "Hill Dickinson Stadium is the home stadium of Genoa / Sampdoria.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Hill Dickinson Stadium is the home stadium of Everton."
+  },
+  {
+    "s": "Artem Dovbyk played for AS Roma during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Artem Dovbyk represented AS Roma."
+  },
+  {
+    "s": "Stade Bollaert-Delelis is the home stadium of Corinthians.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stade Bollaert-Delelis is the home stadium of RC Lens."
+  },
+  {
+    "s": "Rajko Mitić Stadium is the home stadium of Schalke 04.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Rajko Mitić Stadium is the home stadium of Red Star Belgrade."
+  },
+  {
+    "s": "Marc Cucurella played for Brighton during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Marc Cucurella represented Brighton."
+  },
+  {
+    "s": "Giovanni Di Lorenzo represented Italy at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Giovanni Di Lorenzo is from Italy."
+  },
+  {
+    "s": "Gabriel Batistuta played for Dortmund during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Gabriel Batistuta never played for Dortmund in our records."
+  },
+  {
+    "s": "In FIFA World Cup 2002 · Round of 16, South Korea vs Italy ended 1-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was South Korea 2-1 Italy ()."
+  },
+  {
+    "s": "Arkadiusz Milik played for Napoli during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Arkadiusz Milik represented Napoli."
+  },
+  {
+    "s": "King Baudouin Stadium is the home stadium of Juventus.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, King Baudouin Stadium is the home stadium of Belgium NT."
+  },
+  {
+    "s": "Deniz Undav played for Union SG during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Deniz Undav represented Union SG."
+  },
+  {
+    "s": "Leonardo Bonucci represented Italy at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Leonardo Bonucci is from Italy."
+  },
+  {
+    "s": "Hillsborough Stadium is the home stadium of Al-Hilal.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Hillsborough Stadium is the home stadium of Sheffield Wednesday."
+  },
+  {
+    "s": "Andriy Lunin played for Inter Milan during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Andriy Lunin never played for Inter Milan in our records."
+  },
+  {
+    "s": "Cristiano Ronaldo has won the FIFA World Cup.",
+    "a": false,
+    "cat": "World Cup",
+    "exp": "Ronaldo won Euro 2016 and Nations League, but never the World Cup."
+  },
+  {
+    "s": "BayArena is the home stadium of Wolverhampton.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, BayArena is the home stadium of Bayer Leverkusen."
+  },
+  {
+    "s": "Rodrigo De Paul played for Barcelona during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Rodrigo De Paul never played for Barcelona in our records."
+  },
+  {
+    "s": "Vila Belmiro is the home stadium of Fenerbahçe.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Vila Belmiro is the home stadium of Santos FC."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Semi-Final, France vs Belgium ended 1-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was France 1-0 Belgium ()."
+  },
+  {
+    "s": "In FIFA World Cup 2018 · Round of 16, Spain vs Russia ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Spain 1-1 Russia ()."
+  },
+  {
+    "s": "Dennis Bergkamp represented Ivory Coast at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Dennis Bergkamp represented Netherlands."
+  },
+  {
+    "s": "Mesut Özil won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Mesut Özil won 1 World Cup title(s)."
+  },
+  {
+    "s": "Japan National Stadium is the home stadium of Manchester United.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Japan National Stadium is the home stadium of Japan NT."
+  },
+  {
+    "s": "Carlos Soler represented Switzerland at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Carlos Soler represented Spain."
+  },
+  {
+    "s": "Lusail Stadium is the home stadium of England NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Lusail Stadium is the home stadium of Qatar NT."
+  },
+  {
+    "s": "Wataru Endo played for VfB Stuttgart during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Wataru Endo represented VfB Stuttgart."
+  },
+  {
+    "s": "Seoul World Cup Stadium is the home stadium of Boca Juniors.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Seoul World Cup Stadium is the home stadium of South Korea NT."
+  },
+  {
+    "s": "Leon Bailey played for Ajax during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Leon Bailey never played for Ajax in our records."
+  },
+  {
+    "s": "Reale Arena is the home stadium of Brighton & Hove Albion.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Reale Arena is the home stadium of Real Sociedad."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Semi-Final, Uruguay vs Netherlands ended 2-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Uruguay 2-3 Netherlands ()."
+  },
+  {
+    "s": "Rodrigo De Paul won the FIFA World Cup at least once.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "Yes — Rodrigo De Paul won 1 World Cup title(s)."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Round of 16, Germany vs England ended 5-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 4-1 England ()."
+  },
+  {
+    "s": "In Copa Libertadores 2018 · Final (2nd Leg), River Plate vs Boca Juniors ended 3-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was River Plate 3-1 Boca Juniors ()."
+  },
+  {
+    "s": "In Finalissima 2022, Argentina vs Italy ended 3-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Argentina 3-0 Italy ()."
+  },
+  {
+    "s": "In FIFA World Cup 2010 · Group G, Portugal vs North Korea ended 6-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Portugal 7-0 North Korea ()."
+  },
+  {
+    "s": "Fortuna Arena is the home stadium of Japan NT.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Fortuna Arena is the home stadium of Slavia Prague."
+  },
+  {
+    "s": "Mineirão is the home stadium of B. Mönchengladbach.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Mineirão is the home stadium of Cruzeiro."
+  },
+  {
+    "s": "Estadio El Sadar is the home stadium of Real Sociedad.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Estadio El Sadar is the home stadium of Osasuna."
+  },
+  {
+    "s": "In UEFA Euro 2020 · Final, Italy vs England ended 1-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Italy 1-1 England ()."
+  },
+  {
+    "s": "Moisés Caicedo played for Chelsea during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Moisés Caicedo represented Chelsea."
+  },
+  {
+    "s": "In UCL 2011–12 · Semi-Final (2nd Leg), Real Madrid vs Bayern Munich ended 3-1.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Real Madrid 2-1 Bayern Munich ()."
+  },
+  {
+    "s": "In FIFA World Cup 1994 · Final, Brazil vs Italy ended 1-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Brazil 0-0 Italy ()."
+  },
+  {
+    "s": "Selhurst Park is the home stadium of Eintracht Frankfurt.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Selhurst Park is the home stadium of Crystal Palace."
+  },
+  {
+    "s": "Evan Ferguson played for West Ham during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Evan Ferguson represented West Ham."
+  },
+  {
+    "s": "Villa Park is the home stadium of VfB Stuttgart.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Villa Park is the home stadium of Aston Villa."
+  },
+  {
+    "s": "In UCL 2009–10 · Semi-Final (1st Leg), Inter Milan vs Barcelona ended 3-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Inter Milan 3-1 Barcelona ()."
+  },
+  {
+    "s": "Sergio Busquets represented Romania at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Sergio Busquets represented Spain."
+  },
+  {
+    "s": "Romelu Lukaku represented Belgium at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Romelu Lukaku is from Belgium."
+  },
+  {
+    "s": "In Serie A 2023–24, AC Milan vs Inter Milan ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was AC Milan 1-2 Inter Milan ()."
+  },
+  {
+    "s": "Bayer Leverkusen went unbeaten in the 2023-24 Bundesliga season.",
+    "a": true,
+    "cat": "Bundesliga",
+    "exp": "Under Xabi Alonso, Leverkusen went 28W-6D-0L."
+  },
+  {
+    "s": "In UCL 2021–22 · Quarter-Final (2nd Leg), Real Madrid vs Chelsea ended 2-3.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Real Madrid 2-3 Chelsea ()."
+  },
+  {
+    "s": "In UCL 2019–20 · Quarter-Final, Barcelona vs Bayern Munich ended 1-8.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Barcelona 2-8 Bayern Munich ()."
+  },
+  {
+    "s": "Stade Louis II is the home stadium of Schalke 04.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, Stade Louis II is the home stadium of AS Monaco."
+  },
+  {
+    "s": "In FA Cup 2024 · Final, Man City vs Man United ended 1-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Man City 1-2 Man United ()."
+  },
+  {
+    "s": "Parc des Princes is the home stadium of Paris Saint-Germain.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Parc des Princes is located in Paris and hosts Paris Saint-Germain."
+  },
+  {
+    "s": "In Copa América Centenario 2016 · Final, Argentina vs Chile ended 0-0.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Argentina 0-0 Chile ()."
+  },
+  {
+    "s": "Gregor Kobel represented Bulgaria at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Gregor Kobel represented Switzerland."
+  },
+  {
+    "s": "San Mamés is the home stadium of Athletic Club.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "San Mamés is located in Bilbao and hosts Athletic Club."
+  },
+  {
+    "s": "Harry Kane played for Atlético Madrid during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Harry Kane never played for Atlético Madrid in our records."
+  },
+  {
+    "s": "Allan played for Udinese during their career.",
+    "a": true,
+    "cat": "Career Paths",
+    "exp": "Yes — Allan represented Udinese."
+  },
+  {
+    "s": "Myles Lewis-Skelly played for Chelsea during their career.",
+    "a": false,
+    "cat": "Career Paths",
+    "exp": "False — Myles Lewis-Skelly never played for Chelsea in our records."
+  },
+  {
+    "s": "Saitama Stadium 2002 is the home stadium of Urawa Red Diamonds.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Saitama Stadium 2002 is located in Saitama and hosts Urawa Red Diamonds."
+  },
+  {
+    "s": "King Power Stadium is the home stadium of Leicester City.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "King Power Stadium is located in Leicester and hosts Leicester City."
+  },
+  {
+    "s": "Argentina beat France on penalties in the 2022 World Cup final.",
+    "a": true,
+    "cat": "World Cup",
+    "exp": "3-3 after extra time, Argentina won 4-2 on penalties."
+  },
+  {
+    "s": "In UCL 2011–12 · Semi-Final (2nd Leg), Barcelona vs Chelsea ended 2-2.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Barcelona 2-2 Chelsea ()."
+  },
+  {
+    "s": "King Abdullah Sports City is the home stadium of Al-Ittihad / Al-Ahli.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "King Abdullah Sports City is located in Jeddah and hosts Al-Ittihad / Al-Ahli."
+  },
+  {
+    "s": "Timo Werner represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Timo Werner is from Germany."
+  },
+  {
+    "s": "Gareth Bale represented Bosnia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Gareth Bale represented Wales."
+  },
+  {
+    "s": "In UCL 2022–23 · R16 (1st Leg), Liverpool vs Real Madrid ended 1-5.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Liverpool 2-5 Real Madrid ()."
+  },
+  {
+    "s": "City Ground is the home stadium of Nottingham Forest.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "City Ground is located in Nottingham and hosts Nottingham Forest."
+  },
+  {
+    "s": "Jérôme Boateng represented Germany at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Jérôme Boateng is from Germany."
+  },
+  {
+    "s": "In FIFA World Cup 2022 · 3rd Place, Croatia vs Morocco ended 2-1.",
+    "a": true,
+    "cat": "Classic Matches",
+    "exp": "Correct — final score was Croatia 2-1 Morocco ()."
+  },
+  {
+    "s": "In FIFA World Cup 2014 · Group G, Germany vs Portugal ended 3-0.",
+    "a": false,
+    "cat": "Classic Matches",
+    "exp": "The actual score was Germany 4-0 Portugal ()."
+  },
+  {
+    "s": "Dayot Upamecano represented Slovakia at international level.",
+    "a": false,
+    "cat": "Icons & Legends",
+    "exp": "False — Dayot Upamecano represented France."
+  },
+  {
+    "s": "St. Jakob-Park is the home stadium of FC Basel.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "St. Jakob-Park is located in Basel and hosts FC Basel."
+  },
+  {
+    "s": "Dušan Tadić represented Serbia at international level.",
+    "a": true,
+    "cat": "Icons & Legends",
+    "exp": "Yes — Dušan Tadić is from Serbia."
+  },
+  {
+    "s": "AC Milan and Inter Milan share the San Siro stadium.",
+    "a": true,
+    "cat": "Stadiums",
+    "exp": "Officially Stadio Giuseppe Meazza / San Siro."
+  },
+  {
+    "s": "St James' Park is the home stadium of Atlético Madrid.",
+    "a": false,
+    "cat": "Stadiums",
+    "exp": "Actually, St James' Park is the home stadium of Newcastle United."
+  }
+]
