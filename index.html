@@ -914,7 +914,7 @@ function safeImg(u){
   const n=(v,min=0,max=2000,fallback=0)=>{const x=Number(v);return Number.isFinite(x)?Math.min(max,Math.max(min,x)):fallback};
   if(typeof u!=="string"||u.length>200000)return "";
   const s=u.trim();
-  if(/^data:image\\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))return s;
+  if(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))return s;
   try{
     const x=new URL(s);
     if(x.protocol!=="https:"||x.username||x.password)return "";
