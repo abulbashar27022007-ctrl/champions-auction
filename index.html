@@ -909,6 +909,21 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 </main>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Treat profile and database image URLs as untrusted input. */
+function safeImg(u){
+  if(typeof u!=="string"||u.length>200000)return "";
+  const s=u.trim();
+  if(/^data:image\\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))return s;
+  try{
+    const x=new URL(s);
+    if(x.protocol!=="https:"||x.username||x.password)return "";
+    const h=x.hostname.toLowerCase();
+    if(h==="www.thesportsdb.com"||h==="thesportsdb.com"||h.endsWith(".thesportsdb.com")||
+       h==="upload.wikimedia.org"||h==="images.unsplash.com")return x.href;
+  }catch(e){}
+  return "";
+}
+
 let BUDGET=250;
 // 2 GK, 5 DEF, 5 MID, 4 ATT = 16 players
 const SLOTS=16,CAP=[2,5,5,4],LN=["GK","DEF","MID","ATT"],LINE={GK:0,CB:1,LB:1,RB:1,CM:2,CDM:2,CAM:2,ST:3,LW:3,RW:3},MYS=["GOALKEEPER","DEFENDER","MIDFIELDER","ATTACKER"];
@@ -1083,7 +1098,7 @@ function lobby(){
   const p3Tog=(can1||can3)?`<div class="p3-tog">${can1?`<button class="${lpCount===1?"on":""}" data-lpc="1">1 Player</button>`:""}<button class="${lpCount===2?"on":""}" data-lpc="2">2 Players</button>${can3?`<button class="${lpCount===3?"on":""}" data-lpc="3">3 Players</button>`:""}</div>`:"";
   const rndTog=(can1&&lpCount===1)?`<div class="rnd-tog"><button class="${localRounds===10?"on":""}" data-lrc="10">10 Rounds</button><button class="${localRounds===20?"on":""}" data-lrc="20">20 Rounds</button><button class="${localRounds===0?"on":""}" data-lrc="0">∞ Unlimited</button></div>`:"";
   const goLbl=lpCount===1?(localRounds===0?"Play Solo (∞ Unlimited)":`Play Solo (${localRounds} Rounds)`):"Play on this phone";
-  $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1>${p3Tog}${rndTog}<div class="lr${lpCount===3?" p3":""}"${lpCount===1?' style="grid-template-columns:1fr;max-width:220px;margin:10px auto"':""}>${Array.from({length:lpCount},(_,i)=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}${tbModeRow}<p class="note">${sub}</p><button class="mainb big" id="go">${goLbl}</button>${lpCount===1?"":onlineBlock()}`;
+  $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1>${p3Tog}${rndTog}<div class="lr${lpCount===3?" p3":""}"${lpCount===1?' style="grid-template-columns:1fr;max-width:220px;margin:10px auto"':""}>${Array.from({length:lpCount},(_,i)=>`<div class="lp s${i}"><label class="cam">${safeImg(pics[i])?`<img src="${esc(safeImg(pics[i]))}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}${tbModeRow}<p class="note">${sub}</p><button class="mainb big" id="go">${goLbl}</button>${lpCount===1?"":onlineBlock()}`;
 }
 
 function readPic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);{const u=c.toDataURL("image/jpeg",.8);if(i===2)myPic=u;else pics[i]=u}lobby()};im.src=r.result};r.readAsDataURL(f)}
@@ -1191,7 +1206,7 @@ function roomView(){const m=roomMeta||{},rawSt=m.seats||["","",""],st=[rawSt[0]|
  const canStart=ready2&&!blocked3;
  const showBud=mySeat===0&&gameType==="auction";
  const warn3=blocked3?`<p class="note" style="color:#fde047;margin:6px 0">⚠️ ${GTYPE_LABEL[gameType]} is 2-player only. Pick Auction or any of the 12 quiz/guess games to play with 3 players!</p>`:"";
- $("lobby").innerHTML=`<h1>Room <span class="code">${esc(room)}</span></h1>${gameHubHTML(mySeat===0)}<p class="note">Share this link or code with up to 2 friends (2–3 players).</p><div style="display:flex;gap:8px;width:100%;max-width:340px;margin:-2px 0 8px"><button class="mainb" id="sharelink" style="flex:1;padding:10px 8px;font-size:17px">Share Link</button><button class="mainb skip" id="copylink" style="flex:1;padding:10px 8px;font-size:17px;margin-top:0">Copy Link</button></div><div class="lr p3">${[0,1,2].map(i=>`<div class="lp s${i}"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc(st[i]?(names[i]||"P")[0]:"?")}</div>${(st[i]&&(i===mySeat||mySeat===0))?`<input class="ni" data-rname="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name" placeholder="${i===mySeat?"Your name":"Player "+(i+1)}">`:`<div class="nm">${st[i]?esc(names[i]||("Player "+(i+1))):"Open"}</div>`}</div>`).join("")}</div>${warn3}${mySeat===0?`${showBud?`<div class="bl"><label for="rb">Budget per player ($M)</label><input class="ni" id="rb" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:""}<button class="mainb big" id="start" ${canStart?"":"disabled"}>Start ${GTYPE_LABEL[gameType]} (${joined}P)</button>`:`<p class="note">${ready2?"Waiting for host to start "+GTYPE_LABEL[gameType]+" ("+joined+"P)…":"Game: "+GTYPE_LABEL[gameType]}</p>`}<button class="mainb big skip" id="leave">Leave room</button>`}
+ $("lobby").innerHTML=`<h1>Room <span class="code">${esc(room)}</span></h1>${gameHubHTML(mySeat===0)}<p class="note">Share this link or code with up to 2 friends (2–3 players).</p><div style="display:flex;gap:8px;width:100%;max-width:340px;margin:-2px 0 8px"><button class="mainb" id="sharelink" style="flex:1;padding:10px 8px;font-size:17px">Share Link</button><button class="mainb skip" id="copylink" style="flex:1;padding:10px 8px;font-size:17px;margin-top:0">Copy Link</button></div><div class="lr p3">${[0,1,2].map(i=>`<div class="lp s${i}"><div class="cam">${safeImg(pics[i])?`<img src="${esc(safeImg(pics[i]))}" alt="">`:esc(st[i]?(names[i]||"P")[0]:"?")}</div>${(st[i]&&(i===mySeat||mySeat===0))?`<input class="ni" data-rname="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name" placeholder="${i===mySeat?"Your name":"Player "+(i+1)}">`:`<div class="nm">${st[i]?esc(names[i]||("Player "+(i+1))):"Open"}</div>`}</div>`).join("")}</div>${warn3}${mySeat===0?`${showBud?`<div class="bl"><label for="rb">Budget per player ($M)</label><input class="ni" id="rb" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:""}<button class="mainb big" id="start" ${canStart?"":"disabled"}>Start ${GTYPE_LABEL[gameType]} (${joined}P)</button>`:`<p class="note">${ready2?"Waiting for host to start "+GTYPE_LABEL[gameType]+" ("+joined+"P)…":"Game: "+GTYPE_LABEL[gameType]}</p>`}<button class="mainb big skip" id="leave">Leave room</button>`}
 function startOnline(){
   if(!ready)return setStat("Loading players. Try again in a moment.");
   const f=window.FB;BUDGET=Math.min(2000,Math.max(30,budIn||250));
@@ -1199,7 +1214,7 @@ function startOnline(){
   if(!st)return;
   f.set(f.ref(f.db,"rooms/"+room+"/state"),{j:JSON.stringify(st)}).catch(()=>setStat("Could not start. Check your connection."));
 }
-function onlineBlock(){if(!window.FB)return"";return`<div class="online"><h2>Play online</h2><div class="lp s0"><label class="cam">${myPic?`<img src="${myPic}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="2"></label><input class="ni" data-my value="${esc(myName)}" maxlength="12" aria-label="Your name" placeholder="Your name"></div><button class="mainb big" id="create">Create room</button><div class="jr"><input class="ni" id="jc" data-jc maxlength="4" placeholder="Room code" aria-label="Room code" style="text-transform:uppercase"><button class="mainb" id="join">Join</button></div></div>`}
+function onlineBlock(){if(!window.FB)return"";return`<div class="online"><h2>Play online</h2><div class="lp s0"><label class="cam">${safeImg(myPic)?`<img src="${esc(safeImg(myPic))}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="2"></label><input class="ni" data-my value="${esc(myName)}" maxlength="12" aria-label="Your name" placeholder="Your name"></div><button class="mainb big" id="create">Create room</button><div class="jr"><input class="ni" id="jc" data-jc maxlength="4" placeholder="Room code" aria-label="Room code" style="text-transform:uppercase"><button class="mainb" id="join">Join</button></div></div>`}
 async function rejoin(){
   try{
     if(!window.FB)return;
@@ -1239,7 +1254,7 @@ function slotHTML(i){
       const k=ks[t];
       if(k===undefined) cells+=`<span class="slot">${LN[l]}</span>`;
       else if(G.hid.includes(k)) cells+='<span class="slot m">?</span>';
-      else cells+=`<span class="slot f" data-pk="${k}" title="${esc(POOL[k].n)}">${(u=>u?`<img src="${esc(u)}" alt="">`:esc(POOL[k].n[0]))(ensureImg(POOL[k].n))}</span>`;
+      else cells+=`<span class="slot f" data-pk="${k}" title="${esc(POOL[k].n)}">${(u=>safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:esc(POOL[k].n[0]))(ensureImg(POOL[k].n))}</span>`;
     }
     if(l===0) cells="<span></span>"+cells+"<span></span><span></span>";
     else if(l===3) cells=cells+"<span></span>";
@@ -1255,12 +1270,12 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const p2e=$("p2"),b2e=$("b2");if(p2e)p2e.classList.toggle("hide",np<3);if(b2e)b2e.classList.toggle("hide",np<3);
  Array.from({length:np},(_,i)=>i).forEach(i=>{
   $("p"+i).className="side s"+i+(G.lead===i&&G.ph==="bid"?" lead":"");
-  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc((names[i]||("Player "+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
+  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${safeImg(pics[i])?`<img src="${esc(safeImg(pics[i]))}" alt="">`:esc((names[i]||("Player "+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
   $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",G.lead===null?0:1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
  const card=hid?`<div class="shield mys${anim}"><div class="o"></div><div class="i"></div><div class="q">?</div><div class="mt">MYSTERY<br>${MYS[c.l]}</div></div>`
- :`<div class="shield${isIcon(c)?" icon":""}${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div>${isIcon(c)?`<span class="icon-badge">★ ICON</span>`:""}<div class="pos">${c.p}</div><div class="rat">${c.r||""}</div><div class="ph">${(u=>u?`<img src="${esc(u)}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(cleanClub(c.c))}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
+ :`<div class="shield${isIcon(c)?" icon":""}${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div>${isIcon(c)?`<span class="icon-badge">★ ICON</span>`:""}<div class="pos">${c.p}</div><div class="rat">${c.r||""}</div><div class="ph">${(u=>safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(cleanClub(c.c))}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
  let pill,mb;
  if(!sold){pill=G.solo>=0?`<div class="pill p${G.solo}">${esc(names[G.solo].toUpperCase())}: TAKE IT?<small>or skip it</small></div>`:L===null?'<div class="pill n">NO BIDS YET</div>':L===0?`<div class="pill p0">◀◀ ${esc(names[0].toUpperCase())}</div>`:`<div class="pill p1">${esc(names[1].toUpperCase())} ▶▶</div>`;mb=G.solo>=0?"TAKE":L===null?"NO BIDS":"SOLD"}
  else if(G.nb){pill=`<div class="pill g">${G.solo>=0?"SKIPPED":"NOBODY BID"}</div>`;mb="NEXT PLAYER"}
@@ -1431,7 +1446,7 @@ function lineupHTML(i){
     return `<div class="fm-node${isSel?" sel":""}" data-swap="${i},${idx}" style="left:${xp}%;top:${yp}%">
       <span class="fm-pos-tag">${p.p}</span>
       <span class="fm-rat">${p.r||75}</span>
-      <div class="fm-av">${u?`<img src="${esc(u)}" alt="">`:esc(p.n.slice(0,2).toUpperCase())}</div>
+      <div class="fm-av">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:esc(p.n.slice(0,2).toUpperCase())}</div>
       <div class="fm-pname">${esc(p.n.split(" ").pop())}</div>
     </div>`;
   }).join("");
@@ -1439,7 +1454,7 @@ function lineupHTML(i){
     const idx=11+bIdx,p=POOL[k],u=ensureImg(p.n),paid=(G.paid&&G.paid[k])||0;
     const isSel=selSlot&&selSlot.i===i&&selSlot.idx===idx;
     return `<div class="fm-bcard${isSel?" sel":""}" data-swap="${i},${idx}">
-      <div class="fm-av">${u?`<img src="${esc(u)}" alt="">`:esc(p.n.slice(0,2).toUpperCase())}</div>
+      <div class="fm-av">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:esc(p.n.slice(0,2).toUpperCase())}</div>
       <div class="bn">${esc(p.n.split(" ").pop())}</div>
       <div class="bm"><b>${p.r||75}</b> · ${p.p}${paid?` · $${paid}M`:""}</div>
     </div>`;
@@ -1588,7 +1603,7 @@ function hlCardHTML(k,hideRat,cls){
   const ic=isIcon(p);
   return `<div class="hl-card${ic?" icon":""} ${cls||""}">
     ${ic?`<span class="icon-badge">★ ICON</span>`:""}
-    <div class="hl-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
+    <div class="hl-img">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL}</div>
     <div class="hl-name">${esc(p.n)}</div>
     <div class="hl-meta">${esc(p.p)} · ${esc(cleanClub(p.c))}<br>${flag(p.k)} ${esc(p.nat||"")}</div>
     <div class="hl-rat${hideRat?" hid":""}">${hideRat?"?":(p.r||75)}</div>
@@ -1702,7 +1717,7 @@ function renderMV(){
   const _mvWs=rev?G.guesses.map((_,i)=>_mvD[i]===_mvMin?esc(names[i]||("Player "+(i+1))):null).filter(Boolean):[];
   const rNote=rev?(G.guesses.length===1?`Actual: €${real}M (Off by €${_mvD[0]}M)`:(_mvWs.length>1?`Tie: ${_mvWs.join(" & ")} off by €${_mvMin}M (+1 each)`:`${_mvWs[0]} was closer (off by €${_mvMin}M) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(p.n)}'s market value (€M)`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: Guess ${esc(p.n)}'s market value (€M)`);
   const card=`<div class="mv-card${rev?" rev":""}">
-    <div class="mv-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
+    <div class="mv-img">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL}</div>
     <div class="mv-name">${esc(p.n)}</div>
     <div class="mv-meta">${esc(p.p)} · ${esc(cleanClub(p.c))}<br>${flag(p.k)} ${esc(p.nat||"")}</div>
     <div class="mv-ovr">★ ${p.r||75} OVR</div>
@@ -1836,7 +1851,7 @@ function renderStad(){
   const canPick=!rev&&actor>=0&&G.picks[actor]===null;
   const rNote=rev?`${esc(st.n)} is the home of ${esc(st.c)} (${esc(st.city)})`:(mode==="online"?(canPick?`Which club plays at ${esc(st.n)}?`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor])}'s turn: Which club plays here?`);
   const card=`<div class="st-card${rev?" rev":""}">
-    <div class="st-photo" data-simg="${esc(st.w)}">${u?`<img src="${esc(u)}" alt="">`:`<div class="st-ph"><span>🏟️</span>Loading photo…</div>`}</div>
+    <div class="st-photo" data-simg="${esc(st.w)}">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:`<div class="st-ph"><span>🏟️</span>Loading photo…</div>`}</div>
     <div class="st-body">
       <div class="st-name">${esc(st.n)}</div>
       <div class="st-meta">${flag(st.k)} ${rev?esc(st.city)+", ":""}${esc(st.co)} · Built ${st.yr}${rev?`<br>👥 ${fmtCap(st.cap)} seats`:""}</div>
@@ -1931,7 +1946,7 @@ function renderCap(){
   const _cpWs=rev?G.guesses.map((_,i)=>_cpD[i]===_cpMin?esc(names[i]||("Player "+(i+1))):null).filter(Boolean):[];
   const rNote=rev?(G.guesses.length===1?`Actual: ${fmtCap(real)} (Off by ${fmtCap(_cpD[0])})`:(_cpWs.length>1?`Tie: ${_cpWs.join(" & ")} off by ${fmtCap(_cpMin)} (+1 each)`:`${_cpWs[0]} was closer (off by ${fmtCap(_cpMin)}) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(st.n)}'s seating capacity`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: Guess the seating capacity`);
   const card=`<div class="st-card cap${rev?" rev":""}">
-    <div class="st-photo" data-simg="${esc(st.w)}">${u?`<img src="${esc(u)}" alt="">`:`<div class="st-ph"><span>🎟️</span>Loading photo…</div>`}</div>
+    <div class="st-photo" data-simg="${esc(st.w)}">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:`<div class="st-ph"><span>🎟️</span>Loading photo…</div>`}</div>
     <div class="st-body">
       <div class="st-name">${esc(st.n)}</div>
       <div class="st-meta">${esc(st.c)} · ${flag(st.k)} ${esc(st.city)}, ${esc(st.co)}</div>
@@ -2242,7 +2257,7 @@ function renderIcon5(){
     const p=POOL[k],u=ensureImg(p.n);
     return `<button class="dr-opt icon" data-i5="${k}" ${canPick?"":"disabled"}>
       <span class="icon-badge">★ ICON</span>
-      <div class="dr-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
+      <div class="dr-img">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL}</div>
       <div class="dr-nm">${esc(p.n)}</div>
       <div class="dr-meta">${esc(p.p)} · ${esc(cleanClub(p.c))}</div>
       <div class="dr-rt">${p.r}</div>
@@ -2486,7 +2501,7 @@ function renderImp(){
     }
     return `<button class="${cls}" data-imp="${k}" ${canPick?"":"disabled"}>
       ${ic?`<span class="icon-badge">★ ICON</span>`:""}
-      <div class="imp-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
+      <div class="imp-img">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL}</div>
       <div class="imp-nm">${esc(p.n)}</div>
       <div class="imp-tag">${rev?`${esc(p.p)} · ${esc(cleanClub(p.c))} · ${esc(p.nat||"")}`:`Tap if Impostor`}</div>
     </button>`;
@@ -2632,7 +2647,7 @@ function renderDraft(){
     const p=POOL[k],u=ensureImg(p.n);
     const ic=isIcon(p);
     return `<button class="dr-opt${ic?" icon":""}" data-dr="${k}" ${myTurn?"":"disabled"}>
-      <div class="dr-av">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
+      <div class="dr-av">${safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL}</div>
       <div class="dr-info"><div class="dn">${esc(p.n)}${ic?` <span class="icon-badge">★ ICON</span>`:""}</div><div class="dm">${esc(p.p)} · ${esc(cleanClub(p.c))} · ${flag(p.k)} ${esc(p.nat||"")}</div></div>
       <div class="dr-rat">${p.r||75}</div>
     </button>`;
