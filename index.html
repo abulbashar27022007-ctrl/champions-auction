@@ -1051,9 +1051,9 @@ function begin(){
 }
 const genCode=()=>Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
 function enter(code){const f=window.FB;room=code;mode="online";try{localStorage.setItem("room",code)}catch(e){}setStat("");unsub=f.onValue(f.ref(f.db,"rooms/"+code),onRoom)}
-async function createRoom(){const f=window.FB;setStat("Creating room…");try{let code=null;for(let t=0;t<6&&!code;t++){const c=genCode();if(!(await f.get(f.ref(f.db,"rooms/"+c))).exists())code=c}
+async function createRoom(){if(!CID){setStat("Connecting... Please wait.");return}const f=window.FB;setStat("Creating room…");try{let code=null;for(let t=0;t<6&&!code;t++){const c=genCode();if(!(await f.get(f.ref(f.db,"rooms/"+c))).exists())code=c}
  if(!code)return setStat("Try again");await f.set(f.ref(f.db,"rooms/"+code),{meta:{seats:[CID,"",""],names:[myName||"Player 1","Player 2","Player 3"],pics:[myPic||"","",""],gtype:gameType,t:Date.now()}});enter(code)}catch(e){setStat("Could not create the room. Check your Firebase setup.")}}
-async function joinRoom(c){const f=window.FB;c=(c||"").trim().toUpperCase();if(c.length!==4)return setStat("Enter the 4-letter room code");setStat("Joining…");
+async function joinRoom(c){if(!CID){setStat("Connecting... Please wait.");return}const f=window.FB;c=(c||"").trim().toUpperCase();if(c.length!==4)return setStat("Enter the 4-letter room code");setStat("Joining…");
  try{const sn=await f.get(f.ref(f.db,"rooms/"+c));if(!sn.exists())return setStat("Room not found");const m=sn.val().meta||{},seats=[...(m.seats||["","",""])];while(seats.length<3)seats.push("");
   if(seats.indexOf(CID)<0){const open=seats.indexOf("");if(open<0)return setStat("Room is full (max 3 players)");const upd={};upd["seats/"+open]=CID;upd["names/"+open]=myName||("Player "+(open+1));upd["pics/"+open]=myPic||"";await f.update(f.ref(f.db,"rooms/"+c+"/meta"),upd)}enter(c)}catch(e){setStat("Could not join. Check your Firebase setup.")}}
 function leaveRoom(quiet){const f=window.FB;try{if(unsub)unsub()}catch(e){}
