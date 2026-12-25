@@ -1607,9 +1607,10 @@ function renderMV(){
   const rev=G.ph==="mv_rev";
   const actor=mode==="online"?mySeat:G.lturn;
   const canGuess=!rev&&actor>=0&&G.guesses[actor]===null;
-  const d0=rev?Math.abs(G.guesses[0]-real):0,d1=rev?Math.abs(G.guesses[1]-real):0;
-  const w0=rev&&d0<=d1,w1=rev&&d1<=d0;
-  const rNote=rev?(d0===d1?`Exact tie! Both off by €${d0}M (+1 each)`:`${esc(names[d0<d1?0:1])} was closer and wins +1!`):(mode==="online"?(canGuess?`Guess ${esc(p.n)}'s market value (€M)`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor])}'s turn: Guess ${esc(p.n)}'s market value (€M)`);
+  const _mvD=rev?G.guesses.map(g=>Math.abs(g-real)):[];
+  const _mvMin=rev?Math.min(..._mvD):0;
+  const _mvWs=rev?G.guesses.map((_,i)=>_mvD[i]===_mvMin?esc(names[i]||("P"+(i+1))):null).filter(Boolean):[];
+  const rNote=rev?(G.guesses.length===1?`Actual: €${real}M (Off by €${_mvD[0]}M)`:(_mvWs.length>1?`Tie: ${_mvWs.join(" & ")} off by €${_mvMin}M (+1 each)`:`${_mvWs[0]} was closer (off by €${_mvMin}M) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(p.n)}'s market value (€M)`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("P"+(actor+1)))}'s turn: Guess ${esc(p.n)}'s market value (€M)`);
   const card=`<div class="mv-card${rev?" rev":""}">
     <div class="mv-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
     <div class="mv-name">${esc(p.n)}</div>
@@ -1624,8 +1625,7 @@ function renderMV(){
       <div class="hl-status">${rNote}</div>
       <button class="mainb big" id="mvNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Round →"}</button>`
     :`<div class="hl-pbar">
-        <div class="${G.guesses[0]!==null?"hl-pill ok":"hl-pill"}">${esc(names[0])}: ${G.guesses[0]!==null?"Locked ✓":"Guessing…"}</div>
-        <div class="${G.guesses[1]!==null?"hl-pill ok":"hl-pill"}">${esc(names[1])}: ${G.guesses[1]!==null?"Locked ✓":"Guessing…"}</div>
+        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
       </div>
       <div class="hl-status">${rNote}</div>
       ${canGuess?`<div class="mv-form">
@@ -1836,9 +1836,10 @@ function renderCap(){
   const rev=G.ph==="cp_rev";
   const actor=mode==="online"?mySeat:G.lturn;
   const canGuess=!rev&&actor>=0&&G.guesses[actor]===null;
-  const d0=rev?Math.abs(G.guesses[0]-real):0,d1=rev?Math.abs(G.guesses[1]-real):0;
-  const w0=rev&&d0<=d1,w1=rev&&d1<=d0;
-  const rNote=rev?(d0===d1?`Exact tie! Both off by ${fmtCap(d0)} (+1 each)`:`${esc(names[d0<d1?0:1])} was closer and wins +1!`):(mode==="online"?(canGuess?`Guess ${esc(st.n)}'s seating capacity`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor])}'s turn: Guess the seating capacity`);
+  const _cpD=rev?G.guesses.map(g=>Math.abs(g-real)):[];
+  const _cpMin=rev?Math.min(..._cpD):0;
+  const _cpWs=rev?G.guesses.map((_,i)=>_cpD[i]===_cpMin?esc(names[i]||("P"+(i+1))):null).filter(Boolean):[];
+  const rNote=rev?(G.guesses.length===1?`Actual: ${fmtCap(real)} (Off by ${fmtCap(_cpD[0])})`:(_cpWs.length>1?`Tie: ${_cpWs.join(" & ")} off by ${fmtCap(_cpMin)} (+1 each)`:`${_cpWs[0]} was closer (off by ${fmtCap(_cpMin)}) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(st.n)}'s seating capacity`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("P"+(actor+1)))}'s turn: Guess the seating capacity`);
   const card=`<div class="st-card cap${rev?" rev":""}">
     <div class="st-photo" data-simg="${esc(st.w)}">${u?`<img src="${esc(u)}" alt="">`:`<div class="st-ph"><span>🎟️</span>Loading photo…</div>`}</div>
     <div class="st-body">
@@ -1855,8 +1856,7 @@ function renderCap(){
       <div class="hl-status">${rNote}</div>
       <button class="mainb big" id="cpNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Stadium →"}</button>`
     :`<div class="hl-pbar">
-        <div class="${G.guesses[0]!==null?"hl-pill ok":"hl-pill"}">${esc(names[0])}: ${G.guesses[0]!==null?"Locked ✓":"Guessing…"}</div>
-        <div class="${G.guesses[1]!==null?"hl-pill ok":"hl-pill"}">${esc(names[1])}: ${G.guesses[1]!==null?"Locked ✓":"Guessing…"}</div>
+        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
       </div>
       <div class="hl-status">${rNote}</div>
       ${canGuess?`<div class="mv-form">
@@ -1987,8 +1987,7 @@ function renderScore(){
     const canPen=actor>=0&&G.penElig[actor]&&G.penGuess[actor]===null;
     const pStatus=(i)=>!G.penElig[i]?"No bonus":(G.penGuess[i]!==null?"Locked ✓":"Guessing…");
     bottom=`<div class="hl-pbar">
-        <div class="${G.penElig[0]&&G.penGuess[0]!==null?"hl-pill ok":"hl-pill"}">${esc(names[0])}: ${pStatus(0)}</div>
-        <div class="${G.penElig[1]&&G.penGuess[1]!==null?"hl-pill ok":"hl-pill"}">${esc(names[1])}: ${pStatus(1)}</div>
+        ${G.penElig.map((elg,idx)=>`<div class="${elg&&G.penGuess[idx]!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${pStatus(idx)}</div>`).join("")}
       </div>
       <div class="hl-status">${canPen?esc(names[actor])+"'s BONUS: Guess the exact penalty score!":"Waiting for penalty shootout guess…"}</div>
       ${canPen?`<div class="sc-pick-row">
@@ -2005,22 +2004,18 @@ function renderScore(){
       <div class="sc-rule">Exact Penalty Shootout Score: <b>+2 Bonus Points</b></div>
       <button class="mainb big" id="scPenLock">Lock Penalties</button>`:""}`;
   }else if(rev){
-    const r0=scorePts(G.guesses[0][0],G.guesses[0][1],m.sh,m.sa);
-    const r1=scorePts(G.guesses[1][0],G.guesses[1][1],m.sh,m.sa);
     const pTxt=(i)=>G.penElig[i]&&G.penGuess[i]?` · Pens: ${G.penGuess[i][0]}-${G.penGuess[i][1]} ${G.penBonus[i]?"(+2!)":"(+0)"}`:"";
-    bottom=`<div class="mv-rev-grid">
-        <div class="mv-rev-card ${r0.pts>0||G.penBonus[0]>0?"win":"lose"}"><div class="mv-rev-nm">${esc(names[0])}</div><div class="mv-rev-g">${G.guesses[0][0]} - ${G.guesses[0][1]}</div><div class="mv-rev-d">${r0.lbl}${pTxt(0)}</div></div>
-        <div class="mv-rev-card ${r1.pts>0||G.penBonus[1]>0?"win":"lose"}"><div class="mv-rev-nm">${esc(names[1])}</div><div class="mv-rev-g">${G.guesses[1][0]} - ${G.guesses[1][1]}</div><div class="mv-rev-d">${r1.lbl}${pTxt(1)}</div></div>
+    bottom=`<div class="mv-rev-grid${G.guesses.length>2?" p3":""}">
+        ${G.guesses.map((gv,idx)=>{const rr=scorePts(gv[0],gv[1],m.sh,m.sa);return `<div class="mv-rev-card ${rr.pts>0||(G.penBonus[idx]||0)>0?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("P"+(idx+1)))}</div><div class="mv-rev-g">${gv[0]} - ${gv[1]}</div><div class="mv-rev-d">${rr.lbl}${pTxt(idx)}</div></div>`}).join("")}
       </div>
       <div class="hl-status">Score: <b>${esc(m.h)} ${m.sh}–${m.sa} ${esc(m.a)}</b>${hasPens(m)?` (${m.ph}–${m.pa} pens)`:""}</div>
       <button class="mainb big" id="scNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Match →"}</button>`;
   }else{
     const canGuess=actor>=0&&G.guesses[actor]===null;
     bottom=`<div class="hl-pbar">
-        <div class="${G.guesses[0]!==null?"hl-pill ok":"hl-pill"}">${esc(names[0])}: ${G.guesses[0]!==null?"Locked ✓":"Guessing…"}</div>
-        <div class="${G.guesses[1]!==null?"hl-pill ok":"hl-pill"}">${esc(names[1])}: ${G.guesses[1]!==null?"Locked ✓":"Guessing…"}</div>
+        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
       </div>
-      <div class="hl-status">${mode==="online"?(canGuess?"Predict the final scoreline!":"Locked in! Waiting for "+esc(names[1-mySeat])+"…"):esc(names[actor])+"'s turn: Predict the scoreline"}</div>
+      <div class="hl-status">${mode==="online"?(canGuess?"Predict the final scoreline!":"Locked in! Waiting for other player(s)…"):esc(names[actor]||("P"+(actor+1)))+"'s turn: Predict the scoreline"}</div>
       ${canGuess?`<div class="sc-pick-row">
         <div class="sc-step">
           <div class="sc-step-lbl">${esc(m.h)}</div>
@@ -2406,10 +2401,9 @@ function renderImp(){
       <div class="imp-tag">${rev?`${esc(p.p)} · ${esc(cleanClub(p.c))} · ${esc(p.nat||"")}`:`Tap if Impostor`}</div>
     </button>`;
   }).join("")}</div>`;
-  const rNote=rev?`🕵️ Impostor: <b>${esc(POOL[rd.imp].n)}</b> (Other 3 share <b>${esc(rd.link)}</b>)`:(mode==="online"?(canPick?"3 share a secret link — spot the Impostor!":"Locked in! Waiting for "+esc(names[1-mySeat])+"…"):`${esc(names[actor])}'s turn: Who is the odd one out?`);
+  const rNote=rev?`🕵️ Impostor: <b>${esc(POOL[rd.imp].n)}</b> (Other 3 share <b>${esc(rd.link)}</b>)`:(mode==="online"?(canPick?"3 share a secret link — spot the Impostor!":"Locked in! Waiting for other player(s)…"):`${esc(names[actor]||("P"+(actor+1)))}'s turn: Who is the odd one out?`);
   const pbar=`<div class="hl-pbar">
-    <div class="${rev?(G.picks[0]===rd.imp?"hl-pill ok":"hl-pill bad"):(G.picks[0]!==null?"hl-pill ok":"hl-pill")}">${esc(names[0])}: ${rev?(G.picks[0]===rd.imp?"Got it ✓":"Missed ✗"):(G.picks[0]!==null?"Locked ✓":"Picking…")}</div>
-    <div class="${rev?(G.picks[1]===rd.imp?"hl-pill ok":"hl-pill bad"):(G.picks[1]!==null?"hl-pill ok":"hl-pill")}">${esc(names[1])}: ${rev?(G.picks[1]===rd.imp?"Got it ✓":"Missed ✗"):(G.picks[1]!==null?"Locked ✓":"Picking…")}</div>
+    ${G.picks.map((pk,idx)=>`<div class="${rev?(pk===rd.imp?"hl-pill ok":"hl-pill bad"):(pk!==null?"hl-pill ok":"hl-pill")}">${esc(names[idx]||("P"+(idx+1)))}: ${rev?(pk===rd.imp?"Got it ✓":"Missed ✗"):(pk!==null?"Locked ✓":"Picking…")}</div>`).join("")}
   </div>`;
   el.innerHTML=`<div class="mv-wrap">${top}${sc}<div class="hl-status">${rNote}</div>${grid}${pbar}${rev?`<button class="mainb big" id="imNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Round →"}</button>`:""}</div>`;
 }
@@ -2452,7 +2446,7 @@ function renderHL(){
       ${hlCardHTML(a,false,"")}
       ${hlCardHTML(b,!rev,cardBCls)}
     </div>
-    <div class="hl-pbar"><div class="${pCls(0)}">${pTxt(0)}</div><div class="${pCls(1)}">${pTxt(1)}</div></div>
+    <div class="hl-pbar">${G.picks.map((_,idx)=>`<div class="${pCls(idx)}">${pTxt(idx)}</div>`).join("")}</div>
     <div class="hl-status">${turnNote}</div>
     ${rev?`<button class="mainb big" id="hlNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Round →"}</button>`
       :`<div class="hl-btns">
