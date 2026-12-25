@@ -87,8 +87,36 @@ if not players:
     print("No players fetched; keeping any existing players.json")
     sys.exit(0)
 
+# Preserve manually maintained game data when refreshing the player list.
+# Match by normalized player name so a fetch does not erase ratings or market values.
+try:
+    with open("players.json", "r", encoding="utf-8") as f:
+        existing_players = json.load(f)
+    if not isinstance(existing_players, list):
+        existing_players = []
+except (FileNotFoundError, json.JSONDecodeError, OSError):
+    existing_players = []
+
+def player_key(name):
+    return " ".join(str(name or "").casefold().split())
+
+existing_by_name = {
+    player_key(p.get("n")): p
+    for p in existing_players
+    if isinstance(p, dict) and player_key(p.get("n"))
+}
+
+preserved = 0
+for player in players:
+    previous = existing_by_name.get(player_key(player.get("n")), {})
+    for field in ("r", "v"):
+        if field in previous and previous[field] is not None:
+            player[field] = previous[field]
+            preserved += 1
+
 with open("players.json", "w", encoding="utf-8") as f:
     json.dump(players, f, ensure_ascii=False, indent=0)
-print(f"\nSaved {len(players)} players to players.json")
+print(f"\\nSaved {len(players)} players to players.json")
+print(f"Preserved {preserved} existing rating/market-value fields by player name.")
 if len(players) < 500:
     print("Fewer than 500: add more clubs to CLUBS or raise PER_CLUB.")
