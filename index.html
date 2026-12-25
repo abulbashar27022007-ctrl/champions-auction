@@ -1141,9 +1141,9 @@ function next(){let j=G.i+1;const np=G.np||G.bud.length||2;const el=j=>Array.fro
  draw()}
 function sell(){const k=G.q[G.i],l=G.lead;if(l===null||l===undefined)return;G.bud[l]-=G.price;G.spent[l]+=G.price;G.sq[l].push(k);if(!G.paid)G.paid={};G.paid[k]=G.price;if(G.mys)G.hid.push(k)}
 function auctionActive(i){return (G.auctionPlayers||[]).includes(i)&&!(G.folded||[]).includes(i)}
-function nextAuctionTurn(after){const np=G.np||G.bud.length||2;for(let step=1;step<=np;step++){const i=(after+step)%np;if(!auctionActive(i)||i===G.lead)continue;if(G.lead===null&&(G.passed||[]).includes(i))continue;return i}return -1}
+function nextAuctionTurn(after){const np=G.np||G.bud.length||2;for(let step=1;step<=np;step++){const i=(after+step)%np;if(!auctionActive(i)||i===G.lead)continue;if(G.lead===null&&(G.passed||[]).includes(i))continue;if(need(i,POOL[G.q[G.i]].l)<=0||maxBid(i)<G.price+(G.lead===null?0:1))continue;return i}return -1}
 function closeAuction(unsold){if(unsold)G.nb=true;else sell();G.ph="sold";G.dl=0;draw();return true}
-function placeBid(i,value){if(G.ph!=="bid"||G.solo>=0||i!==G.turn||!auctionActive(i)||!Number.isFinite(value)||value>maxBid(i))return false;G.price=value;G.lead=i;G.passed=[];const n=nextAuctionTurn(i);if(n<0)return closeAuction(false);G.turn=n;G.dl=0;draw();return true}
+function placeBid(i,value){if(G.ph!=="bid"||G.solo>=0||i!==G.turn||!auctionActive(i)||!Number.isFinite(value)||value<(G.lead===null?G.price:G.price+1)||value>maxBid(i))return false;G.price=value;G.lead=i;G.passed=[];const n=nextAuctionTurn(i);if(n<0)return closeAuction(false);G.turn=n;G.dl=0;draw();return true}
 function auctionAction(){if(G.ph!=="bid"||G.solo>=0||G.turn===undefined)return false;const i=G.turn;if(mode==="online"&&i!==mySeat)return false;if(!auctionActive(i))return false;
  if(G.lead===null){if(!G.passed.includes(i))G.passed.push(i);const n=nextAuctionTurn(i);if(n<0)return closeAuction(true);G.turn=n;draw();return true}
  if(i===G.lead)return false;if(!G.folded.includes(i))G.folded.push(i);const n=nextAuctionTurn(i);if(n<0)return closeAuction(false);G.turn=n;draw();return true}
@@ -1188,10 +1188,10 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const fn=G.solo>=0&&!sold?`<div class="fnote">Only ${esc(names[G.solo])} still needs a ${LN[c.l]}. Take it or skip it.</div>`:"",left=Math.max(0,G.dl-now()),
  tm=sold?"":`<div class="tmr" style="${L===null?"visibility:hidden":""}"><i id="tbar" style="width:${left/100}%"></i></div><div class="tnum" id="tnum">${L===null?"&nbsp;":Math.ceil(left/1000)}</div>`;
  const priceHTML=(G.nb&&sold)?"":`<div class="price">${G.price}M</div>`;
- const turnHTML=!sold&&G.solo<0?'<div class="fnote">TURN: '+esc(names[G.turn]||("Player "+(G.turn+1)))+'</div><button class="mainb" id="turnb" '+(mine(G.turn)?"":"disabled")+">'+(G.lead===null?"PASS":"FOLD")+"</button>":"";
+ const turnHTML=!sold&&G.solo<0?'<div class="fnote">TURN: '+esc(names[G.turn]||("Player "+(G.turn+1)))+'</div><button class="mainb" id="turnb" '+(mine(G.turn)?"":"disabled")+'>'+(G.lead===null?"PASS":"FOLD")+'</button>':"";
  const showMain=sold||G.solo>=0;
- $("ctr").innerHTML=card+priceHTML+pill+fn+tm+turnHTML+(showMain?`<button class="mainb" id="mainb" ${canMain()?"":"disabled"}>${mb}</button>${G.solo>=0&&!sold?'<button class="mainb skip" id="skipb" '+(canMain()?"":"disabled")+'>SKIP</button>':""}`}
-
+ $("ctr").innerHTML=card+priceHTML+pill+fn+tm+turnHTML+(showMain?`<button class="mainb" id="mainb" ${canMain()?"":"disabled"}>${mb}</button>${G.solo>=0&&!sold?'<button class="mainb skip" id="skipb" '+(canMain()?"":"disabled")+' >SKIP</button>':""}`:"")}
+ 
 // Build best default 16-player ordering for a given formation (first 11 starters, last 5 bench)
 function autoOrder(i,formName){
   const f=FORM_DEFS[formName]||FORM_DEFS["4-3-3"];
