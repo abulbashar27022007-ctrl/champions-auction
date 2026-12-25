@@ -938,7 +938,7 @@ function scoreBarHTML(scores){
   const n=scores.length;
   if(n===1)return `<div class="hl-score p1"><div class="hl-sc s0"><span class="nm">${esc(names[0]||"Player 1")}${G&&G.unlim?" · ∞":""}</span><span class="pts">${scores[0]} pts</span></div></div>`;
   if(n===2)return `<div class="hl-score"><div class="hl-sc s0"><span class="nm">${esc(names[0])}</span><span class="pts">${scores[0]}</span></div><span style="font-family:'Barlow Condensed';font-weight:900;font-size:20px;color:#6b82d6">VS</span><div class="hl-sc s1"><span class="nm">${esc(names[1])}</span><span class="pts">${scores[1]}</span></div></div>`;
-  return `<div class="hl-score p3">${scores.map((s,i)=>`<div class="hl-sc s${i}"><span class="nm">${esc(names[i]||("P"+(i+1)))}</span><span class="pts">${s}</span></div>`).join("")}</div>`;
+  return `<div class="hl-score p3">${scores.map((s,i)=>`<div class="hl-sc s${i}"><span class="nm">${esc(names[i]||("Player "+(i+1)))}</span><span class="pts">${s}</span></div>`).join("")}</div>`;
 }
 function winBannerText(scores){
   if(scores.length===1)return `SOLO SCORE: ${scores[0]} PTS${G&&G.rnd!==undefined?` (${G.unlim?G.rnd+1:G.total} rounds)`:""}!`;
@@ -950,7 +950,7 @@ function winBannerText(scores){
 }
 function resGridCls(n){return n>2?"shc-res p3":"shc-res"}
 function waitChipsHTML(arr){
-  return `<div class="${resGridCls(arr.length)}">${arr.map((v,i)=>`<div class="shc-box ${v!==null?"ok":""}"><b>${esc(names[i]||("P"+(i+1)))}</b><br>${v!==null?"Locked ✓":"Guessing…"}</div>`).join("")}</div>`;
+  return `<div class="${resGridCls(arr.length)}">${arr.map((v,i)=>`<div class="shc-box ${v!==null?"ok":""}"><b>${esc(names[i]||("Player "+(i+1)))}</b><br>${v!==null?"Locked ✓":"Guessing…"}</div>`).join("")}</div>`;
 }
 const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value",stad:"Stadium Guess",cap:"Capacity Guess",score:"Scoreline Guess",icon5:"Icon 5-a-Side",ttt:"Tic-Tac-Toe",imp:"Impostor",cp:"Career Path",trb:"Trophy Battle",gc:"Goals & Caps",shc:"Shared Clubs",triv:"Trivia Quiz",tf:"True / False",md:"Money Drop",b2b:"Box2Box Grid",tb:"TenaBall / GoalLess"};
 function gameHubHTML(enabled){
@@ -1167,7 +1167,7 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const p2e=$("p2"),b2e=$("b2");if(p2e)p2e.classList.toggle("hide",np<3);if(b2e)b2e.classList.toggle("hide",np<3);
  Array.from({length:np},(_,i)=>i).forEach(i=>{
   $("p"+i).className="side s"+i+(G.lead===i&&G.ph==="bid"?" lead":"");
-  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc((names[i]||("P"+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
+  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:esc((names[i]||("Player "+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
   $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",G.lead===null?0:1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
@@ -1423,12 +1423,12 @@ function simHTML(){
   if(G.res&&G.res.tri){
     const r=G.res;
     return `<div class="sim-box">
-      <h1 style="margin:2px 0 8px;font-size:28px">🏆 ${esc(names[r.champ]||("P"+(r.champ+1)))} wins the Tri-League!</h1>
+      <h1 style="margin:2px 0 8px;font-size:28px">🏆 ${esc(names[r.champ]||("Player "+(r.champ+1)))} wins the Tri-League!</h1>
       <table class="tri-tbl">
         <tr><th style="text-align:left">Team</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>PTS</th></tr>
-        ${r.table.map((row,idx)=>`<tr class="${idx===0?"ch":""}"><td class="tnm">${idx===0?"👑 ":""}${esc(names[row.i]||("P"+(row.i+1)))} <small style="color:#93a7eb">(${row.ovr})</small></td><td>${row.mp}</td><td>${row.w}</td><td>${row.d}</td><td>${row.l}</td><td>${row.gf-row.ga>0?"+":""}${row.gf-row.ga}</td><td><b>${row.pts}</b></td></tr>`).join("")}
+        ${r.table.map((row,idx)=>`<tr class="${idx===0?"ch":""}"><td class="tnm">${idx===0?"👑 ":""}${esc(names[row.i]||("Player "+(row.i+1)))} <small style="color:#93a7eb">(${row.ovr})</small></td><td>${row.mp}</td><td>${row.w}</td><td>${row.d}</td><td>${row.l}</td><td>${row.gf-row.ga>0?"+":""}${row.gf-row.ga}</td><td><b>${row.pts}</b></td></tr>`).join("")}
       </table>
-      ${r.matches.map(m=>`<div class="tri-match"><span>${esc(names[m.a]||("P"+(m.a+1)))}</span><span style="color:#fde047">${m.ga} - ${m.gb}</span><span>${esc(names[m.b]||("P"+(m.b+1)))}</span></div>`).join("")}
+      ${r.matches.map(m=>`<div class="tri-match"><span>${esc(names[m.a]||("Player "+(m.a+1)))}</span><span style="color:#fde047">${m.ga} - ${m.gb}</span><span>${esc(names[m.b]||("Player "+(m.b+1)))}</span></div>`).join("")}
       <button class="mainb big" id="simAgain" style="margin-top:12px">🔄 Re-Sim League</button>
     </div>`;
   }
@@ -1609,8 +1609,8 @@ function renderMV(){
   const canGuess=!rev&&actor>=0&&G.guesses[actor]===null;
   const _mvD=rev?G.guesses.map(g=>Math.abs(g-real)):[];
   const _mvMin=rev?Math.min(..._mvD):0;
-  const _mvWs=rev?G.guesses.map((_,i)=>_mvD[i]===_mvMin?esc(names[i]||("P"+(i+1))):null).filter(Boolean):[];
-  const rNote=rev?(G.guesses.length===1?`Actual: €${real}M (Off by €${_mvD[0]}M)`:(_mvWs.length>1?`Tie: ${_mvWs.join(" & ")} off by €${_mvMin}M (+1 each)`:`${_mvWs[0]} was closer (off by €${_mvMin}M) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(p.n)}'s market value (€M)`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("P"+(actor+1)))}'s turn: Guess ${esc(p.n)}'s market value (€M)`);
+  const _mvWs=rev?G.guesses.map((_,i)=>_mvD[i]===_mvMin?esc(names[i]||("Player "+(i+1))):null).filter(Boolean):[];
+  const rNote=rev?(G.guesses.length===1?`Actual: €${real}M (Off by €${_mvD[0]}M)`:(_mvWs.length>1?`Tie: ${_mvWs.join(" & ")} off by €${_mvMin}M (+1 each)`:`${_mvWs[0]} was closer (off by €${_mvMin}M) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(p.n)}'s market value (€M)`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: Guess ${esc(p.n)}'s market value (€M)`);
   const card=`<div class="mv-card${rev?" rev":""}">
     <div class="mv-img">${u?`<img src="${esc(u)}" alt="">`:SIL}</div>
     <div class="mv-name">${esc(p.n)}</div>
@@ -1620,12 +1620,12 @@ function renderMV(){
   </div>`;
   const bottom=rev
     ?`<div class="mv-rev-grid${G.guesses.length>2?" p3":""}">
-        ${G.guesses.map((gv,idx)=>{const d=Math.abs(gv-real),mn=Math.min(...G.guesses.map(x=>Math.abs(x-real))),w=d===mn;return `<div class="mv-rev-card ${w?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("P"+(idx+1)))}</div><div class="mv-rev-g">€${gv}M</div><div class="mv-rev-d">${d===0?"EXACT! 🎯":`Off by €${d}M`}${w?" · +1":""}</div></div>`}).join("")}
+        ${G.guesses.map((gv,idx)=>{const d=Math.abs(gv-real),mn=Math.min(...G.guesses.map(x=>Math.abs(x-real))),w=d===mn;return `<div class="mv-rev-card ${w?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("Player "+(idx+1)))}</div><div class="mv-rev-g">€${gv}M</div><div class="mv-rev-d">${d===0?"EXACT! 🎯":`Off by €${d}M`}${w?" · +1":""}</div></div>`}).join("")}
       </div>
       <div class="hl-status">${rNote}</div>
       <button class="mainb big" id="mvNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Round →"}</button>`
     :`<div class="hl-pbar">
-        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
+        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("Player "+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
       </div>
       <div class="hl-status">${rNote}</div>
       ${canGuess?`<div class="mv-form">
@@ -1778,7 +1778,7 @@ function renderStad(){
   const pbar=`<div class="hl-pbar">${G.picks.map((pk,idx)=>{
     const ok=rev&&normAns(pk)===normAns(st.c);
     const pts=(G.ptsWon&&G.ptsWon[idx])||1;
-    return `<div class="${rev?(ok?"hl-pill ok":"hl-pill bad"):(pk!==null?"hl-pill ok":"hl-pill")}">${esc(names[idx]||("P"+(idx+1)))}: ${rev?(ok?`+${pts}${pts===2?" ⚡":""}`:"Wrong ✗"):(pk!==null?"Locked ✓":"Picking…")}</div>`;
+    return `<div class="${rev?(ok?"hl-pill ok":"hl-pill bad"):(pk!==null?"hl-pill ok":"hl-pill")}">${esc(names[idx]||("Player "+(idx+1)))}: ${rev?(ok?`+${pts}${pts===2?" ⚡":""}`:"Wrong ✗"):(pk!==null?"Locked ✓":"Picking…")}</div>`;
   }).join("")}</div>`;
   el.innerHTML=`<div class="mv-wrap">${top}${sc}${card}${pbar}<div class="hl-status">${rNote}</div>${ctrlStad}${rev?`<button class="mainb big" id="stNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Stadium →"}</button>`:""}</div>`;
   if(!rev&&canPick&&!showOpts)renderStadDD();
@@ -1838,8 +1838,8 @@ function renderCap(){
   const canGuess=!rev&&actor>=0&&G.guesses[actor]===null;
   const _cpD=rev?G.guesses.map(g=>Math.abs(g-real)):[];
   const _cpMin=rev?Math.min(..._cpD):0;
-  const _cpWs=rev?G.guesses.map((_,i)=>_cpD[i]===_cpMin?esc(names[i]||("P"+(i+1))):null).filter(Boolean):[];
-  const rNote=rev?(G.guesses.length===1?`Actual: ${fmtCap(real)} (Off by ${fmtCap(_cpD[0])})`:(_cpWs.length>1?`Tie: ${_cpWs.join(" & ")} off by ${fmtCap(_cpMin)} (+1 each)`:`${_cpWs[0]} was closer (off by ${fmtCap(_cpMin)}) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(st.n)}'s seating capacity`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("P"+(actor+1)))}'s turn: Guess the seating capacity`);
+  const _cpWs=rev?G.guesses.map((_,i)=>_cpD[i]===_cpMin?esc(names[i]||("Player "+(i+1))):null).filter(Boolean):[];
+  const rNote=rev?(G.guesses.length===1?`Actual: ${fmtCap(real)} (Off by ${fmtCap(_cpD[0])})`:(_cpWs.length>1?`Tie: ${_cpWs.join(" & ")} off by ${fmtCap(_cpMin)} (+1 each)`:`${_cpWs[0]} was closer (off by ${fmtCap(_cpMin)}) and wins +1!`)):(mode==="online"?(canGuess?`Guess ${esc(st.n)}'s seating capacity`:`Locked in! Waiting for other player(s)…`):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: Guess the seating capacity`);
   const card=`<div class="st-card cap${rev?" rev":""}">
     <div class="st-photo" data-simg="${esc(st.w)}">${u?`<img src="${esc(u)}" alt="">`:`<div class="st-ph"><span>🎟️</span>Loading photo…</div>`}</div>
     <div class="st-body">
@@ -1851,12 +1851,12 @@ function renderCap(){
   </div>`;
   const bottom=rev
     ?`<div class="mv-rev-grid${G.guesses.length>2?" p3":""}">
-        ${G.guesses.map((gv,idx)=>{const d=Math.abs(gv-real),mn=Math.min(...G.guesses.map(x=>Math.abs(x-real))),w=d===mn;return `<div class="mv-rev-card ${w?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("P"+(idx+1)))}</div><div class="mv-rev-g">${fmtCap(gv)}</div><div class="mv-rev-d">${d===0?"EXACT! 🎯":`Off by ${fmtCap(d)}`}${w?" · +1":""}</div></div>`}).join("")}
+        ${G.guesses.map((gv,idx)=>{const d=Math.abs(gv-real),mn=Math.min(...G.guesses.map(x=>Math.abs(x-real))),w=d===mn;return `<div class="mv-rev-card ${w?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("Player "+(idx+1)))}</div><div class="mv-rev-g">${fmtCap(gv)}</div><div class="mv-rev-d">${d===0?"EXACT! 🎯":`Off by ${fmtCap(d)}`}${w?" · +1":""}</div></div>`}).join("")}
       </div>
       <div class="hl-status">${rNote}</div>
       <button class="mainb big" id="cpNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Stadium →"}</button>`
     :`<div class="hl-pbar">
-        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
+        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("Player "+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
       </div>
       <div class="hl-status">${rNote}</div>
       ${canGuess?`<div class="mv-form">
@@ -1987,7 +1987,7 @@ function renderScore(){
     const canPen=actor>=0&&G.penElig[actor]&&G.penGuess[actor]===null;
     const pStatus=(i)=>!G.penElig[i]?"No bonus":(G.penGuess[i]!==null?"Locked ✓":"Guessing…");
     bottom=`<div class="hl-pbar">
-        ${G.penElig.map((elg,idx)=>`<div class="${elg&&G.penGuess[idx]!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${pStatus(idx)}</div>`).join("")}
+        ${G.penElig.map((elg,idx)=>`<div class="${elg&&G.penGuess[idx]!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("Player "+(idx+1)))}: ${pStatus(idx)}</div>`).join("")}
       </div>
       <div class="hl-status">${canPen?esc(names[actor])+"'s BONUS: Guess the exact penalty score!":"Waiting for penalty shootout guess…"}</div>
       ${canPen?`<div class="sc-pick-row">
@@ -2006,16 +2006,16 @@ function renderScore(){
   }else if(rev){
     const pTxt=(i)=>G.penElig[i]&&G.penGuess[i]?` · Pens: ${G.penGuess[i][0]}-${G.penGuess[i][1]} ${G.penBonus[i]?"(+2!)":"(+0)"}`:"";
     bottom=`<div class="mv-rev-grid${G.guesses.length>2?" p3":""}">
-        ${G.guesses.map((gv,idx)=>{const rr=scorePts(gv[0],gv[1],m.sh,m.sa);return `<div class="mv-rev-card ${rr.pts>0||(G.penBonus[idx]||0)>0?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("P"+(idx+1)))}</div><div class="mv-rev-g">${gv[0]} - ${gv[1]}</div><div class="mv-rev-d">${rr.lbl}${pTxt(idx)}</div></div>`}).join("")}
+        ${G.guesses.map((gv,idx)=>{const rr=scorePts(gv[0],gv[1],m.sh,m.sa);return `<div class="mv-rev-card ${rr.pts>0||(G.penBonus[idx]||0)>0?"win":"lose"}"><div class="mv-rev-nm">${esc(names[idx]||("Player "+(idx+1)))}</div><div class="mv-rev-g">${gv[0]} - ${gv[1]}</div><div class="mv-rev-d">${rr.lbl}${pTxt(idx)}</div></div>`}).join("")}
       </div>
       <div class="hl-status">Score: <b>${esc(m.h)} ${m.sh}–${m.sa} ${esc(m.a)}</b>${hasPens(m)?` (${m.ph}–${m.pa} pens)`:""}</div>
       <button class="mainb big" id="scNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Match →"}</button>`;
   }else{
     const canGuess=actor>=0&&G.guesses[actor]===null;
     bottom=`<div class="hl-pbar">
-        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("P"+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
+        ${G.guesses.map((gv,idx)=>`<div class="${gv!==null?"hl-pill ok":"hl-pill"}">${esc(names[idx]||("Player "+(idx+1)))}: ${gv!==null?"Locked ✓":"Guessing…"}</div>`).join("")}
       </div>
-      <div class="hl-status">${mode==="online"?(canGuess?"Predict the final scoreline!":"Locked in! Waiting for other player(s)…"):esc(names[actor]||("P"+(actor+1)))+"'s turn: Predict the scoreline"}</div>
+      <div class="hl-status">${mode==="online"?(canGuess?"Predict the final scoreline!":"Locked in! Waiting for other player(s)…"):esc(names[actor]||("Player "+(actor+1)))+"'s turn: Predict the scoreline"}</div>
       ${canGuess?`<div class="sc-pick-row">
         <div class="sc-step">
           <div class="sc-step-lbl">${esc(m.h)}</div>
@@ -2401,9 +2401,9 @@ function renderImp(){
       <div class="imp-tag">${rev?`${esc(p.p)} · ${esc(cleanClub(p.c))} · ${esc(p.nat||"")}`:`Tap if Impostor`}</div>
     </button>`;
   }).join("")}</div>`;
-  const rNote=rev?`🕵️ Impostor: <b>${esc(POOL[rd.imp].n)}</b> (Other 3 share <b>${esc(rd.link)}</b>)`:(mode==="online"?(canPick?"3 share a secret link — spot the Impostor!":"Locked in! Waiting for other player(s)…"):`${esc(names[actor]||("P"+(actor+1)))}'s turn: Who is the odd one out?`);
+  const rNote=rev?`🕵️ Impostor: <b>${esc(POOL[rd.imp].n)}</b> (Other 3 share <b>${esc(rd.link)}</b>)`:(mode==="online"?(canPick?"3 share a secret link — spot the Impostor!":"Locked in! Waiting for other player(s)…"):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: Who is the odd one out?`);
   const pbar=`<div class="hl-pbar">
-    ${G.picks.map((pk,idx)=>`<div class="${rev?(pk===rd.imp?"hl-pill ok":"hl-pill bad"):(pk!==null?"hl-pill ok":"hl-pill")}">${esc(names[idx]||("P"+(idx+1)))}: ${rev?(pk===rd.imp?"Got it ✓":"Missed ✗"):(pk!==null?"Locked ✓":"Picking…")}</div>`).join("")}
+    ${G.picks.map((pk,idx)=>`<div class="${rev?(pk===rd.imp?"hl-pill ok":"hl-pill bad"):(pk!==null?"hl-pill ok":"hl-pill")}">${esc(names[idx]||("Player "+(idx+1)))}: ${rev?(pk===rd.imp?"Got it ✓":"Missed ✗"):(pk!==null?"Locked ✓":"Picking…")}</div>`).join("")}
   </div>`;
   el.innerHTML=`<div class="mv-wrap">${top}${sc}<div class="hl-status">${rNote}</div>${grid}${pbar}${rev?`<button class="mainb big" id="imNext" ${(mode==="online"&&mySeat!==0)?"disabled":""}>${G.rnd+1>=G.total?"Show Result":"Next Round →"}</button>`:""}</div>`;
 }
@@ -2572,7 +2572,7 @@ function renderEnd(){
   $("end").innerHTML=`
     <div class="fm-wrap">
       <div class="fm-tabs">
-        ${Array.from({length:np},(_,i)=>`<button class="fm-tab${endTab===i?" active":""}" data-etab="${i}">${esc(names[i]||("P"+(i+1)))}</button>`).join("")}
+        ${Array.from({length:np},(_,i)=>`<button class="fm-tab${endTab===i?" active":""}" data-etab="${i}">${esc(names[i]||("Player "+(i+1)))}</button>`).join("")}
         <button class="fm-tab${endTab===simTab?" active":""}" data-etab="${simTab}">${np===3?"League Sim":"Match Sim"}</button>
       </div>
       ${endTab===simTab?simHTML():lineupHTML(endTab)}
@@ -2932,7 +2932,7 @@ function renderCP(){
   const canPick=!rev&&actor>=0&&G.picks[actor]===null;
   const chips=(c.clubs||[]).map(([cl,yr],idx)=>`${idx>0?`<span class="cpa-arr">→</span>`:""}<div class="cpa-chip"><b>${esc(cl)}</b><span>${esc(yr||"")}</span></div>`).join("");
   const showOpts=rev||(actor>=0&&G.usedOpts&&G.usedOpts[actor]);
-  const turnMsg=rev?`Answer: <b>${esc(c.n)}</b> (${esc(c.nat)})`:mode==="online"?(G.picks[mySeat]===null?(showOpts?"Pick from 4 options (+1 pt):":"Search & pick player (+2 pts) or show options (+1)!"):"Locked! Waiting for friends…"):`${esc(names[actor]||("P"+(actor+1)))}'s turn: ${showOpts?"Pick option (+1 pt)":"Search player (+2) or Options (+1)"}`;
+  const turnMsg=rev?`Answer: <b>${esc(c.n)}</b> (${esc(c.nat)})`:mode==="online"?(G.picks[mySeat]===null?(showOpts?"Pick from 4 options (+1 pt):":"Search & pick player (+2 pts) or show options (+1)!"):"Locked! Waiting for friends…"):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: ${showOpts?"Pick option (+1 pt)":"Search player (+2) or Options (+1)"}`;
   let opts="";
   if(!rev&&!canPick){
     opts=`<div class="lock-banner">🔒 Your pick is locked & hidden! Waiting for other player(s)…</div>`;
@@ -2959,7 +2959,7 @@ function renderCP(){
     <span class="cpa-stat">🌍 ${c.caps} Caps</span>
   </div>
   <div class="${resGridCls(G.picks.length)}">
-    ${G.picks.map((pk,idx)=>`<div class="shc-box ${pk===rd.ans?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${esc((CAREERS[pk]||{}).n||"-")} ${pk===rd.ans?`(+${(G.ptsWon&&G.ptsWon[idx])||1}${((G.ptsWon&&G.ptsWon[idx])===2)?" ⚡":""})`:"(+0)"}</div>`).join("")}
+    ${G.picks.map((pk,idx)=>`<div class="shc-box ${pk===rd.ans?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>${esc((CAREERS[pk]||{}).n||"-")} ${pk===rd.ans?`(+${(G.ptsWon&&G.ptsWon[idx])||1}${((G.ptsWon&&G.ptsWon[idx])===2)?" ⚡":""})`:"(+0)"}</div>`).join("")}
   </div>
   ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="cpaNext">${G.rnd+1>=G.total?"Finish Game":"Next Player →"}</button>`:`<p class="note">Waiting for host…</p>`}`:"";
   el.innerHTML=`<div class="mv-wrap">${top}${sc}
@@ -3062,7 +3062,7 @@ function renderTRB(){
   };
   const status=rev?(va===vb?`Tie (${va} – ${vb})! Both +1`:`${va>vb?esc(pa.n):esc(pb.n)} wins (${Math.max(va,vb)} vs ${Math.min(va,vb)})`):mode==="online"?(G.picks[mySeat]===null?`Who has more ${rd.ml}?`:"Waiting for friend…"):`${esc(names[actor])}'s turn: Who has more ${rd.ml}?`;
   const bottom=rev?`<div class="${resGridCls(G.picks.length)}">
-    ${G.picks.map((pk,idx)=>{const ok=va===vb||pk===(va>vb?0:1);return `<div class="shc-box ${ok?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${pk===0?esc(pa.n):esc(pb.n)} ${ok?"(+1)":"(+0)"}</div>`}).join("")}
+    ${G.picks.map((pk,idx)=>{const ok=va===vb||pk===(va>vb?0:1);return `<div class="shc-box ${ok?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>${pk===0?esc(pa.n):esc(pb.n)} ${ok?"(+1)":"(+0)"}</div>`}).join("")}
   </div>
   ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="trbNext">${G.rnd+1>=G.total?"Finish Game":"Next Battle →"}</button>`:`<p class="note">Waiting for host…</p>`}`:"";
   el.innerHTML=`<div class="mv-wrap">${top}${sc}
@@ -3140,7 +3140,7 @@ function renderGC(){
   if(rev){
     const ds=G.guesses.map(g=>Math.abs(g-real)),mn=Math.min(...ds);
     bottom=`<div class="${resGridCls(G.guesses.length)}">
-      ${G.guesses.map((g,idx)=>`<div class="shc-box ${ds[idx]===mn?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br><b>${g}</b> (off ${ds[idx]}) ${ds[idx]===mn?"(+1)":"(+0)"}</div>`).join("")}
+      ${G.guesses.map((g,idx)=>`<div class="shc-box ${ds[idx]===mn?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br><b>${g}</b> (off ${ds[idx]}) ${ds[idx]===mn?"(+1)":"(+0)"}</div>`).join("")}
     </div>
     ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="gcNext">${G.rnd+1>=G.total?"Finish Game":"Next Player →"}</button>`:`<p class="note">Waiting for host…</p>`}`;
   }else if(canGuess){
@@ -3242,7 +3242,7 @@ function renderSHC(){
   if(rev){
     const ex=validSharedAnswers(rd.a,rd.b).slice(0,8);
     bottom=`<div class="${resGridCls(G.picks.length)}">
-      ${G.picks.map((pk,idx)=>`<div class="shc-box ${check(pk)?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${esc((CAREERS[pk]||{}).n||"-")} ${check(pk)?"✓ (+1)":"✗ (+0)"}</div>`).join("")}
+      ${G.picks.map((pk,idx)=>`<div class="shc-box ${check(pk)?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>${esc((CAREERS[pk]||{}).n||"-")} ${check(pk)?"✓ (+1)":"✗ (+0)"}</div>`).join("")}
     </div>
     <p class="note" style="margin:4px 0 2px">Valid answers include:</p>
     <div class="shc-ex">${ex.map(c=>`<span>${esc(c.n)}</span>`).join("")}</div>
@@ -3421,12 +3421,12 @@ function renderTriv(){
   }else{
     ctrl=`<div class="lock-banner">🔒 Your answer is locked & hidden! Waiting for other player(s)…</div>`;
   }
-  const turnMsg=rev?`Correct: <b>${"ABCD"[q.a]}. ${esc(q.opts[q.a])}</b>`:mode==="online"?(G.picks[mySeat]===null?(showOpts?"Pick an option (+1 pt):":"Direct answer (+2 pts) or show options (+1 pt)!"):"Locked! Waiting for friends…"):`${esc(names[actor]||("P"+(actor+1)))}'s turn: ${showOpts?"Pick option (+1 pt)":"Direct (+2) or Options (+1)"}`;
+  const turnMsg=rev?`Correct: <b>${"ABCD"[q.a]}. ${esc(q.opts[q.a])}</b>`:mode==="online"?(G.picks[mySeat]===null?(showOpts?"Pick an option (+1 pt):":"Direct answer (+2 pts) or show options (+1 pt)!"):"Locked! Waiting for friends…"):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: ${showOpts?"Pick option (+1 pt)":"Direct (+2) or Options (+1)"}`;
   const bottom=rev?`<div class="${resGridCls(G.picks.length)}">
     ${G.picks.map((pk,idx)=>{
       const pts=(G.ptsWon&&G.ptsWon[idx])||0;
       const lbl=typeof pk==="number"?("ABCD"[pk]||"-"):(pk||"-");
-      return `<div class="shc-box ${pts>0?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${esc(lbl)} ${pts>0?`(+${pts}${pts===2?" ⚡":""})`:"(+0)"}</div>`;
+      return `<div class="shc-box ${pts>0?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>${esc(lbl)} ${pts>0?`(+${pts}${pts===2?" ⚡":""})`:"(+0)"}</div>`;
     }).join("")}
   </div>
   ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="trivNext">${G.rnd+1>=G.total?"Finish Game":"Next Question →"}</button>`:`<p class="note">Waiting for host…</p>`}`:"";
@@ -3507,10 +3507,10 @@ function renderTF(){
   const canPick=!rev&&actor>=0&&G.picks[actor]===null;
   const tCls=rev?(item.a===true?"ok":(G.picks.includes(true)?"bad":"")):"";
   const fCls=rev?(item.a===false?"ok":(G.picks.includes(false)?"bad":"")):"";
-  const turnMsg=rev?`Answer: <b>${item.a?"TRUE ✓":"FALSE ✗"}</b>`:mode==="online"?(G.picks[mySeat]===null?"True or False?":"Locked! Waiting for friends…"):`${esc(names[actor]||("P"+(actor+1)))}'s turn: True or False?`;
+  const turnMsg=rev?`Answer: <b>${item.a?"TRUE ✓":"FALSE ✗"}</b>`:mode==="online"?(G.picks[mySeat]===null?"True or False?":"Locked! Waiting for friends…"):`${esc(names[actor]||("Player "+(actor+1)))}'s turn: True or False?`;
   const bottom=rev?`<div class="tf-exp">${esc(item.exp||"")}</div>
     <div class="${resGridCls(G.picks.length)}">
-      ${G.picks.map((pk,idx)=>`<div class="shc-box ${pk===item.a?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${pk?"TRUE":"FALSE"} ${pk===item.a?"✓ (+1)":"✗ (+0)"}</div>`).join("")}
+      ${G.picks.map((pk,idx)=>`<div class="shc-box ${pk===item.a?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>${pk?"TRUE":"FALSE"} ${pk===item.a?"✓ (+1)":"✗ (+0)"}</div>`).join("")}
     </div>
     ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="tfNext">${G.rnd+1>=G.total?"Finish Game":"Next Fact →"}</button>`:`<p class="note">Waiting for host…</p>`}`:"";
   el.innerHTML=`<div class="mv-wrap">${top}${sc}
@@ -3590,7 +3590,7 @@ function renderMD(){
   if(QUIET||!G||G.gtype!=="md")return;
   const el=$("md");
   const top=`<div class="top-nav"><button class="backb" id="mdBack">← Menu</button><span class="hl-rnd">DROP ${rndLbl()}</span>${soloFinishBtn()}</div>`;
-  const bankBar=`<div class="md-bank">${G.bank.map((b,i)=>`<div class="md-pill${b<=0?" out":""}"><span class="nm">${esc(names[i]||("P"+(i+1)))}</span><span class="val">${fmtMoney(b)}</span></div>`).join("")}</div>`;
+  const bankBar=`<div class="md-bank">${G.bank.map((b,i)=>`<div class="md-pill${b<=0?" out":""}"><span class="nm">${esc(names[i]||("Player "+(i+1)))}</span><span class="val">${fmtMoney(b)}</span></div>`).join("")}</div>`;
   if(G.ph==="md_end"){
     const w=winBannerText(G.bank);
     const canAgain=mode!=="online"||mySeat===0;
@@ -3613,7 +3613,7 @@ function renderMD(){
       const ok=k===q.a;
       return `<div class="md-box ${ok?"ok":"bad"}"><div class="md-opt-lbl"><b>${"ABCD"[k]}.</b> ${esc(txt)}</div><div class="md-amt" style="color:${ok?"#4ade80":"#f87171"}">${ok?"✓ KEPT":"✗ DROPPED"}</div></div>`;
     }).join("")}</div>
-    <div class="${resGridCls(G.bank.length)}">${G.bank.map((b,idx)=>`<div class="shc-box ${G.kept[idx]>0?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>Kept ${fmtMoney(G.kept[idx])}</div>`).join("")}</div>
+    <div class="${resGridCls(G.bank.length)}">${G.bank.map((b,idx)=>`<div class="shc-box ${G.kept[idx]>0?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>Kept ${fmtMoney(G.kept[idx])}</div>`).join("")}</div>
     ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="mdNext">${(mdActiveIdxs().length===0||(!G.unlim&&G.rnd+1>=G.total))?"Finish Game":"Next Drop →"}</button>`:`<p class="note">Waiting for host…</p>`}`;
   }else if(isOut){
     body=`<div class="lock-banner">💸 You are out of money! Watching remaining player(s)…</div>`;
@@ -3638,7 +3638,7 @@ function renderMD(){
   }else{
     body=`<div class="lock-banner">🔒 Your bets are locked & hidden! Waiting for other player(s)…</div>`;
   }
-  const waitHtml=!rev?`<div class="${resGridCls(G.bank.length)}">${G.bank.map((b,i)=>`<div class="shc-box ${G.bets[i]!==null?"ok":""}"><b>${esc(names[i]||("P"+(i+1)))}</b><br>${b<=0?"OUT":G.bets[i]!==null?"Locked ✓":"Betting…"}</div>`).join("")}</div>`:"";
+  const waitHtml=!rev?`<div class="${resGridCls(G.bank.length)}">${G.bank.map((b,i)=>`<div class="shc-box ${G.bets[i]!==null?"ok":""}"><b>${esc(names[i]||("Player "+(i+1)))}</b><br>${b<=0?"OUT":G.bets[i]!==null?"Locked ✓":"Betting…"}</div>`).join("")}</div>`:"";
   el.innerHTML=`<div class="mv-wrap">${top}${bankBar}
     <div class="cpa-card">
       <div style="text-align:center"><span class="trb-badge" style="background:linear-gradient(135deg,#15803d,#14532d);margin:0">💵 ${esc(q.cat)} · <span style="color:${dCol}">${esc(q.diff.toUpperCase())}</span></span></div>
@@ -3735,14 +3735,14 @@ function renderB2B(){
     el.innerHTML=`<div class="mv-wrap">${top}${sc}<div class="hl-winbox"><h2>⏱️ ${esc(w)}</h2><p class="note" style="margin:4px 0 12px">${G.np===1?`Grids played: <b>${G.grids||1}</b> · Total score: <b>${G.score[0]}</b>`:`Final Score: <b>${G.score.join(" - ")}</b>`}</p>${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host…</p>`}</div></div>`;
     return;
   }
-  const turnMsg=G.np===1?"Tap any cell to claim it before time runs out!":mode==="online"?"Race! First to claim a cell wins it!":`${esc(names[G.turn]||("P"+(G.turn+1)))}'s turn — fast!`;
+  const turnMsg=G.np===1?"Tap any cell to claim it before time runs out!":mode==="online"?"Race! First to claim a cell wins it!":`${esc(names[G.turn]||("Player "+(G.turn+1)))}'s turn — fast!`;
   let grid=`<div class="b2b-grid"><div class="b2b-hdr" style="opacity:.4">⏱️</div>`;
   G.cols.forEach(c=>{grid+=`<div class="b2b-hdr">${esc(c)}</div>`});
   for(let r=0;r<3;r++){
     grid+=`<div class="b2b-hdr">${esc(G.rows[r])}</div>`;
     for(let c=0;c<3;c++){
       const idx=r*3+c,cell=G.cells[idx];
-      if(cell)grid+=`<button class="b2b-cell p${cell.o}" disabled><b>${esc(cell.n)}</b><span>${esc(names[cell.o]||("P"+(cell.o+1)))}</span></button>`;
+      if(cell)grid+=`<button class="b2b-cell p${cell.o}" disabled><b>${esc(cell.n)}</b><span>${esc(names[cell.o]||("Player "+(cell.o+1)))}</span></button>`;
       else grid+=`<button class="b2b-cell" data-b2bc="${idx}">+ Claim</button>`;
     }
   }
@@ -3884,7 +3884,7 @@ function renderTB(){
     const glRes=isGL?`<div class="${resGridCls(G.picks.length)}">${G.picks.map((pk,idx)=>{
       const pts=(G.ptsWon&&G.ptsWon[idx])||0;
       const rk=tbMatchRank(item,pk);
-      return `<div class="shc-box ${pts>0?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${esc(pk)} ${rk>=0?`(#${rk+1} · +${pts})`:"(Miss · +0)"}</div>`;
+      return `<div class="shc-box ${pts>0?"ok":"bad"}"><b>${esc(names[idx]||("Player "+(idx+1)))}</b><br>${esc(pk)} ${rk>=0?`(#${rk+1} · +${pts})`:"(Miss · +0)"}</div>`;
     }).join("")}</div>`:"";
     ctrl=`${glRes}${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="tbNext">${(!G.unlim&&G.rnd+1>=G.total)?"Finish Game":"Next List →"}</button>`:`<p class="note">Waiting for host…</p>`}`;
   }else if(canPlay){
