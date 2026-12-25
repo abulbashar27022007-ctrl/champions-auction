@@ -911,6 +911,7 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* Treat profile and database image URLs as untrusted input. */
 function safeImg(u){
+  const n=(v,min=0,max=2000,fallback=0)=>{const x=Number(v);return Number.isFinite(x)?Math.min(max,Math.max(min,x)):fallback};
   if(typeof u!=="string"||u.length>200000)return "";
   const s=u.trim();
   if(/^data:image\\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s))return s;
@@ -1270,20 +1271,20 @@ function draw(){if(QUIET)return;if(G.ph==="end")return endView();
  const p2e=$("p2"),b2e=$("b2");if(p2e)p2e.classList.toggle("hide",np<3);if(b2e)b2e.classList.toggle("hide",np<3);
  Array.from({length:np},(_,i)=>i).forEach(i=>{
   $("p"+i).className="side s"+i+(G.lead===i&&G.ph==="bid"?" lead":"");
-  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${safeImg(pics[i])?`<img src="${esc(safeImg(pics[i]))}" alt="">`:esc((names[i]||("Player "+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${G.bud[i]}M</div></div></div><div class="bar"><i style="width:${G.bud[i]/BUDGET*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
+  $("p"+i).innerHTML=`<div class="hd"><div class="cam">${safeImg(pics[i])?`<img src="${esc(safeImg(pics[i]))}" alt="">`:esc((names[i]||("Player "+(i+1)))[0]||"?")}</div><div><div class="nm">${esc(names[i]||("Player "+(i+1)))}</div><div class="bud">$${n(G.bud[i])}M</div></div></div><div class="bar"><i style="width:${n(G.bud[i])/n(BUDGET,1,2000,250)*100}%"></i></div><div class="sqn">SQUAD <b>${G.sq[i].length}</b>/${SLOTS}</div>${slotHTML(i)}`;
   $("b"+i).innerHTML=[[G.lead===null?"BID":"+1",G.lead===null?0:1],["+5",5],["+10",10]].map(([t,n])=>`<button data-b="${i},${n}" ${can(i,n)&&mine(i)?"":"disabled"}>${t}</button>`).join("")+`<div class="cust"><input type="number" inputmode="numeric" class="cb" data-i="${i}" placeholder="Custom bid $M" ${can(i,1)&&mine(i)?"":"disabled"}><button data-c="${i}" disabled>BID</button></div>`});
  if(G.ph==="intro"){$("ctr").innerHTML=`<div class="shield intro${anim}"><div class="o"></div><div class="i"></div><div class="it">NEXT<br>PLAYER<small>Who will it be?</small></div></div><div class="price">&nbsp;</div><button class="mainb" id="mainb" ${canMain()?"":"disabled"}>NEXT PLAYER</button>`;return}
  const c=POOL[G.q[G.i]],sold=G.ph==="sold",hid=G.mys&&!G.rv&&!G.nb,L=G.lead;
  const card=hid?`<div class="shield mys${anim}"><div class="o"></div><div class="i"></div><div class="q">?</div><div class="mt">MYSTERY<br>${MYS[c.l]}</div></div>`
- :`<div class="shield${isIcon(c)?" icon":""}${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div>${isIcon(c)?`<span class="icon-badge">★ ICON</span>`:""}<div class="pos">${c.p}</div><div class="rat">${c.r||""}</div><div class="ph">${(u=>safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(cleanClub(c.c))}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${G.price}M</small></div>`:""}</div>`;
+ :`<div class="shield${isIcon(c)?" icon":""}${G.nb?" grey":""}${anim}"><div class="o"></div><div class="i"></div>${isIcon(c)?`<span class="icon-badge">★ ICON</span>`:""}<div class="pos">${c.p}</div><div class="rat">${c.r||""}</div><div class="ph">${(u=>safeImg(u)?`<img src="${esc(safeImg(u))}" alt="">`:SIL)(ensureImg(c.n))}</div><div class="cn">${esc(sur(c.n))}</div><div class="ci" style="top:172px">${esc(cleanClub(c.c))}</div><div class="ci" style="top:188px">${flag(c.k)} ${esc(c.nat)}</div>${sold&&L!==null&&!G.rv?`<div class="stamp">SOLD!<small>TO ${esc(names[L].toUpperCase())} · $${n(G.price)}M</small></div>`:""}</div>`;
  let pill,mb;
  if(!sold){pill=G.solo>=0?`<div class="pill p${G.solo}">${esc(names[G.solo].toUpperCase())}: TAKE IT?<small>or skip it</small></div>`:L===null?'<div class="pill n">NO BIDS YET</div>':L===0?`<div class="pill p0">◀◀ ${esc(names[0].toUpperCase())}</div>`:`<div class="pill p1">${esc(names[1].toUpperCase())} ▶▶</div>`;mb=G.solo>=0?"TAKE":L===null?"NO BIDS":"SOLD"}
  else if(G.nb){pill=`<div class="pill g">${G.solo>=0?"SKIPPED":"NOBODY BID"}</div>`;mb="NEXT PLAYER"}
  else if(hid){pill=`<div class="pill p${L}">${esc(names[L].toUpperCase())} BOUGHT IT!<small>Who is it?</small></div>`;mb="REVEAL"}
  else{pill=`<div class="pill p${L}">${esc(names[L].toUpperCase())} GOT ${esc(sur(c.n))}!</div>`;mb="NEXT PLAYER"}
  const fn=G.solo>=0&&!sold?`<div class="fnote">Only ${esc(names[G.solo])} still needs a ${LN[c.l]}. Take it or skip it.</div>`:"",left=Math.max(0,G.dl-now()),
- tm=sold?"":`<div class="tmr" style="${L===null?"visibility:hidden":""}"><i id="tbar" style="width:${left/100}%"></i></div><div class="tnum" id="tnum">${L===null?"&nbsp;":Math.ceil(left/1000)}</div>`;
- const priceHTML=(G.nb&&sold)?"":`<div class="price">${G.price}M</div>`;
+ tm=sold?"":`<div class="tmr" style="${L===null?"visibility:hidden":""}"><i id="tbar" style="width:${n(left,0,1000000,0)/100}%"></i></div><div class="tnum" id="tnum">${L===null?"&nbsp;":Math.ceil(left/1000)}</div>`;
+ const priceHTML=(G.nb&&sold)?"":`<div class="price">${n(G.price)}M</div>`;
  const turnHTML=!sold&&G.solo<0?'<div class="fnote">TURN: '+esc(names[G.turn]||("Player "+(G.turn+1)))+'</div><button class="mainb" id="turnb" '+(mine(G.turn)?"":"disabled")+'>'+(G.lead===null?"PASS":"FOLD")+'</button>':"";
  const showMain=sold||G.solo>=0;
  $("ctr").innerHTML=card+priceHTML+pill+fn+tm+turnHTML+(showMain?`<button class="mainb" id="mainb" ${canMain()?"":"disabled"}>${mb}</button>${G.solo>=0&&!sold?'<button class="mainb skip" id="skipb" '+(canMain()?"":"disabled")+' >SKIP</button>':""}`:"")}
