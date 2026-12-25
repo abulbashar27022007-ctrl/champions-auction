@@ -1764,7 +1764,7 @@ function ensureStadImg(w){
       const u=d&&(d.originalimage&&d.originalimage.source||d.thumbnail&&d.thumbnail.source);
       if(u){
         STAD_IMG[w]=u;
-        document.querySelectorAll('[data-simg="'+w+'"]').forEach(el=>{el.innerHTML='<img src="'+u+'" alt="">'});
+        const safe=safeImg(u);if(safe)document.querySelectorAll('[data-simg="'+CSS.escape(w)+'"]').forEach(el=>{el.innerHTML=`<img src="${esc(safe)}" alt="">`});
       }
     }).catch(()=>{});
   return "";
@@ -2733,7 +2733,7 @@ async function downloadLineupPNG(i){
 
   // Helper to load image safely
   const loadImg=url=>new Promise(res=>{
-    if(!url)return res(null);
+    url=safeImg(url);if(!url)return res(null);
     const im=new Image();im.crossOrigin="anonymous";
     im.onload=()=>res(im);im.onerror=()=>res(null);im.src=url;
   });
