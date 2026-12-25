@@ -797,10 +797,68 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 .tb-hint{font-size:11px;color:#94a3b8;font-weight:600}
 .tb-strikes{display:flex;gap:6px;justify-content:center;align-items:center;margin:4px 0;font-weight:800;font-size:13px;color:#fda4af}
 
+
+
+/* ===== Personal Theme Switcher ===== */
+:root[data-theme="midnight"]{color-scheme:dark;--th-bg:#061426;--th-panel:#0b2034;--th-panel2:#102b43;--th-line:#1b5260;--th-text:#e9f4f5;--th-muted:#9bb8c2;--th-accent:#10c98a;--th-accent2:#087e68}
+:root[data-theme="gold"]{color-scheme:dark;--th-bg:#12110f;--th-panel:#1d1b18;--th-panel2:#29251f;--th-line:#5c4a2b;--th-text:#f7f1e5;--th-muted:#c4b99f;--th-accent:#e8b94f;--th-accent2:#9b7025}
+:root[data-theme="arctic"]{color-scheme:light;--th-bg:#eaf2fb;--th-panel:#ffffff;--th-panel2:#e1edf9;--th-line:#b9d0e9;--th-text:#142b4d;--th-muted:#526b8a;--th-accent:#1976d2;--th-accent2:#5aa8ed}
+:root[data-theme="pitchside"]{color-scheme:dark;--th-bg:#082d1c;--th-panel:#10432b;--th-panel2:#175536;--th-line:#39734d;--th-text:#f1f5e9;--th-muted:#b5cbb5;--th-accent:#d9e8c4;--th-accent2:#80a96c}
+:root[data-theme="midnight"] body{background:radial-gradient(90% 60% at 50% 0%,#123d4a,#071b2e 58%,#04101e)!important;color:var(--th-text)}
+:root[data-theme="gold"] body{background:radial-gradient(90% 60% at 50% 0%,#40321d,#171512 58%,#0b0a09)!important;color:var(--th-text)}
+:root[data-theme="arctic"] body{background:linear-gradient(145deg,#f5f9ff,#dceafa)!important;color:var(--th-text)}
+:root[data-theme="pitchside"] body{background:radial-gradient(90% 60% at 50% 0%,#1c633b,#0b3a25 58%,#062517)!important;color:var(--th-text)}
+:root[data-theme] .note,:root[data-theme] .cr{color:var(--th-muted)!important}
+:root[data-theme] .side,:root[data-theme] .ctr{color:var(--th-text)}
+:root[data-theme] .side .sqn{color:var(--th-muted)!important}
+:root[data-theme="midnight"] .cam,:root[data-theme="midnight"] .slot.f{background:#0b2c3d}
+:root[data-theme="gold"] .cam,:root[data-theme="gold"] .slot.f{background:#302719}
+:root[data-theme="arctic"] .cam,:root[data-theme="arctic"] .slot.f{background:#dceafa}
+:root[data-theme="pitchside"] .cam,:root[data-theme="pitchside"] .slot.f{background:#174b30}
+:root[data-theme] .hcard,:root[data-theme] .mv-wrap,:root[data-theme] .cpa-card,:root[data-theme] .hl-card,:root[data-theme] .dr-opt,:root[data-theme] .shc-box,:root[data-theme] .md-box,:root[data-theme] .tb-slot,:root[data-theme] .b2b-cell,:root[data-theme] .md-pill,:root[data-theme] .top-nav{
+ background:var(--th-panel)!important;border-color:var(--th-line)!important;color:var(--th-text)!important;box-shadow:0 8px 24px #00000018!important
+}
+:root[data-theme] .hcard p,:root[data-theme] .hl-meta,:root[data-theme] .dr-info .dm,:root[data-theme] .tb-hint{color:var(--th-muted)!important}
+:root[data-theme] .mainb,:root[data-theme] button:not(.theme-choice):not(.theme-trigger):not(.theme-close){
+ border-color:var(--th-line)
+}
+:root[data-theme="midnight"] .mainb{background:linear-gradient(135deg,#10b981,#087e68)!important;color:#041b18!important}
+:root[data-theme="gold"] .mainb{background:linear-gradient(135deg,#f0cb70,#b88932)!important;color:#211807!important}
+:root[data-theme="arctic"] .mainb{background:linear-gradient(135deg,#2589e8,#1261b7)!important;color:#fff!important}
+:root[data-theme="pitchside"] .mainb{background:linear-gradient(135deg,#e0edc9,#9cbd7b)!important;color:#14331e!important}
+:root[data-theme="arctic"] .hcard,:root[data-theme="arctic"] .mv-wrap,:root[data-theme="arctic"] .cpa-card,:root[data-theme="arctic"] .hl-card,:root[data-theme="arctic"] .dr-opt{color:#142b4d!important}
+:root[data-theme="arctic"] .nm,:root[data-theme="arctic"] .bud,:root[data-theme="arctic"] .sqn b{color:#142b4d!important}
+:root[data-theme="arctic"] .slot:not(.f):not(.m){color:#526b8a!important;border-color:#9db9d8}
+:root[data-theme="arctic"] .bar{background:#b9cde3!important}
+:root[data-theme="arctic"] .top-nav button:not(.mainb){background:#dceafa!important;color:#17385f!important}
+:root[data-theme="pitchside"] .hcard{background:linear-gradient(145deg,#124a30,#0b3523)!important}
+:root[data-theme="midnight"] .hcard{background:linear-gradient(145deg,#0c3047,#0a1d31)!important}
+:root[data-theme="gold"] .hcard{background:linear-gradient(145deg,#29241a,#171512)!important}
+.theme-trigger{position:fixed;top:12px;right:12px;z-index:10001;border:1px solid #ffffff35!important;border-radius:999px!important;padding:9px 13px!important;background:#101827eF!important;color:#fff!important;font:700 13px Barlow,system-ui,sans-serif!important;box-shadow:0 6px 22px #0005;backdrop-filter:blur(12px);cursor:pointer}
+.theme-panel{position:fixed;top:58px;right:12px;z-index:10002;width:min(310px,calc(100vw - 24px));padding:14px;border:1px solid #ffffff28;border-radius:18px;background:#101a2bf5;color:#f5f7fb;box-shadow:0 18px 55px #0009;backdrop-filter:blur(18px);display:none}
+.theme-panel.open{display:block;animation:themePop .18s ease-out}
+.theme-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:15px;font-weight:800}
+.theme-close{border:0!important;background:#ffffff16!important;color:#fff!important;border-radius:9px;padding:5px 9px;font-size:18px;cursor:pointer}
+.theme-choice{display:flex;align-items:center;gap:10px;width:100%;padding:10px;margin:5px 0;border:1px solid #ffffff1c!important;border-radius:12px;background:#ffffff09!important;color:#f5f7fb!important;text-align:left;font:600 13px Barlow,system-ui,sans-serif!important;cursor:pointer}
+.theme-choice:active{transform:scale(.985)}
+.theme-choice[aria-pressed="true"]{border-color:#55d6ae!important;background:#1c765b55!important}
+.theme-swatch{width:27px;height:27px;flex:none;border-radius:9px;border:1px solid #ffffff55}
+.theme-choice small{display:block;color:#aab8ca;font-size:10px;margin-top:2px}
+.theme-check{margin-left:auto;color:#62e6b4;font-size:17px}
+@keyframes themePop{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:480px){.theme-trigger{top:8px;right:8px;padding:8px 11px!important;font-size:12px!important}.theme-panel{top:51px;right:8px}}
 </style>
 </head>
 <body>
 <div id="toast" aria-live="polite"></div>
+
+<button type="button" class="theme-trigger" id="themeSwitcher" aria-expanded="false" aria-controls="themePanel">🎨 Themes</button>
+<div class="theme-panel" id="themePanel" role="dialog" aria-label="Choose website theme">
+ <div class="theme-panel-head"><span>Choose your theme</span><button type="button" class="theme-close" id="themeClose" aria-label="Close">×</button></div>
+ <div id="themeChoices"></div>
+ <div style="font-size:10px;color:#9eacc0;margin:9px 2px 0">Your choice is saved only in this browser.</div>
+</div>
+
 <main>
 <p class="note" id="stat"></p>
 <section id="lobby"></section>
@@ -4031,5 +4089,37 @@ if (c && c.databaseURL && c.apiKey) {
 
 }
 </script>
+
+/* Per-device visual theme preference; game state and rules are untouched. */
+(()=>{
+ const choices=[
+  {id:"original",name:"Original Theme",desc:"Current website design",color:"linear-gradient(135deg,#17215c,#080d2d)"},
+  {id:"midnight",name:"Midnight Emerald",desc:"Deep navy · emerald green",color:"linear-gradient(135deg,#061426 50%,#10c98a 50%)"},
+  {id:"gold",name:"Obsidian Gold",desc:"Charcoal · soft gold",color:"linear-gradient(135deg,#171512 50%,#e8b94f 50%)"},
+  {id:"arctic",name:"Arctic Blue",desc:"Clean white · ice blue",color:"linear-gradient(135deg,#f4f8ff 50%,#1976d2 50%)"},
+  {id:"pitchside",name:"Pitchside",desc:"Forest green · ivory",color:"linear-gradient(135deg,#10432b 50%,#d9e8c4 50%)"}
+ ];
+ const root=document.documentElement,btn=document.getElementById("themeSwitcher"),panel=document.getElementById("themePanel"),list=document.getElementById("themeChoices");
+ if(!btn||!panel||!list)return;
+ let selected="original";
+ try{const saved=localStorage.getItem("championsAuctionTheme");if(choices.some(x=>x.id===saved))selected=saved}catch(e){}
+ function apply(id){
+  selected=id;
+  if(id==="original")root.removeAttribute("data-theme");else root.setAttribute("data-theme",id);
+  try{localStorage.setItem("championsAuctionTheme",id)}catch(e){}
+  render();
+ }
+ function render(){
+  list.innerHTML=choices.map(x=>'<button type="button" class="theme-choice" data-theme-choice="'+x.id+'" aria-pressed="'+(selected===x.id)+'"><span class="theme-swatch" style="background:'+x.color+'"></span><span>'+x.name+'<small>'+x.desc+'</small></span>'+(selected===x.id?'<span class="theme-check">✓</span>':'')+'</button>').join("");
+ }
+ function close(){panel.classList.remove("open");btn.setAttribute("aria-expanded","false")}
+ btn.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open))});
+ document.getElementById("themeClose").addEventListener("click",close);
+ list.addEventListener("click",e=>{const b=e.target.closest("[data-theme-choice]");if(!b)return;apply(b.dataset.themeChoice)});
+ document.addEventListener("click",e=>{if(!panel.contains(e.target)&&!btn.contains(e.target))close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ apply(selected);
+})();
+
 </body>
 </html>
