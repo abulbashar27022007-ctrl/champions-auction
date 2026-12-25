@@ -1009,8 +1009,11 @@ function readPic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image(
 
 const now=()=>Date.now()+(window.OFF||0);
 let QUIET=false,mode=null,mySeat=-1,room=null,unsub=null,roomMeta=null,ready=false,myName=(()=>{try{return localStorage.getItem("myName")||"Player"}catch(e){return"Player"}})(),oppName=(()=>{try{return localStorage.getItem("oppName")||"Player 2"}catch(e){return"Player 2"}})(),myPic=null,rnameTimer=null;
-const CID=(()=>{try{let c=localStorage.getItem("cid");if(!c){c="u"+Math.random().toString(36).slice(2,10);localStorage.setItem("cid",c)}return c}catch(e){return"u"+Math.random().toString(36).slice(2,10)}})();
-const mine=i=>mode!=="online"||i===mySeat,sig=()=>G.i+"|"+G.ph+"|"+G.rv+"|"+G.nb;
+let CID = null;
+
+window.setFirebaseUID = function(uid) {
+  CID = uid;
+};const mine=i=>mode!=="online"||i===mySeat,sig=()=>G.i+"|"+G.ph+"|"+G.rv+"|"+G.nb;
 function canMain(){if(mode!=="online")return true;if(G.ph==="intro")return mySeat===0;if(G.ph==="bid"){if(G.solo>=0)return mySeat===G.solo;return G.lead===null?mySeat===0:mySeat===G.lead}return true}
 const setStat=m=>{const e=$("stat");if(e)e.textContent=m||""};
 function act(fn,sg){
@@ -3949,11 +3952,79 @@ lobby();
 </script>
 <script src="firebase-config.js"></script>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,set,get,onValue,runTransaction,update,remove} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const c=window.FIREBASE_CONFIG;
-if(c&&c.databaseURL&&c.apiKey){const db=getDatabase(initializeApp(c));window.FB={db,ref,set,get,onValue,runTransaction,update,remove};
- onValue(ref(db,".info/serverTimeOffset"),x=>{window.OFF=x.val()||0});dispatchEvent(new Event("fbready"))}
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  set,
+  get,
+  onValue,
+  runTransaction,
+  update,
+  remove
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const c = window.FIREBASE_CONFIG;
+
+if (c && c.databaseURL && c.apiKey) {
+
+  const app = initializeApp(c);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  window.FB = {
+    db,
+    ref,
+    set,
+    get,
+    onValue,
+    runTransaction,
+    update,
+    remove
+  };
+
+  onValue(ref(db, ".info/serverTimeOffset"), snapshot => {
+    window.OFF = snapshot.val() || 0;
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+
+    try {
+
+      if (!user) {
+        await signInAnonymously(auth);
+        return;
+      }
+
+      // Firebase UID সেট করা
+      window.setFirebaseUID(user.uid);
+
+      console.log("Firebase Authenticated:", user.uid);
+
+      // Authentication সম্পন্ন হওয়ার পর Multiplayer চালু
+      dispatchEvent(new Event("fbready"));
+
+    } catch (error) {
+
+      console.error("Firebase Authentication Error:", error);
+
+      alert("Authentication failed. Please refresh the page.");
+
+    }
+
+  });
+
+} else {
+
+  console.error("Firebase configuration missing!");
+
+}
 </script>
 </body>
 </html>
