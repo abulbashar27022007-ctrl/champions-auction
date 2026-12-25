@@ -126,6 +126,8 @@ button:focus-visible,input:focus-visible,label:focus-within,select:focus-visible
 .rnd-tog button.on{background:linear-gradient(135deg,#7e22ce,#581c87);border-color:#c084fc;color:#fff}
 .solo-end-btn{background:#232f6b;border:1px solid #5972d688;color:#dbe4ff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;margin-left:6px}
 .solo-end-btn:hover{border-color:#f87171;color:#fecaca}
+.b2b-hdr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.b2b-hdr-row h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;margin:0}
 
 
 .lp{display:grid;gap:8px;justify-items:center}
@@ -744,6 +746,57 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
   .shield.icon .o{animation:iconAura 2.8s ease-in-out infinite}
 }
 
+
+/* === New Games: Money Drop, Box2Box Timed Grid, TenaBall / GoalLess === */
+.hc-md{background:linear-gradient(135deg,#0f2f24,#14532d 55%,#0a1e16);border-color:#22c55e88}
+.hc-b2b{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#0f172a);border-color:#818cf888}
+.hc-tb{background:linear-gradient(135deg,#3b1706,#9a3412 55%,#1f0d05);border-color:#fb923c88}
+
+.md-bank{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.md-pill{background:var(--panel2,#111a3e);border:1.5px solid #22c55e66;border-radius:12px;padding:6px 12px;text-align:center;min-width:96px}
+.md-pill .nm{font-size:11px;color:#9bb0e8;font-weight:700;display:block}
+.md-pill .val{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:#4ade80}
+.md-pill.out .val{color:#f87171}
+.md-rem{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:#facc15;margin:6px 0}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+@media(max-width:480px){.md-grid{grid-template-columns:1fr}}
+.md-box{background:var(--panel2,#10193c);border:1.5px solid #ffffff22;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.md-box.ok{border-color:#22c55e;background:#0b2f1f}
+.md-box.bad{border-color:#ef4444;background:#2f1016;opacity:.75}
+.md-opt-lbl{font-size:13px;font-weight:700;color:var(--txt,#eef2ff);line-height:1.25}
+.md-amt{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:#4ade80}
+.md-btns{display:flex;gap:4px;flex-wrap:wrap}
+.md-btns button{flex:1;min-width:46px;padding:5px 4px;border-radius:8px;border:1px solid #ffffff28;background:#1d2855;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.md-btns button:hover{background:#2d3d7a}
+.md-btns button.clr{background:#3b1a22;border-color:#f8717155}
+.md-btns button.all{background:#14532d;border-color:#4ade8066}
+
+.b2b-timer{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:#38bdf8;background:#0b132b;border:1.5px solid #38bdf866;padding:4px 12px;border-radius:10px}
+.b2b-timer.low{color:#f87171;border-color:#f87171;animation:b2bPulse .8s infinite alternate}
+@keyframes b2bPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.b2b-grid{display:grid;grid-template-columns:78px repeat(3,1fr);gap:6px;margin:10px auto;max-width:420px}
+.b2b-hdr{background:var(--panel2,#121d47);border:1px solid #ffffff20;border-radius:10px;padding:6px 4px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;color:#c7d2fe;line-height:1.2}
+.b2b-cell{background:var(--panel,#0f1735);border:1.5px solid #ffffff26;border-radius:12px;min-height:74px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#94a3b8;font-size:11px;font-weight:700;transition:transform .12s,border-color .12s}
+.b2b-cell:hover:not(:disabled){border-color:#818cf8;transform:translateY(-1px)}
+.b2b-cell.p0{border-color:#d23df0;background:#2b123b;color:#f5d0fe}
+.b2b-cell.p1{border-color:#38bdf8;background:#0e2a45;color:#bae6fd}
+.b2b-cell.p2{border-color:#34d399;background:#0b2d22;color:#a7f3d0}
+.b2b-cell b{font-size:11.5px;color:#fff;line-height:1.15}
+
+.tb-mode-tog{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.tb-mode-tog button{padding:7px 14px;border-radius:10px;border:1.5px solid #ffffff28;background:#111a3e;color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}
+.tb-mode-tog button.on{background:linear-gradient(135deg,#ea580c,#c2410c);border-color:#fb923c;color:#fff}
+.tb-board{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+@media(max-width:460px){.tb-board{grid-template-columns:1fr}}
+.tb-slot{background:var(--panel2,#0e1635);border:1.5px solid #ffffff1c;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:8px;font-size:13px}
+.tb-slot.found{border-color:#22c55e;background:#0a2a1c}
+.tb-slot.miss{border-color:#f9731644;background:#26140c;opacity:.92}
+.tb-rank{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;width:26px;text-align:center;color:#fb923c}
+.tb-slot.found .tb-rank{color:#4ade80}
+.tb-name{flex:1;font-weight:700;color:var(--txt,#eef2ff)}
+.tb-hint{font-size:11px;color:#94a3b8;font-weight:600}
+.tb-strikes{display:flex;gap:6px;justify-content:center;align-items:center;margin:4px 0;font-weight:800;font-size:13px;color:#fda4af}
+
 </style>
 </head>
 <body>
@@ -767,6 +820,9 @@ button:active:not(:disabled),.hcard:active,.dr-opt:active:not(:disabled){
 <section id="shc" class="hide"></section>
 <section id="triv" class="hide"></section>
 <section id="tf" class="hide"></section>
+<section id="md" class="hide"></section>
+<section id="b2b" class="hide"></section>
+<section id="tb" class="hide"></section>
 <section id="end" class="hide"></section>
 <p class="cr">Player data and images: TheSportsDB</p>
 </main>
@@ -850,8 +906,8 @@ function showToast(text){
   toastTimer=setTimeout(()=>t.classList.remove("show"),2000);
 }
 
-const GAMES_3P=new Set(["auction","hl","mv","stad","cap","score","imp","cp","trb","gc","shc","triv","tf"]);
-const GAMES_1P=new Set(["hl","mv","stad","cap","score","imp","cp","trb","gc","shc","triv","tf"]);
+const GAMES_3P=new Set(["auction","hl","mv","stad","cap","score","imp","cp","trb","gc","shc","triv","tf","md","b2b","tb"]);
+const GAMES_1P=new Set(["hl","mv","stad","cap","score","imp","cp","trb","gc","shc","triv","tf","md","b2b","tb"]);
 let localPlayers=2,localRounds=10;
 function getNP(){
   if(mode==="online"){
@@ -896,12 +952,12 @@ function resGridCls(n){return n>2?"shc-res p3":"shc-res"}
 function waitChipsHTML(arr){
   return `<div class="${resGridCls(arr.length)}">${arr.map((v,i)=>`<div class="shc-box ${v!==null?"ok":""}"><b>${esc(names[i]||("P"+(i+1)))}</b><br>${v!==null?"Locked ✓":"Guessing…"}</div>`).join("")}</div>`;
 }
-const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value",stad:"Stadium Guess",cap:"Capacity Guess",score:"Scoreline Guess",icon5:"Icon 5-a-Side",ttt:"Tic-Tac-Toe",imp:"Impostor",cp:"Career Path",trb:"Trophy Battle",gc:"Goals & Caps",shc:"Shared Clubs",triv:"Trivia Quiz",tf:"True / False"};
+const GTYPE_LABEL={auction:"Auction",hl:"Higher / Lower",draft:"Snake Draft",mv:"Market Value",stad:"Stadium Guess",cap:"Capacity Guess",score:"Scoreline Guess",icon5:"Icon 5-a-Side",ttt:"Tic-Tac-Toe",imp:"Impostor",cp:"Career Path",trb:"Trophy Battle",gc:"Goals & Caps",shc:"Shared Clubs",triv:"Trivia Quiz",tf:"True / False",md:"Money Drop",b2b:"Box2Box Grid",tb:"TenaBall / GoalLess"};
 function gameHubHTML(enabled){
-  const opts=[["auction","Auction"],["hl","Higher / Lower"],["draft","Snake Draft"],["mv","Market Value"],["stad","Stadium Guess"],["cap","Capacity Guess"],["score","Scoreline"],["icon5","Icon 5s"],["ttt","Tic-Tac-Toe"],["imp","Impostor"],["cp","Career Path"],["trb","Trophy Battle"],["gc","Goals & Caps"],["shc","Shared Clubs"],["triv","Trivia"],["tf","True / False"]];
+  const opts=[["auction","Auction"],["hl","Higher / Lower"],["draft","Snake Draft"],["mv","Market Value"],["stad","Stadium Guess"],["cap","Capacity Guess"],["score","Scoreline"],["icon5","Icon 5s"],["ttt","Tic-Tac-Toe"],["imp","Impostor"],["cp","Career Path"],["trb","Trophy Battle"],["gc","Goals & Caps"],["shc","Shared Clubs"],["triv","Trivia"],["tf","True / False"],["md","Money Drop"],["b2b","Box2Box"],["tb","TenaBall"]];
   return `<div class="ghub">${opts.map(([k,lbl])=>`<button class="gtab${gameType===k?" on":""}" data-gtype="${k}" ${enabled?"":"disabled"}>${lbl}</button>`).join("")}</div>`;
 }
-function hideAll(){["lobby","game","hl","draft","mv","stad","cap","score","icon5","ttt","imp","cpath","trb","gc","shc","triv","tf","end"].forEach(id=>{const e=$(id);if(e)e.classList.add("hide")})}
+function hideAll(){["lobby","game","hl","draft","mv","stad","cap","score","icon5","ttt","imp","cpath","trb","gc","shc","triv","tf","md","b2b","tb","end"].forEach(id=>{const e=$(id);if(e)e.classList.add("hide")})}
 function lobby(){
   if(hubView){
     const cards=[
@@ -920,7 +976,10 @@ function lobby(){
       {k:"gc",cls:"hc-gc",ico:"⚽",t:"Goals & Caps Guess",d:"Guess a legend's exact career goals or international caps — closest guess wins!",m:"10 Rounds · Closest Wins",r:"Play →"},
       {k:"shc",cls:"hc-shc",ico:"🔗",t:"Shared Clubs",d:"Name any star who played for both clubs! Guaranteed solvable from careers.json.",m:"10 Rounds · Club Links",r:"Play →"},
       {k:"triv",cls:"hc-triv",ico:"🧠",t:"Football Trivia",d:"1,050+ questions! Direct answer +2 pts or Show 4 Options +1 pt.",m:"10 Rounds · Direct +2 / Opts +1",r:"Play →"},
-      {k:"tf",cls:"hc-tf",ico:"⚡",t:"True or False Blitz",d:"850+ verified football facts! Pick True or False fast with instant explanations.",m:"12 Rounds · 2P or 3P",r:"Play →"}
+      {k:"tf",cls:"hc-tf",ico:"⚡",t:"True or False Blitz",d:"850+ verified football facts! Pick True or False fast with instant explanations.",m:"12 Rounds · 2P or 3P",r:"Play →"},
+      {k:"md",cls:"hc-md",ico:"💵",t:"Money Drop",d:"Start with $1M! Split your cash across A/B/C/D options — keep only what lands on the right answer.",m:"8 Rounds · Secret Bets · 1–3P",r:"Play →"},
+      {k:"b2b",cls:"hc-b2b",ico:"⏱️",t:"Box2Box Timed Grid",d:"3-minute speed race on a Club × Country 3×3 grid! Fill as many cells as you can before time runs out.",m:"3:00 Timer · Speed Race · 1–3P",r:"Play →"},
+      {k:"tb",cls:"hc-tb",ico:"🔟",t:"TenaBall / GoalLess",d:"290 Top-10 football lists! Find all 10 (TenaBall) or secretly pick the rarest answer (#10 = 100 pts, GoalLess).",m:"290 Top-10 Lists · 2 Modes · 1–3P",r:"Play →"}
     ];
     $("lobby").innerHTML=`<h1>Champions Hub</h1><p class="hub-sub">Choose a game to play local or online</p>
       <div class="hub-cards">${cards.map(c=>`<button class="hcard ${c.cls}" data-pickgame="${c.k}">
@@ -934,15 +993,16 @@ function lobby(){
       ${window.FB?`<div class="hub-join"><p class="note">Have a friend's room code?</p><div class="jr"><input class="ni" id="jc" data-jc maxlength="4" placeholder="Room code" aria-label="Room code" style="text-transform:uppercase"><button class="mainb" id="join">Join</button></div></div>`:""}`;
     return;
   }
-  const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":gameType==="stad"?"Stadium Guess":gameType==="cap"?"Capacity Guess":gameType==="score"?"Scoreline Guess":gameType==="icon5"?"5-a-Side Icon Showdown":gameType==="ttt"?"Tic-Tac-Toe Football":gameType==="imp"?"Football Impostor":gameType==="cp"?"Career Path Guess":gameType==="trb"?"Trophy Battle":gameType==="gc"?"Goals & Caps Guess":gameType==="shc"?"Shared Clubs":gameType==="triv"?"Football Trivia":gameType==="tf"?"True or False Blitz":"Snake Draft";
-  const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":gameType==="stad"?"10 rounds · Guess which club owns the stadium!":gameType==="cap"?"10 rounds · Guess stadium capacity — closest wins!":gameType==="score"?"10 rounds · Exact +3 · Right Result + GD +2 · Result +1":gameType==="icon5"?"10 picks (GK·DEF·MID·ATT·FLEX) · Legends only → Match Sim":gameType==="ttt"?"3×3 or 4×4 Grid · Match Club + Country to claim cells!":gameType==="imp"?"10 rounds · Find the 1 odd player out among 4!":gameType==="cp"?"10 rounds · Guess the star from their club career path!":gameType==="trb"?"10 rounds · Who won more trophies? (UCL, WC, BdOr, LG, Total)":gameType==="gc"?"10 rounds · Guess career goals or international caps — closest wins!":gameType==="shc"?"10 rounds · Name a player who played for both clubs!":gameType==="triv"?"10 rounds · Type direct (+2 pts) or Show 4 Options (+1 pt)!":gameType==="tf"?"12 rounds · True or False football fact blitz (2–3 players)!":"32 picks · 5 options per turn → Lineup & Match Sim";
+  const title=gameType==="auction"?"Champions Auction":gameType==="hl"?"Higher or Lower":gameType==="mv"?"Market Value Guess":gameType==="stad"?"Stadium Guess":gameType==="cap"?"Capacity Guess":gameType==="score"?"Scoreline Guess":gameType==="icon5"?"5-a-Side Icon Showdown":gameType==="ttt"?"Tic-Tac-Toe Football":gameType==="imp"?"Football Impostor":gameType==="cp"?"Career Path Guess":gameType==="trb"?"Trophy Battle":gameType==="gc"?"Goals & Caps Guess":gameType==="shc"?"Shared Clubs":gameType==="triv"?"Football Trivia":gameType==="tf"?"True or False Blitz":gameType==="md"?"Money Drop":gameType==="b2b"?"Box2Box Timed Grid":gameType==="tb"?"TenaBall / GoalLess":"Snake Draft";
+  const sub=gameType==="auction"?"Squad: 2 GK · 5 DEF · 5 MID · 4 ATT (16 players)":gameType==="hl"?"10 rounds · Guess Higher or Lower rating!":gameType==="mv"?"10 rounds · Guess latest Transfermarkt €M value (no Icons)":gameType==="stad"?"10 rounds · Guess which club owns the stadium!":gameType==="cap"?"10 rounds · Guess stadium capacity — closest wins!":gameType==="score"?"10 rounds · Exact +3 · Right Result + GD +2 · Result +1":gameType==="icon5"?"10 picks (GK·DEF·MID·ATT·FLEX) · Legends only → Match Sim":gameType==="ttt"?"3×3 or 4×4 Grid · Match Club + Country to claim cells!":gameType==="imp"?"10 rounds · Find the 1 odd player out among 4!":gameType==="cp"?"10 rounds · Guess the star from their club career path!":gameType==="trb"?"10 rounds · Who won more trophies? (UCL, WC, BdOr, LG, Total)":gameType==="gc"?"10 rounds · Guess career goals or international caps — closest wins!":gameType==="shc"?"10 rounds · Name a player who played for both clubs!":gameType==="triv"?"10 rounds · Type direct (+2 pts) or Show 4 Options (+1 pt)!":gameType==="tf"?"12 rounds · True or False football fact blitz (2–3 players)!":gameType==="md"?"Start with $1,000,000 · Split cash on A/B/C/D — keep only the right answer!":gameType==="b2b"?"3:00 live countdown · Race to fill the 3×3 Club × Country grid!":gameType==="tb"?"290 Top-10 lists · TenaBall (find all 10) or GoalLess (rarest answer wins)!":"32 picks · 5 options per turn → Lineup & Match Sim";
   const budRow=gameType==="auction"?`<div class="bl"><label for="bud">Budget per player ($M)</label><input class="ni" id="bud" type="number" inputmode="numeric" data-bud value="${budIn}" min="30" max="2000"></div>`:"";
+  const tbModeRow=gameType==="tb"?`<div class="tb-mode-tog"><button class="${tbPrefMode==="tenaball"?"on":""}" data-tbmode="tenaball">🔟 TenaBall (Find All 10)</button><button class="${tbPrefMode==="goalless"?"on":""}" data-tbmode="goalless">💎 GoalLess (Rarest Wins)</button></div>`:"";
   const can1=GAMES_1P.has(gameType),can3=GAMES_3P.has(gameType);
   const lpCount=can1&&localPlayers===1?1:(can3?Math.max(2,localPlayers):2);
   const p3Tog=(can1||can3)?`<div class="p3-tog">${can1?`<button class="${lpCount===1?"on":""}" data-lpc="1">1 Player</button>`:""}<button class="${lpCount===2?"on":""}" data-lpc="2">2 Players</button>${can3?`<button class="${lpCount===3?"on":""}" data-lpc="3">3 Players</button>`:""}</div>`:"";
   const rndTog=(can1&&lpCount===1)?`<div class="rnd-tog"><button class="${localRounds===10?"on":""}" data-lrc="10">10 Rounds</button><button class="${localRounds===20?"on":""}" data-lrc="20">20 Rounds</button><button class="${localRounds===0?"on":""}" data-lrc="0">∞ Unlimited</button></div>`:"";
   const goLbl=lpCount===1?(localRounds===0?"Play Solo (∞ Unlimited)":`Play Solo (${localRounds} Rounds)`):"Play on this phone";
-  $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1>${p3Tog}${rndTog}<div class="lr${lpCount===3?" p3":""}"${lpCount===1?' style="grid-template-columns:1fr;max-width:220px;margin:10px auto"':""}>${Array.from({length:lpCount},(_,i)=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}<p class="note">${sub}</p><button class="mainb big" id="go">${goLbl}</button>${lpCount===1?"":onlineBlock()}`;
+  $("lobby").innerHTML=`<div class="top-nav"><button class="backb" id="hubBack">← All Games</button><span style="font-size:12px;color:#9bb0e8;font-weight:700">${esc(myName)}</span></div><h1>${title}</h1>${p3Tog}${rndTog}<div class="lr${lpCount===3?" p3":""}"${lpCount===1?' style="grid-template-columns:1fr;max-width:220px;margin:10px auto"':""}>${Array.from({length:lpCount},(_,i)=>`<div class="lp s${i}"><label class="cam">${pics[i]?`<img src="${pics[i]}" alt="">`:"+"}<input type="file" accept="image/*" hidden data-f="${i}"></label><input class="ni" data-n="${i}" value="${esc(names[i]||("Player "+(i+1)))}" maxlength="12" aria-label="Player ${i+1} name"></div>`).join("")}</div>${budRow}${tbModeRow}<p class="note">${sub}</p><button class="mainb big" id="go">${goLbl}</button>${lpCount===1?"":onlineBlock()}`;
 }
 
 function readPic(f,i){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);{const u=c.toDataURL("image/jpeg",.8);if(i===2)myPic=u;else pics[i]=u}lobby()};im.src=r.result};r.readAsDataURL(f)}
@@ -981,6 +1041,9 @@ function begin(){
   if(gameType==="shc"){G=newSHCGame();if(!G)return;hideAll();$("shc").classList.remove("hide");renderSHC();return}
   if(gameType==="triv"){G=newTrivGame();if(!G)return;hideAll();$("triv").classList.remove("hide");renderTriv();return}
   if(gameType==="tf"){G=newTFGame();if(!G)return;hideAll();$("tf").classList.remove("hide");renderTF();return}
+  if(gameType==="md"){G=newMDGame();if(!G)return;hideAll();$("md").classList.remove("hide");renderMD();return}
+  if(gameType==="b2b"){G=newB2BGame();if(!G)return;hideAll();$("b2b").classList.remove("hide");renderB2B();return}
+  if(gameType==="tb"){G=newTBGame(tbPrefMode);if(!G)return;hideAll();$("tb").classList.remove("hide");renderTB();return}
   G=newGame();hideAll();$("game").classList.remove("hide");draw();
 }
 const genCode=()=>Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
@@ -1016,6 +1079,9 @@ function onRoom(snap){const v=snap.val();if(!v){setStat("Room closed");return le
   else if(G.gtype==="shc"){$("shc").classList.remove("hide");renderSHC()}
   else if(G.gtype==="triv"){$("triv").classList.remove("hide");renderTriv()}
   else if(G.gtype==="tf"){$("tf").classList.remove("hide");renderTF()}
+  else if(G.gtype==="md"){$("md").classList.remove("hide");renderMD()}
+  else if(G.gtype==="b2b"){$("b2b").classList.remove("hide");renderB2B()}
+  else if(G.gtype==="tb"){$("tb").classList.remove("hide");renderTB()}
   else if(G.gtype==="draft"&&G.ph!=="end"){$("draft").classList.remove("hide");renderDraft()}
   else if(G.ph==="end")endView();
   else{$("game").classList.remove("hide");draw()}}
@@ -1045,7 +1111,7 @@ function roomView(){const m=roomMeta||{},rawSt=m.seats||["","",""],st=[rawSt[0]|
 function startOnline(){
   if(!ready)return setStat("Loading players. Try again in a moment.");
   const f=window.FB;BUDGET=Math.min(2000,Math.max(30,budIn||250));
-  const st=gameType==="hl"?newHLGame():gameType==="draft"?newDraftGame():gameType==="mv"?newMVGame():gameType==="stad"?newStadGame():gameType==="cap"?newCapGame():gameType==="score"?newScoreGame():gameType==="icon5"?newIcon5Game():gameType==="ttt"?newTTTGame(tttPrefSize):gameType==="imp"?newImpGame():gameType==="cp"?newCPGame():gameType==="trb"?newTRBGame():gameType==="gc"?newGCGame():gameType==="shc"?newSHCGame():gameType==="triv"?newTrivGame():gameType==="tf"?newTFGame():newGame();
+  const st=gameType==="hl"?newHLGame():gameType==="draft"?newDraftGame():gameType==="mv"?newMVGame():gameType==="stad"?newStadGame():gameType==="cap"?newCapGame():gameType==="score"?newScoreGame():gameType==="icon5"?newIcon5Game():gameType==="ttt"?newTTTGame(tttPrefSize):gameType==="imp"?newImpGame():gameType==="cp"?newCPGame():gameType==="trb"?newTRBGame():gameType==="gc"?newGCGame():gameType==="shc"?newSHCGame():gameType==="triv"?newTrivGame():gameType==="tf"?newTFGame():gameType==="md"?newMDGame():gameType==="b2b"?newB2BGame():gameType==="tb"?newTBGame(tbPrefMode):newGame();
   if(!st)return;
   f.set(f.ref(f.db,"rooms/"+room+"/state"),{j:JSON.stringify(st)}).catch(()=>setStat("Could not start. Check your connection."));
 }
@@ -2727,7 +2793,7 @@ document.addEventListener("click",e=>{
   const imb=T.closest("[data-imp]");
   if(imb&&G&&G.gtype==="imp"){const actor=mode==="online"?mySeat:G.lturn;act(()=>impPick(actor,+imb.dataset.imp));return}
   if(T.closest("#imNext")&&G&&G.gtype==="imp"){if(mode==="online"&&mySeat!==0)return;act(()=>impNext());return}
-  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")||T.closest("#scBack")||T.closest("#i5Back")||T.closest("#tttBack")||T.closest("#imBack")||T.closest("#cpaBack")||T.closest("#trbBack")||T.closest("#gcBack")||T.closest("#shcBack")||T.closest("#trivBack")||T.closest("#tfBack")||T.closest("#auBack")){
+  if(T.closest("#hlBack")||T.closest("#drBack")||T.closest("#mvBack")||T.closest("#stBack")||T.closest("#cpBack")||T.closest("#scBack")||T.closest("#i5Back")||T.closest("#tttBack")||T.closest("#imBack")||T.closest("#cpaBack")||T.closest("#trbBack")||T.closest("#gcBack")||T.closest("#shcBack")||T.closest("#trivBack")||T.closest("#tfBack")||T.closest("#mdBack")||T.closest("#b2bBack")||T.closest("#tbBack")||T.closest("#auBack")){
     if(mode==="online")return leaveRoom();
     G=null;mode=null;hubView=true;hideAll();$("lobby").classList.remove("hide");lobby();return;
   }
@@ -3223,8 +3289,8 @@ document.addEventListener("click",e=>{
   const lrc=T.closest("[data-lrc]");
   if(lrc){localRounds=+lrc.dataset.lrc;lobby();return}
   if(T.closest("#soloFinish")&&G&&G.unlim){
-    const endMap={hl:"hl_end",mv:"mv_end",stad:"st_end",cap:"cp_end",score:"sc_end",imp:"im_end",cp:"cp_end",trb:"tr_end",gc:"gc_end",shc:"sh_end",triv:"tv_end",tf:"tf_end"};
-    const rMap={hl:renderHL,mv:renderMV,stad:renderStad,cap:renderCap,score:renderScore,imp:renderImp,cp:renderCP,trb:renderTRB,gc:renderGC,shc:renderSHC,triv:renderTriv,tf:renderTF};
+    const endMap={hl:"hl_end",mv:"mv_end",stad:"st_end",cap:"cp_end",score:"sc_end",imp:"im_end",cp:"cp_end",trb:"tr_end",gc:"gc_end",shc:"sh_end",triv:"tv_end",tf:"tf_end",md:"md_end",b2b:"b2b_end",tb:"tb_end"};
+    const rMap={hl:renderHL,mv:renderMV,stad:renderStad,cap:renderCap,score:renderScore,imp:renderImp,cp:renderCP,trb:renderTRB,gc:renderGC,shc:renderSHC,triv:renderTriv,tf:renderTF,md:renderMD,b2b:renderB2B,tb:renderTB};
     if(endMap[G.gtype]){G.ph=endMap[G.gtype];rMap[G.gtype]();return}
   }
   if(!G)return;
@@ -3472,6 +3538,405 @@ document.addEventListener("click",e=>{
   if(b){const actor=mode==="online"?mySeat:G.lturn;act(()=>tfPick(actor,b.dataset.tf==="1"));return}
   if(T.closest("#tfNext")){if(mode==="online"&&mySeat!==0)return;act(()=>tfNext());return}
 });
+
+/* === Game 17: Money Drop (uses trivia.json: start $1M, split bets on A/B/C/D, secret-pick!) === */
+let mdDraft=[0,0,0,0];
+function fmtMoney(v){
+  v=Math.max(0,Math.round(v||0));
+  if(v>=1e6)return "$"+(v/1e6).toFixed(v%1e6===0?0:2)+"M";
+  if(v>=1e3)return "$"+(v/1e3).toFixed(v%1e3===0?0:0)+"K";
+  return "$"+v;
+}
+function newMDGame(){
+  if(!trivReady){setStat("Loading trivia.json… Try again in a moment.");return null}
+  if(TRIVIA.length<10){setStat("trivia.json not found. Put trivia.json beside index.html.");return null}
+  const np=getNP();const rc=getRoundCfg();
+  const pool=shuffle(TRIVIA.map((_,k)=>k));
+  const total=rc.unlim?999999:(rc.is1?Math.min(rc.total,pool.length):8);
+  const list=rc.unlim?pool:pool.slice(0,total);
+  mdDraft=[0,0,0,0];
+  return{gtype:"md",np,unlim:rc.unlim,ph:"md_play",rnd:0,total,list,bank:mkArr(np,1000000),bets:mkArr(np,null),kept:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function mdActiveIdxs(){return G.bank.map((b,i)=>b>0?i:-1).filter(i=>i>=0)}
+function mdLock(i,arr){
+  if(!G||G.gtype!=="md"||G.ph!=="md_play")return false;
+  if(i<0||i>=G.bank.length||G.bets[i]!==null||G.bank[i]<=0)return false;
+  const clean=[0,1,2,3].map(k=>Math.max(0,Math.round(+(arr&&arr[k])||0)));
+  const sum=clean.reduce((a,b)=>a+b,0);
+  if(sum!==G.bank[i])return false;
+  G.bets[i]=clean;
+  mdDraft=[0,0,0,0];
+  const alive=mdActiveIdxs();
+  const done=alive.every(idx=>G.bets[idx]!==null);
+  if(done){
+    const q=TRIVIA[G.list[G.rnd]];
+    alive.forEach(idx=>{
+      const winAmt=G.bets[idx][q.a]||0;
+      G.kept[idx]=winAmt;
+      G.bank[idx]=winAmt;
+    });
+    G.ph="md_rev";
+  }else if(mode==="local"){
+    const nxt=alive.find(idx=>G.bets[idx]===null);
+    if(nxt!==undefined)G.lturn=nxt;
+  }
+  renderMD();
+  return true;
+}
+function mdNext(){
+  if(!G||G.gtype!=="md"||G.ph!=="md_rev")return false;
+  const alive=mdActiveIdxs();
+  if(alive.length===0||(!G.unlim&&G.rnd+1>=G.total)){G.ph="md_end";renderMD();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...shuffle(TRIVIA.map((_,k)=>k)));
+  G.rnd++;G.bets=mkArr(G.np||2,null);G.kept=mkArr(G.np||2,0);G.lturn=alive[0];mdDraft=[0,0,0,0];G.ph="md_play";
+  renderMD();
+  return true;
+}
+function renderMD(){
+  if(QUIET||!G||G.gtype!=="md")return;
+  const el=$("md");
+  const top=`<div class="top-nav"><button class="backb" id="mdBack">← Menu</button><span class="hl-rnd">DROP ${rndLbl()}</span>${soloFinishBtn()}</div>`;
+  const bankBar=`<div class="md-bank">${G.bank.map((b,i)=>`<div class="md-pill${b<=0?" out":""}"><span class="nm">${esc(names[i]||("P"+(i+1)))}</span><span class="val">${fmtMoney(b)}</span></div>`).join("")}</div>`;
+  if(G.ph==="md_end"){
+    const w=winBannerText(G.bank);
+    const canAgain=mode!=="online"||mySeat===0;
+    const summary=G.bank.length===1?`You finished with <b>${fmtMoney(G.bank[0])}</b>!`:`Final Bank: <b>${G.bank.map(fmtMoney).join(" vs ")}</b>`;
+    el.innerHTML=`<div class="mv-wrap">${top}${bankBar}<div class="hl-winbox"><h2>💵 ${esc(w)}</h2><p class="note" style="margin:4px 0 12px">${summary}</p>${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host…</p>`}</div></div>`;
+    return;
+  }
+  const q=TRIVIA[G.list[G.rnd]],rev=G.ph==="md_rev";
+  if(!q){el.innerHTML=`<div class="mv-wrap">${top}<p class="note">Missing trivia.json data.</p></div>`;return}
+  const actor=mode==="online"?mySeat:G.lturn;
+  const isOut=actor>=0&&G.bank[actor]<=0;
+  const canBet=!rev&&actor>=0&&!isOut&&G.bets[actor]===null;
+  const myMax=canBet?G.bank[actor]:0;
+  const used=mdDraft.reduce((a,b)=>a+b,0);
+  const rem=Math.max(0,myMax-used);
+  const dCol=q.diff==="easy"?"#34d399":q.diff==="hard"?"#f87171":"#facc15";
+  let body="";
+  if(rev){
+    body=`<div class="md-grid">${q.opts.map((txt,k)=>{
+      const ok=k===q.a;
+      return `<div class="md-box ${ok?"ok":"bad"}"><div class="md-opt-lbl"><b>${"ABCD"[k]}.</b> ${esc(txt)}</div><div class="md-amt" style="color:${ok?"#4ade80":"#f87171"}">${ok?"✓ KEPT":"✗ DROPPED"}</div></div>`;
+    }).join("")}</div>
+    <div class="${resGridCls(G.bank.length)}">${G.bank.map((b,idx)=>`<div class="shc-box ${G.kept[idx]>0?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>Kept ${fmtMoney(G.kept[idx])}</div>`).join("")}</div>
+    ${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="mdNext">${(mdActiveIdxs().length===0||(!G.unlim&&G.rnd+1>=G.total))?"Finish Game":"Next Drop →"}</button>`:`<p class="note">Waiting for host…</p>`}`;
+  }else if(isOut){
+    body=`<div class="lock-banner">💸 You are out of money! Watching remaining player(s)…</div>`;
+  }else if(canBet){
+    const step1=myMax>=500000?100000:myMax>=100000?25000:myMax>=20000?5000:Math.max(1000,Math.floor(myMax/10));
+    const step2=Math.min(myMax,step1*2);
+    body=`<div class="md-rem">Unplaced: ${fmtMoney(rem)} / ${fmtMoney(myMax)}</div>
+    <div class="md-grid">${q.opts.map((txt,k)=>`<div class="md-box">
+      <div class="md-opt-lbl"><b>${"ABCD"[k]}.</b> ${esc(txt)}</div>
+      <div class="md-amt">${fmtMoney(mdDraft[k])}</div>
+      <div class="md-btns">
+        <button data-md-add="${k}" data-amt="${step1}">+${fmtMoney(step1)}</button>
+        <button data-md-add="${k}" data-amt="${step2}">+${fmtMoney(step2)}</button>
+        <button class="all" data-md-all="${k}">ALL</button>
+        <button class="clr" data-md-clr="${k}">0</button>
+      </div>
+    </div>`).join("")}</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="mainb skip" id="mdReset" style="margin:0">Clear All</button>
+      <button class="mainb big" id="mdLock" style="margin:0" ${rem===0?"":"disabled"}>${rem===0?"Lock Bets ✓":"Place All Cash First"}</button>
+    </div>`;
+  }else{
+    body=`<div class="lock-banner">🔒 Your bets are locked & hidden! Waiting for other player(s)…</div>`;
+  }
+  const waitHtml=!rev?`<div class="${resGridCls(G.bank.length)}">${G.bank.map((b,i)=>`<div class="shc-box ${G.bets[i]!==null?"ok":""}"><b>${esc(names[i]||("P"+(i+1)))}</b><br>${b<=0?"OUT":G.bets[i]!==null?"Locked ✓":"Betting…"}</div>`).join("")}</div>`:"";
+  el.innerHTML=`<div class="mv-wrap">${top}${bankBar}
+    <div class="cpa-card">
+      <div style="text-align:center"><span class="trb-badge" style="background:linear-gradient(135deg,#15803d,#14532d);margin:0">💵 ${esc(q.cat)} · <span style="color:${dCol}">${esc(q.diff.toUpperCase())}</span></span></div>
+      <div class="triv-q">${esc(q.q)}</div>
+    </div>
+    ${waitHtml}${body}
+  </div>`;
+}
+document.addEventListener("click",e=>{
+  const T=e.target;if(!G||G.gtype!=="md")return;
+  const actor=mode==="online"?mySeat:G.lturn;
+  const myMax=(actor>=0&&G.bank[actor])||0;
+  const add=T.closest("[data-md-add]");
+  if(add&&G.ph==="md_play"){
+    const k=+add.dataset.mdAdd,amt=+add.dataset.amt;
+    const rem=myMax-mdDraft.reduce((a,b)=>a+b,0);
+    if(rem>0){mdDraft[k]+=Math.min(rem,amt);renderMD()}
+    return;
+  }
+  const all=T.closest("[data-md-all]");
+  if(all&&G.ph==="md_play"){
+    const k=+all.dataset.mdAll;
+    const rem=myMax-mdDraft.reduce((a,b)=>a+b,0);
+    if(rem>0){mdDraft[k]+=rem;renderMD()}
+    return;
+  }
+  const clr=T.closest("[data-md-clr]");
+  if(clr&&G.ph==="md_play"){mdDraft[+clr.dataset.mdClr]=0;renderMD();return}
+  if(T.closest("#mdReset")&&G.ph==="md_play"){mdDraft=[0,0,0,0];renderMD();return}
+  if(T.closest("#mdLock")&&G.ph==="md_play"){act(()=>mdLock(actor,mdDraft));return}
+  if(T.closest("#mdNext")&&G.ph==="md_rev"){if(mode==="online"&&mySeat!==0)return;act(()=>mdNext());return}
+});
+
+/* === Game 18: Box2Box Timed Grid (3-minute Club × Country speed race, 1–3P) === */
+let b2bModalCell=null,b2bQuery="";
+function newB2BGame(){
+  if(!ready||POOL.length<50){setStat("Loading players.json… Try again in a moment.");return null}
+  const np=getNP();const bd=buildTTTBoard(3);
+  if(!bd){setStat("Could not build solvable grid. Try again.");return null}
+  b2bModalCell=null;b2bQuery="";
+  return{gtype:"b2b",np,ph:"b2b_play",rows:bd.rows,cols:bd.cols,cells:mkArr(9,null),score:mkArr(np,0),grids:1,dl:now()+180000,turn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function b2bClaim(idx,pk,playerIdx){
+  if(!G||G.gtype!=="b2b"||G.ph!=="b2b_play")return false;
+  if(now()>=G.dl){G.ph="b2b_end";b2bModalCell=null;renderB2B();return true}
+  if(idx<0||idx>=9||G.cells[idx]!==null)return false;
+  const p=POOL[pk];if(!p)return false;
+  const r=Math.floor(idx/3),c=idx%3;
+  if(!tttMatch(p,G.rows[r],G.cols[c]))return false;
+  const who=(G.np===1)?0:(mode==="online"?mySeat:(playerIdx!==undefined?playerIdx:G.turn));
+  G.cells[idx]={o:who,n:p.n};
+  G.score[who]=(G.score[who]||0)+1;
+  b2bModalCell=null;b2bQuery="";
+  if(G.cells.every(x=>x!==null)){
+    if(G.np===1){
+      G.score[0]+=5;G.grids=(G.grids||1)+1;
+      const nb=buildTTTBoard(3);
+      if(nb){G.rows=nb.rows;G.cols=nb.cols;G.cells=mkArr(9,null);showToast("Grid Cleared! +5 Bonus & New Grid!")}
+      else G.ph="b2b_end";
+    }else G.ph="b2b_end";
+  }else if(G.np>1&&mode!=="online"){
+    G.turn=(G.turn+1)%G.np;
+  }
+  renderB2B();
+  return true;
+}
+function b2bModalHTML(){
+  if(b2bModalCell===null||!G||G.gtype!=="b2b")return"";
+  const r=Math.floor(b2bModalCell/3),c=b2bModalCell%3;
+  const club=G.rows[r],nat=G.cols[c];
+  const q=(b2bQuery||"").trim().toLowerCase();
+  const list=POOL.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q)).slice(0,25);
+  return `<div class="ttt-modal" id="b2bModal">
+    <div class="ttt-box">
+      <div class="b2b-hdr-row"><h3>${esc(club)} × ${esc(nat)}</h3><button class="backb" id="b2bClose">✕</button></div>
+      <input class="ni" id="b2bSearch" placeholder="Search player name…" value="${esc(b2bQuery)}" autocomplete="off">
+      <div class="ttt-res" id="b2bRes">${list.map(({p,i})=>`<button class="ttt-opt" data-b2bp="${i}"><b>${esc(p.n)}</b> <span>${esc(p.p)} · ${p.r}</span></button>`).join("")}</div>
+    </div>
+  </div>`;
+}
+function fmtTimer(ms){
+  const s=Math.max(0,Math.ceil(ms/1000));
+  return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+}
+function renderB2B(){
+  if(QUIET||!G||G.gtype!=="b2b")return;
+  const el=$("b2b");
+  const left=Math.max(0,G.dl-now());
+  const top=`<div class="top-nav"><button class="backb" id="b2bBack">← Menu</button><span class="b2b-timer${left<30000?" low":""}" id="b2bClock">${fmtTimer(left)}</span><span class="hl-rnd">${G.np===1?`GRID #${G.grids||1}`:"RACE"}</span></div>`;
+  const sc=scoreBarHTML(G.score);
+  if(G.ph==="b2b_end"){
+    const w=winBannerText(G.score);
+    const canAgain=mode!=="online"||mySeat===0;
+    el.innerHTML=`<div class="mv-wrap">${top}${sc}<div class="hl-winbox"><h2>⏱️ ${esc(w)}</h2><p class="note" style="margin:4px 0 12px">${G.np===1?`Grids played: <b>${G.grids||1}</b> · Total score: <b>${G.score[0]}</b>`:`Final Score: <b>${G.score.join(" - ")}</b>`}</p>${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host…</p>`}</div></div>`;
+    return;
+  }
+  const turnMsg=G.np===1?"Tap any cell to claim it before time runs out!":mode==="online"?"Race! First to claim a cell wins it!":`${esc(names[G.turn]||("P"+(G.turn+1)))}'s turn — fast!`;
+  let grid=`<div class="b2b-grid"><div class="b2b-hdr" style="opacity:.4">⏱️</div>`;
+  G.cols.forEach(c=>{grid+=`<div class="b2b-hdr">${esc(c)}</div>`});
+  for(let r=0;r<3;r++){
+    grid+=`<div class="b2b-hdr">${esc(G.rows[r])}</div>`;
+    for(let c=0;c<3;c++){
+      const idx=r*3+c,cell=G.cells[idx];
+      if(cell)grid+=`<button class="b2b-cell p${cell.o}" disabled><b>${esc(cell.n)}</b><span>${esc(names[cell.o]||("P"+(cell.o+1)))}</span></button>`;
+      else grid+=`<button class="b2b-cell" data-b2bc="${idx}">+ Claim</button>`;
+    }
+  }
+  grid+=`</div>`;
+  el.innerHTML=`<div class="mv-wrap">${top}${sc}<p class="note" style="margin:4px 0">${turnMsg}</p>${grid}${b2bModalHTML()}</div>`;
+  const inp=$("b2bSearch");if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
+}
+setInterval(()=>{
+  if(!G||G.gtype!=="b2b"||G.ph!=="b2b_play")return;
+  const left=G.dl-now();
+  const ck=$("b2bClock");
+  if(ck){ck.textContent=fmtTimer(left);ck.classList.toggle("low",left<30000)}
+  if(left<=0){G.ph="b2b_end";b2bModalCell=null;renderB2B()}
+},500);
+document.addEventListener("click",e=>{
+  const T=e.target;if(!G||G.gtype!=="b2b")return;
+  const c=T.closest("[data-b2bc]");
+  if(c&&G.ph==="b2b_play"){b2bModalCell=+c.dataset.b2bc;b2bQuery="";renderB2B();return}
+  if(T.closest("#b2bClose")||T.id==="b2bModal"){b2bModalCell=null;renderB2B();return}
+  const p=T.closest("[data-b2bp]");
+  if(p&&G.ph==="b2b_play"&&b2bModalCell!==null){
+    const ci=b2bModalCell,pk=+p.dataset.b2bp;
+    const pl=POOL[pk],r=Math.floor(ci/3),col=ci%3;
+    if(!pl||!tttMatch(pl,G.rows[r],G.cols[col])){showToast("Doesn't match "+G.rows[r]+" × "+G.cols[col]+"!");return}
+    act(()=>b2bClaim(ci,pk,G.turn));
+    return;
+  }
+});
+document.addEventListener("input",e=>{
+  if(e.target&&e.target.id==="b2bSearch"&&G&&G.gtype==="b2b"){
+    b2bQuery=e.target.value;
+    const r=$("b2bRes");
+    if(r){
+      const q=b2bQuery.trim().toLowerCase();
+      const list=POOL.map((p,i)=>({p,i})).filter(({p})=>!q||p.n.toLowerCase().includes(q)).slice(0,25);
+      r.innerHTML=list.map(({p,i})=>`<button class="ttt-opt" data-b2bp="${i}"><b>${esc(p.n)}</b> <span>${esc(p.p)} · ${p.r}</span></button>`).join("");
+    }
+  }
+});
+
+/* === Game 19: TenaBall / GoalLess (loads tenaball.json: 290 Top-10 lists, 2 modes, 1–3P) === */
+let TENABALL=[],tbReady=false,tbPrefMode="tenaball",tbInpVal="";
+fetch("tenaball.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
+  if(Array.isArray(a)&&a.length>=5)TENABALL=a;
+}).catch(()=>{}).finally(()=>{tbReady=true});
+
+function tbMatchRank(item, guess){
+  const g=normAns(guess);
+  if(!g||g.length<2)return -1;
+  for(let i=0;i<item.answers.length;i++){
+    const a=item.answers[i];
+    if(matchDirect(guess,a.n))return i;
+    if(Array.isArray(a.aliases)&&a.aliases.some(al=>normAns(al)===g||(g.length>=4&&normAns(al).includes(g))))return i;
+  }
+  return -1;
+}
+function newTBGame(tMode){
+  if(!tbReady){setStat("Loading tenaball.json… Try again in a moment.");return null}
+  if(TENABALL.length<5){setStat("tenaball.json not found. Put tenaball.json beside index.html.");return null}
+  const np=getNP();const rc=getRoundCfg();const sub=tMode||"tenaball";
+  const pool=shuffle(TENABALL.map((_,k)=>k));
+  const total=rc.unlim?999999:(rc.is1?Math.min(rc.total,pool.length):(sub==="goalless"?5:3));
+  const list=rc.unlim?pool:pool.slice(0,total);
+  tbInpVal="";
+  return{gtype:"tb",tMode:sub,np,unlim:rc.unlim,ph:"tb_play",rnd:0,total,list,score:mkArr(np,0),found:mkArr(10,false),strikes:0,picks:mkArr(np,null),ptsWon:mkArr(np,0),lturn:0,B:BUDGET,pn:POOL.length,paid:{},hid:[],sq:[[],[]],form:["4-3-3","4-3-3"],order:[[],[]]};
+}
+function tbSubmit(i,guess){
+  if(!G||G.gtype!=="tb"||G.ph!=="tb_play")return false;
+  const item=TENABALL[G.list[G.rnd]];if(!item)return false;
+  guess=String(guess||"").trim();if(!guess)return false;
+  tbInpVal="";
+  if(G.tMode==="goalless"){
+    if(i<0||i>=G.picks.length||G.picks[i]!==null)return false;
+    G.picks[i]=guess;
+    if(allDoneArr(G.picks)){
+      G.picks.forEach((pk,idx)=>{
+        const rk=tbMatchRank(item,pk);
+        if(rk>=0){const pts=(rk+1)*10;G.score[idx]+=pts;G.ptsWon[idx]=pts}
+        else G.ptsWon[idx]=0;
+      });
+      G.ph="tb_rev";
+    }else if(mode==="local"){G.lturn=nextIdx(G.picks)}
+    renderTB();
+    return true;
+  }else{
+    const rk=tbMatchRank(item,guess);
+    if(rk>=0&&!G.found[rk]){
+      G.found[rk]=true;
+      G.score[i]=(G.score[i]||0)+10;
+      showToast(`#${rk+1} ${item.answers[rk].n}! (+10)`);
+      if(G.found.every(Boolean))G.ph="tb_rev";
+      else if(G.np>1&&mode!=="online")G.lturn=(G.lturn+1)%G.np;
+    }else if(rk>=0&&G.found[rk]){
+      showToast("Already found! Try another.");
+    }else{
+      G.strikes=(G.strikes||0)+1;
+      showToast(`Not in Top 10! Strike ${G.strikes}/3`);
+      if(G.strikes>=3)G.ph="tb_rev";
+      else if(G.np>1&&mode!=="online")G.lturn=(G.lturn+1)%G.np;
+    }
+    renderTB();
+    return true;
+  }
+}
+function tbGiveUp(){
+  if(!G||G.gtype!=="tb"||G.ph!=="tb_play")return false;
+  G.ph="tb_rev";renderTB();return true;
+}
+function tbNext(){
+  if(!G||G.gtype!=="tb"||G.ph!=="tb_rev")return false;
+  if(!G.unlim&&G.rnd+1>=G.total){G.ph="tb_end";renderTB();return true}
+  if(G.unlim&&G.rnd+1>=G.list.length)G.list.push(...shuffle(TENABALL.map((_,k)=>k)));
+  G.rnd++;G.found=mkArr(10,false);G.strikes=0;G.picks=mkArr(G.np||2,null);G.ptsWon=mkArr(G.np||2,0);G.lturn=0;tbInpVal="";G.ph="tb_play";
+  renderTB();return true;
+}
+function renderTB(){
+  if(QUIET||!G||G.gtype!=="tb")return;
+  const el=$("tb");
+  const isGL=G.tMode==="goalless";
+  const top=`<div class="top-nav"><button class="backb" id="tbBack">← Menu</button><span class="hl-rnd">${isGL?"GOALLESS":"TENABALL"} ${rndLbl()}</span>${soloFinishBtn()}</div>`;
+  const sc=scoreBarHTML(G.score);
+  if(G.ph==="tb_end"){
+    const w=winBannerText(G.score);
+    const canAgain=mode!=="online"||mySeat===0;
+    el.innerHTML=`<div class="mv-wrap">${top}${sc}<div class="hl-winbox"><h2>🏆 ${esc(w)}</h2><p class="note" style="margin:4px 0 12px">Mode: <b>${isGL?"GoalLess":"TenaBall"}</b> · Score: <b>${G.score.join(" - ")}</b></p>${canAgain?`<button class="mainb big" id="again">Play Again</button>`:`<p class="note">Waiting for host…</p>`}</div></div>`;
+    return;
+  }
+  const item=TENABALL[G.list[G.rnd]],rev=G.ph==="tb_rev";
+  if(!item){el.innerHTML=`<div class="mv-wrap">${top}<p class="note">Missing tenaball.json data.</p></div>`;return}
+  const actor=mode==="online"?mySeat:G.lturn;
+  const canPlay=!rev&&actor>=0&&(!isGL||G.picks[actor]===null);
+  const board=item.answers.map((a,idx)=>{
+    const shown=rev||(!isGL&&G.found[idx]);
+    const cls=shown?(G.found[idx]?"found":"miss"):"";
+    return `<div class="tb-slot ${cls}"><span class="tb-rank">#${idx+1}</span><span class="tb-name">${shown?esc(a.n):"???"}</span><span class="tb-hint">${shown?esc(a.hint):(isGL?`+${(idx+1)*10}pt`:"")}</span></div>`;
+  }).join("");
+  let ctrl="";
+  if(rev){
+    const glRes=isGL?`<div class="${resGridCls(G.picks.length)}">${G.picks.map((pk,idx)=>{
+      const pts=(G.ptsWon&&G.ptsWon[idx])||0;
+      const rk=tbMatchRank(item,pk);
+      return `<div class="shc-box ${pts>0?"ok":"bad"}"><b>${esc(names[idx]||("P"+(idx+1)))}</b><br>${esc(pk)} ${rk>=0?`(#${rk+1} · +${pts})`:"(Miss · +0)"}</div>`;
+    }).join("")}</div>`:"";
+    ctrl=`${glRes}${(mode!=="online"||mySeat===0)?`<button class="mainb big" id="tbNext">${(!G.unlim&&G.rnd+1>=G.total)?"Finish Game":"Next List →"}</button>`:`<p class="note">Waiting for host…</p>`}`;
+  }else if(canPlay){
+    ctrl=`<div class="direct-wrap">
+      ${isGL?`<p class="note" style="margin:0 0 4px">Pick <b>1</b> answer secretly! Rarer rank = higher points (#1 = 10, #10 = 100).</p>`:`<div class="tb-strikes">Strikes: ${"✗ ".repeat(G.strikes||0)}${"○ ".repeat(Math.max(0,3-(G.strikes||0)))}</div>`}
+      <div class="direct-row">
+        <input class="ni" id="tbInp" placeholder="${isGL?"Secretly type 1 Top-10 answer…":"Type a player / club / country…"}" value="${esc(tbInpVal)}">
+        <button class="mainb" id="tbSub">${isGL?"Lock":"Guess"}</button>
+      </div>
+      ${!isGL?`<button class="hint-btn" id="tbGiveUp">Reveal Remaining Answers</button>`:""}
+    </div>`;
+  }else{
+    ctrl=`<div class="lock-banner">🔒 Your GoalLess pick is locked & hidden! Waiting for friend(s)…</div>`;
+  }
+  const waitHtml=(!rev&&isGL)?waitChipsHTML(G.picks):"";
+  el.innerHTML=`<div class="mv-wrap">${top}${sc}
+    <div class="cpa-card">
+      <div style="text-align:center"><span class="trb-badge" style="background:linear-gradient(135deg,#ea580c,#9a3412);margin:0">${isGL?"💎 GOALLESS":"🔟 TENABALL"} · ${esc(item.cat)}</span></div>
+      <div class="triv-q">${esc(item.q)}</div>
+    </div>
+    ${waitHtml}${ctrl}
+    <div class="tb-board">${board}</div>
+  </div>`;
+  const inp=$("tbInp");if(inp&&!rev){inp.focus()}
+}
+document.addEventListener("click",e=>{
+  const T=e.target;
+  const tm=T.closest("[data-tbmode]");
+  if(tm){tbPrefMode=tm.dataset.tbmode;lobby();return}
+  if(!G||G.gtype!=="tb")return;
+  if(T.closest("#tbSub")&&G.ph==="tb_play"){
+    const inp=$("tbInp"),v=inp?inp.value:tbInpVal;if(!v.trim())return;
+    const actor=mode==="online"?mySeat:G.lturn;
+    act(()=>tbSubmit(actor,v));return;
+  }
+  if(T.closest("#tbGiveUp")&&G.ph==="tb_play"){if(mode==="online"&&mySeat!==0)return;act(()=>tbGiveUp());return}
+  if(T.closest("#tbNext")&&G.ph==="tb_rev"){if(mode==="online"&&mySeat!==0)return;act(()=>tbNext());return}
+});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="tbInp")tbInpVal=e.target.value});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target&&e.target.id==="tbInp"&&G&&G.gtype==="tb"&&G.ph==="tb_play"){
+    e.preventDefault();const v=e.target.value;if(!v.trim())return;
+    const actor=mode==="online"?mySeat:G.lturn;act(()=>tbSubmit(actor,v));
+  }
+});
+
 // Load players.json preserving ratings (r) for 2026-27 season!
 fetch("players.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
   if(Array.isArray(a)&&a.length>=50&&!G){
@@ -3485,6 +3950,7 @@ function tick(){if(!G||G.ph!=="bid"||G.lead===null)return;const left=G.dl-now();
  const b=$("tbar"),n=$("tnum");if(b)b.style.width=left/100+"%";if(n)n.textContent=Math.ceil(left/1000)}
 setInterval(tick,200);
 addEventListener("fbready",()=>{if(!mode){lobby();rejoin()}});
+
 lobby();
 </script>
 <script src="firebase-config.js"></script>
