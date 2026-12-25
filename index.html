@@ -4012,6 +4012,37 @@ setInterval(tick,200);
 addEventListener("fbready",()=>{if(!mode){lobby();rejoin()}});
 
 lobby();
+
+/* Per-device visual theme preference; game state and rules are untouched. */
+(()=>{
+ const choices=[
+  {id:"original",name:"Original Theme",desc:"Current website design",color:"linear-gradient(135deg,#17215c,#080d2d)"},
+  {id:"midnight",name:"Midnight Emerald",desc:"Deep navy · emerald green",color:"linear-gradient(135deg,#061426 50%,#10c98a 50%)"},
+  {id:"gold",name:"Obsidian Gold",desc:"Charcoal · soft gold",color:"linear-gradient(135deg,#171512 50%,#e8b94f 50%)"},
+  {id:"arctic",name:"Arctic Blue",desc:"Clean white · ice blue",color:"linear-gradient(135deg,#f4f8ff 50%,#1976d2 50%)"},
+  {id:"pitchside",name:"Pitchside",desc:"Forest green · ivory",color:"linear-gradient(135deg,#10432b 50%,#d9e8c4 50%)"}
+ ];
+ const root=document.documentElement,btn=document.getElementById("themeSwitcher"),panel=document.getElementById("themePanel"),list=document.getElementById("themeChoices");
+ if(!btn||!panel||!list)return;
+ let selected="original";
+ try{const saved=localStorage.getItem("championsAuctionTheme");if(choices.some(x=>x.id===saved))selected=saved}catch(e){}
+ function apply(id){
+  selected=id;
+  if(id==="original")root.removeAttribute("data-theme");else root.setAttribute("data-theme",id);
+  try{localStorage.setItem("championsAuctionTheme",id)}catch(e){}
+  render();
+ }
+ function render(){
+  list.innerHTML=choices.map(x=>'<button type="button" class="theme-choice" data-theme-choice="'+x.id+'" aria-pressed="'+(selected===x.id)+'"><span class="theme-swatch" style="background:'+x.color+'"></span><span>'+x.name+'<small>'+x.desc+'</small></span>'+(selected===x.id?'<span class="theme-check">✓</span>':'')+'</button>').join("");
+ }
+ function close(){panel.classList.remove("open");btn.setAttribute("aria-expanded","false")}
+ btn.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open))});
+ document.getElementById("themeClose").addEventListener("click",close);
+ list.addEventListener("click",e=>{const b=e.target.closest("[data-theme-choice]");if(!b)return;apply(b.dataset.themeChoice)});
+ document.addEventListener("click",e=>{if(!panel.contains(e.target)&&!btn.contains(e.target))close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ apply(selected);
+})();
 </script>
 <script src="firebase-config.js"></script>
 <script type="module">
@@ -4090,36 +4121,6 @@ if (c && c.databaseURL && c.apiKey) {
 }
 </script>
 
-/* Per-device visual theme preference; game state and rules are untouched. */
-(()=>{
- const choices=[
-  {id:"original",name:"Original Theme",desc:"Current website design",color:"linear-gradient(135deg,#17215c,#080d2d)"},
-  {id:"midnight",name:"Midnight Emerald",desc:"Deep navy · emerald green",color:"linear-gradient(135deg,#061426 50%,#10c98a 50%)"},
-  {id:"gold",name:"Obsidian Gold",desc:"Charcoal · soft gold",color:"linear-gradient(135deg,#171512 50%,#e8b94f 50%)"},
-  {id:"arctic",name:"Arctic Blue",desc:"Clean white · ice blue",color:"linear-gradient(135deg,#f4f8ff 50%,#1976d2 50%)"},
-  {id:"pitchside",name:"Pitchside",desc:"Forest green · ivory",color:"linear-gradient(135deg,#10432b 50%,#d9e8c4 50%)"}
- ];
- const root=document.documentElement,btn=document.getElementById("themeSwitcher"),panel=document.getElementById("themePanel"),list=document.getElementById("themeChoices");
- if(!btn||!panel||!list)return;
- let selected="original";
- try{const saved=localStorage.getItem("championsAuctionTheme");if(choices.some(x=>x.id===saved))selected=saved}catch(e){}
- function apply(id){
-  selected=id;
-  if(id==="original")root.removeAttribute("data-theme");else root.setAttribute("data-theme",id);
-  try{localStorage.setItem("championsAuctionTheme",id)}catch(e){}
-  render();
- }
- function render(){
-  list.innerHTML=choices.map(x=>'<button type="button" class="theme-choice" data-theme-choice="'+x.id+'" aria-pressed="'+(selected===x.id)+'"><span class="theme-swatch" style="background:'+x.color+'"></span><span>'+x.name+'<small>'+x.desc+'</small></span>'+(selected===x.id?'<span class="theme-check">✓</span>':'')+'</button>').join("");
- }
- function close(){panel.classList.remove("open");btn.setAttribute("aria-expanded","false")}
- btn.addEventListener("click",()=>{const open=!panel.classList.contains("open");panel.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open))});
- document.getElementById("themeClose").addEventListener("click",close);
- list.addEventListener("click",e=>{const b=e.target.closest("[data-theme-choice]");if(!b)return;apply(b.dataset.themeChoice)});
- document.addEventListener("click",e=>{if(!panel.contains(e.target)&&!btn.contains(e.target))close()});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
- apply(selected);
-})();
 
 </body>
 </html>
