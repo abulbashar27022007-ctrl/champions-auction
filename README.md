@@ -56,7 +56,7 @@ The production site is hosted on Vercel. The repository root contains the applic
 
 ### Important security warning
 
-The included `database.rules.json` is the rules snippet supplied during project setup. It permits read/write access to room nodes for any client that can reach the database. It is suitable only as a record of the current development configuration, **not as a hardened production security policy**. Before public use, validate authenticated users, room membership, allowed state transitions and data shape in Firebase Security Rules or a trusted backend. Do not assume that a room code is an authorization mechanism.
+The included `database.rules.json` requires Firebase Authentication (`auth != null`), restricts writes to room hosts and seated players, and validates field types/sizes (`seats`, `names`, `pics`, `gtype`, `state/j`). Note that room reads are permitted for any authenticated user who knows the 4-character room code, so do not store sensitive personal data in room state. Compare this file with the live Firebase Console before deploying.
 
 Firebase web API keys are identifiers used by client apps, not server secrets. Security must be enforced with Firebase Authentication, Security Rules and appropriate backend validation. Never place service-account private keys or other server credentials in this repository.
 
